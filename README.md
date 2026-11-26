@@ -7,20 +7,6 @@ The guide follows the lecture order. It's meant for review before quizzes, the m
 
 ---
 
-## Table of Contents
-
-- [Course Roadmap](#course-roadmap)
-- [Chapter Summaries](#chapter-summaries)
-- [Key Equations Cheat Sheet](#key-equations-cheat-sheet)
-- [Nomenclature and Units](#nomenclature-and-units)
-- [How to Study This Course](#how-to-study-this-course)
-- [Progress Checklist](#progress-checklist)
-- [References](#references)
-- [Contributing](#contributing)
-- [Disclaimer](#disclaimer)
-
----
-
 ## Course Roadmap
 
 | # | Chapter | link |
