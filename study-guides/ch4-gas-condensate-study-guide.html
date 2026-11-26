@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gas-Condensate Reservoirs Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky slide-indexed contents rail on the left, one reading column on the right.
+   Teal = gas phase, amber = condensate liquid, used consistently in text and figures. */
+:root{
+  --paper:#f3f6f7;
+  --surface:#ffffff;
+  --ink:#15212b;
+  --muted:#56656f;
+  --rule:#d5dde1;
+  --gas:#1b7486;
+  --gas-soft:#e0eff2;
+  --cond:#b97a10;
+  --cond-soft:#f8ecd6;
+  --warn:#a8402a;
+  --warn-soft:#f6e3de;
+  --ok:#2f7a45;
+  --font-display:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e151a; --surface:#152029; --ink:#e3eaee; --muted:#98a7b0; --rule:#2a3943;
+    --gas:#62bccd; --gas-soft:#173640; --cond:#e5ad4e; --cond-soft:#3a2d14;
+    --warn:#ec8b74; --warn-soft:#3b211b; --ok:#71c38a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e151a; --surface:#152029; --ink:#e3eaee; --muted:#98a7b0; --rule:#2a3943;
+  --gas:#62bccd; --gas-soft:#173640; --cond:#e5ad4e; --cond-soft:#3a2d14;
+  --warn:#ec8b74; --warn-soft:#3b211b; --ok:#71c38a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16.5px;line-height:1.62}
+a{color:var(--gas)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--cond);outline-offset:2px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,4.5vw,2.9rem);font-weight:700}
+h2{font-size:1.75rem;font-weight:600}
+h3{font-size:1.2rem;font-weight:600;margin-top:1.6rem}
+p{margin:.7rem 0}
+ul,ol{padding-left:1.3rem;margin:.6rem 0}
+li{margin:.25rem 0}
+sub,sup{font-size:.72em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--rule);background:var(--surface)}
+header.top .wrap{padding-top:36px;padding-bottom:30px;display:grid;gap:10px}
+.eyebrow{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:68ch;color:var(--muted);margin:0}
+.legend-row{display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem;color:var(--muted)}
+.sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;padding-top:32px;padding-bottom:80px}
+nav.toc{position:sticky;top:20px;align-self:start;font-size:.9rem}
+nav.toc ol{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+nav.toc a{display:grid;grid-template-columns:3.2em 1fr;gap:6px;text-decoration:none;color:var(--ink);padding:5px 8px;border-radius:6px}
+nav.toc a:hover{background:var(--gas-soft)}
+nav.toc .sl{font-family:var(--font-mono);font-size:.75rem;color:var(--muted);padding-top:2px}
+main{min-width:0;max-width:780px}
+section.block{padding:30px 0 10px;border-top:1px solid var(--rule)}
+section.block:first-child{border-top:none;padding-top:0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.slides{font-family:var(--font-mono);font-size:.78rem;color:var(--muted);border:1px solid var(--rule);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:18px 20px;margin:16px 0}
+.key{border-left:4px solid var(--cond);background:var(--cond-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+.key strong:first-child{display:block;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cond);margin-bottom:2px}
+.trap{border-left:4px solid var(--warn);background:var(--warn-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+.trap strong:first-child{display:block;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--warn);margin-bottom:2px}
+.note{font-size:.9rem;color:var(--muted)}
+.gas{color:var(--gas);font-weight:600}
+.cond{color:var(--cond);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tbl{overflow-x:auto;margin:14px 0}
+.eq{font-family:var(--font-mono);font-size:.98rem;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin:12px 0;overflow-x:auto;white-space:nowrap}
+.eq .lbl{float:right;color:var(--muted);font-size:.8rem;margin-left:20px}
+.eq + .where{font-size:.9rem;color:var(--muted);margin-top:-4px}
+figure{margin:18px 0;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px}
+figure .fig{overflow-x:auto}
+figure svg{display:block;width:100%;height:auto;min-width:440px}
+figcaption{font-size:.87rem;color:var(--muted);margin-top:8px}
+svg text{font-family:var(--font-body);fill:var(--ink)}
+svg .mut{fill:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two .card{margin:0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:2.3rem;margin:.6rem 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--gas);color:var(--surface);font-family:var(--font-mono);font-size:.8rem;display:grid;place-items:center}
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.calc fieldset{border:1px solid var(--rule);border-radius:8px;padding:10px 14px 14px;margin:0}
+.calc legend{font-size:.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:0 4px}
+.calc label{display:grid;grid-template-columns:1fr 92px;align-items:center;gap:8px;font-size:.88rem;margin:6px 0}
+.calc input{font:inherit;font-family:var(--font-mono);font-size:.88rem;width:100%;padding:5px 7px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink);text-align:right}
+.out{font-family:var(--font-mono);font-size:.86rem}
+.out div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--rule);padding:4px 0}
+.out div.big{font-weight:600;font-size:.95rem;border-bottom:1px solid var(--rule)}
+.out div.big span:last-child{color:var(--cond)}
+.out div.big.g span:last-child{color:var(--gas)}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--gas);background:var(--gas);color:var(--surface);border-radius:6px;padding:6px 14px;font-size:.88rem;font-weight:500}
+.btn.ghost{background:transparent;color:var(--gas)}
+/* quiz */
+.q{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin:12px 0}
+.q p.stem{margin:0 0 10px;font-weight:500}
+.q .opts{display:grid;gap:6px}
+.q button.opt{text-align:left;background:var(--paper);border:1px solid var(--rule);color:var(--ink);border-radius:7px;padding:8px 12px;font-size:.93rem}
+.q button.opt:hover:not(:disabled){border-color:var(--gas)}
+.q button.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
+.q button.opt.wrong{border-color:var(--warn);background:var(--warn-soft)}
+.q .fb{font-size:.9rem;margin-top:10px;color:var(--muted)}
+.score{font-family:var(--font-mono);font-size:.9rem}
+details{border:1px solid var(--rule);border-radius:8px;padding:10px 14px;background:var(--surface);margin:12px 0}
+summary{cursor:pointer;font-weight:600}
+.th{font-size:.9rem;color:var(--muted);font-style:italic}
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr;gap:10px}
+  nav.toc{position:static;border:1px solid var(--rule);border-radius:10px;padding:10px;background:var(--surface)}
+  nav.toc ol{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .two,.calc{grid-template-columns:1fr}
+  nav.toc ol{grid-template-columns:1fr}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Reservoir Engineering I · Chapter 4 · Slides 1–19</div>
+    <h1>Gas-Condensate Reservoirs</h1>
+    <p class="lede">A study guide covering the introduction, initial gas and oil in place, volumetric (constant-volume) depletion, condensate banking, how to detect it, and how to manage it. Every section is tagged with the slides it comes from.</p>
+    <div class="legend-row">
+      <span><span class="sw" style="background:var(--gas)"></span>Gas phase</span>
+      <span><span class="sw" style="background:var(--cond)"></span>Condensate (retrograde liquid)</span>
+      <span><span class="sw" style="background:var(--warn)"></span>Common exam trap</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+<nav class="toc" aria-label="Contents">
+  <ol>
+    <li><a href="#big-picture"><span class="sl">S1–2</span><span>Big picture</span></a></li>
+    <li><a href="#definition"><span class="sl">S3</span><span>What is a gas condensate</span></a></li>
+    <li><a href="#phase"><span class="sl">S4–5</span><span>Phase behavior &amp; why wells struggle</span></a></li>
+    <li><a href="#separators"><span class="sl">S6–7</span><span>Separators &amp; rising GOR</span></a></li>
+    <li><a href="#inplace"><span class="sl">S8–9</span><span>Initial gas &amp; oil in place</span></a></li>
+    <li><a href="#calc"><span class="sl">S8–9</span><span>Calculator</span></a></li>
+    <li><a href="#volumetric"><span class="sl">S10</span><span>Volumetric performance</span></a></li>
+    <li><a href="#cvd"><span class="sl">S11–13</span><span>Constant volume depletion</span></a></li>
+    <li><a href="#far"><span class="sl">S14</span><span>Far from the wellbore</span></a></li>
+    <li><a href="#near"><span class="sl">S15–16</span><span>Near-well condensate banking</span></a></li>
+    <li><a href="#detect"><span class="sl">S17–18</span><span>Detecting blockage</span></a></li>
+    <li><a href="#manage"><span class="sl">S19</span><span>Reservoir management</span></a></li>
+    <li><a href="#cheat"><span class="sl">—</span><span>One-page summary</span></a></li>
+    <li><a href="#quiz"><span class="sl">—</span><span>Self-check quiz</span></a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ============ BIG PICTURE ============ -->
+<section class="block" id="big-picture">
+  <div class="sec-head"><h2>The big picture</h2><span class="slides">Slides 1–2</span></div>
+  <p>Chapter 4 has seven parts. Slides 1–19 cover the first three and the practical side of the problem:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Topic</th><th>In slides 1–19?</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Introduction</td><td>Yes</td></tr>
+      <tr><td>2</td><td>Calculation of initial gas and oil</td><td>Yes</td></tr>
+      <tr><td>3</td><td>Performance of volumetric reservoirs (incl. condensate banking, detection, management)</td><td>Yes</td></tr>
+      <tr><td>4–7</td><td>Material balance, predicted vs actual histories, lean gas cycling &amp; water drive, nitrogen injection</td><td class="note">Later slides</td></tr>
+    </tbody>
+  </table></div>
+  <div class="key"><strong>The one idea that ties it all together</strong>
+  A gas condensate is a single-phase gas in the reservoir at discovery. When pressure falls below the <b>dew point</b>, liquid <span class="cond">condenses inside the reservoir</span> (retrograde condensation). That liquid is the most valuable part of the fluid, it is mostly <b>immobile</b> and lost, and near the well it forms a <b>condensate bank</b> that chokes gas flow. Everything else in this chapter is either measuring that effect or fighting it.</div>
+  <p class="note">Your slide-1 note: condensate yield is often quoted in <b>bbl/MMscf</b>, and condensate can drop out inside the reservoir, not just at the surface.</p>
+</section>
+
+<!-- ============ DEFINITION ============ -->
+<section class="block" id="definition">
+  <div class="sec-head"><h2>What is a gas-condensate reservoir?</h2><span class="slides">Slide 3</span></div>
+  <p>Gas-condensate production is <b>predominantly gas</b>, from which more or less liquid is condensed in the surface separators.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Property</th><th>Gas condensate</th><th>Lean / dry gas</th></tr></thead>
+    <tbody>
+      <tr><td>Stock-tank liquid color</td><td>Light-colored or colorless</td><td>Little or no liquid</td></tr>
+      <tr><td>API gravity</td><td>&gt; 45°</td><td>—</td></tr>
+      <tr><td>GOR (scf/bbl)</td><td><b>5,000 – 100,000</b></td><td><b>&gt; 100,000</b></td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>Wet gas ≈ gas condensate</b> in this course's terminology.</li>
+    <li><b>Higher GOR ↔ lower concentration of pentanes and heavier (C<sub>5</sub>+).</b> A leaner gas carries fewer heavy components that can condense, so less liquid is recovered per scf.</li>
+  </ul>
+  <div class="trap"><strong>Exam trap</strong>
+  GOR and liquid richness move in opposite directions. "Rich" condensate = lower GOR (more liquid per scf). "Lean" = higher GOR. The 100,000 scf/bbl line is the boundary to lean/dry gas.</div>
+</section>
+
+<!-- ============ PHASE BEHAVIOR ============ -->
+<section class="block" id="phase">
+  <div class="sec-head"><h2>Phase behavior and why condensate wells lose productivity</h2><span class="slides">Slides 4–5</span></div>
+  <p>Gas-condensate wells are characterized by a <b>rapid loss of well productivity</b>. When the <b>flowing bottom-hole pressure drops below the dew point</b>, a region of high condensate saturation builds up around the wellbore. This liquid reduces the <b>gas relative permeability</b>, so gas deliverability falls faster than you would expect from pressure decline alone.</p>
+  <p>Reliable prediction of pressure-depletion performance matters for two decisions: <b>estimating reserves</b> and <b>choosing the field separation approach</b>.</p>
+
+  <figure>
+    <div class="fig">
+    <svg viewBox="0 0 560 400" role="img" aria-label="Pressure-temperature phase diagram of a gas condensate with an isothermal depletion path crossing the retrograde region">
+      <defs>
+        <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="var(--cond)" stroke-width="2" opacity=".35"/>
+        </pattern>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="var(--ink)"/></marker>
+      </defs>
+      <!-- axes -->
+      <line x1="60" y1="350" x2="530" y2="350" stroke="var(--muted)"/>
+      <line x1="60" y1="350" x2="60" y2="25" stroke="var(--muted)"/>
+      <text x="295" y="385" text-anchor="middle" class="mut" font-size="13">Temperature →</text>
+      <text x="22" y="190" text-anchor="middle" class="mut" font-size="13" transform="rotate(-90 22 190)">Pressure →</text>
+      <!-- retrograde region (between Tc and cricondentherm, inside envelope) -->
+      <path d="M255,118 C290,94 320,86 340,90 C385,100 418,165 422,225 C425,270 405,312 360,338 L255,338 Z" fill="url(#hatch)"/>
+      <!-- envelope -->
+      <path d="M90,338 C130,262 190,160 255,118" fill="none" stroke="var(--cond)" stroke-width="2.5"/>
+      <path d="M255,118 C290,94 320,86 340,90 C385,100 418,165 422,225 C425,270 405,312 360,338" fill="none" stroke="var(--gas)" stroke-width="2.5"/>
+      <!-- quality lines -->
+      <path d="M255,118 C300,140 340,190 370,300" fill="none" stroke="var(--muted)" stroke-dasharray="4 4"/>
+      <path d="M255,118 C280,160 300,230 305,330" fill="none" stroke="var(--muted)" stroke-dasharray="4 4"/>
+      <!-- critical point -->
+      <circle cx="255" cy="118" r="5" fill="var(--ink)"/>
+      <text x="215" y="108" font-size="12" font-weight="600">C</text>
+      <!-- cricondentherm -->
+      <line x1="423" y1="225" x2="423" y2="350" stroke="var(--muted)" stroke-dasharray="2 3"/>
+      <text x="423" y="366" text-anchor="middle" font-size="11" class="mut">cricondentherm</text>
+      <line x1="255" y1="118" x2="255" y2="350" stroke="var(--muted)" stroke-dasharray="2 3"/>
+      <text x="255" y="366" text-anchor="middle" font-size="11" class="mut">T<tspan baseline-shift="sub" font-size="8">c</tspan></text>
+      <!-- reservoir path -->
+      <line x1="370" y1="42" x2="370" y2="324" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arr)"/>
+      <circle cx="370" cy="48" r="5" fill="var(--gas)"/>
+      <text x="380" y="46" font-size="12">1 · initial: single-phase gas</text>
+      <circle cx="370" cy="107" r="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+      <text x="380" y="104" font-size="12">2 · upper dew point</text>
+      <text x="436" y="215" font-size="12" font-weight="600" fill="var(--cond)">liquid drops out</text>
+      <text x="436" y="231" font-size="12" class="mut">(retrograde region)</text>
+      <!-- separator -->
+      <circle cx="175" cy="300" r="6" fill="var(--cond)"/>
+      <text x="150" y="325" font-size="12">Separator: gas + liquid</text>
+      <!-- labels -->
+      <text x="110" y="214" font-size="12" fill="var(--cond)" transform="rotate(-52 110 214)">bubble-point curve</text>
+      <text x="432" y="128" font-size="12" fill="var(--gas)">dew-point curve</text>
+      <text x="130" y="60" font-size="12" class="mut">Liquid</text>
+      <text x="480" y="320" font-size="12" class="mut">Gas</text>
+    </svg>
+    </div>
+    <figcaption>Schematic P–T diagram. A gas condensate sits at a reservoir temperature <b>between the critical temperature and the cricondentherm</b>. Dashed curves inside the envelope are constant liquid-volume (quality) lines. Isothermal depletion (1 → 2 → down) crosses the dew-point curve and liquid condenses in the reservoir. The produced stream is also two-phase at separator conditions.</figcaption>
+  </figure>
+  <p class="note">Your slide-4 note in short: condensate forms → reduced (relative) permeability → gas rate falls faster than it should. If no condensate formed, the rate would decline only with pressure.</p>
+</section>
+
+<!-- ============ SEPARATORS & GOR ============ -->
+<section class="block" id="separators">
+  <div class="sec-head"><h2>Separator conditions and rising GOR</h2><span class="slides">Slides 6–7</span></div>
+  <h3>Separators change what you measure (Slide 6)</h3>
+  <p><b>The GOR and API gravity of the produced liquid vary with the number of separators and their pressure and temperature.</b> The same reservoir fluid can report different GORs depending on the surface process, because each stage decides how much of the intermediate components (C<sub>3</sub>–C<sub>6</sub>) stays in the liquid. Staged separation at suitable pressures generally keeps more of them in the liquid.</p>
+  <div class="trap"><strong>Exam trap</strong>
+  A reported GOR is not a property of the reservoir fluid alone. Always state the separator conditions with it.</div>
+
+  <h3>Why GOR increases as reservoir pressure declines (Slide 7)</h3>
+  <div class="two">
+    <div class="card"><b>1. Reservoir mechanisms</b><br>These control the relative flow of oil and gas to the wellbore. Below the dew point, heavy ends condense and stay behind in the pores, so the produced stream gets <span class="gas">leaner</span> (higher GOR).</div>
+    <div class="card"><b>2. Separator efficiency</b><br>Separator efficiencies decline as the <b>flowing wellhead pressure declines</b>, so less liquid is recovered at the surface and the measured GOR rises.</div>
+  </div>
+  <h3>Oil zone with a gas cap</h3>
+  <ul>
+    <li>The gas cap may contain <b>gas-condensate or dry gas</b>.</li>
+    <li>The oil zone may contain <b>black oil or volatile oil</b>.</li>
+    <li>Production is a <b>mixture of the two</b>.</li>
+    <li><b>Gas coning ⇒ GOR increases.</b></li>
+  </ul>
+  <p class="note">Context: as drilling went deeper in many areas, including the <b>Gulf of Thailand</b>, discoveries trended toward gas and gas-condensate reservoirs. Higher pressure and temperature at depth favor these fluid types.</p>
+</section>
+
+<!-- ============ IN PLACE ============ -->
+<section class="block" id="inplace">
+  <div class="sec-head"><h2>Calculation of initial gas and oil in place</h2><span class="slides">Slides 8–9</span></div>
+  <p class="note">Your slide-8 note marks this section as <b>not heavily emphasized</b>, since splitting the in-place fluid into "gas" and "condensate" carries uncertainty. Know the logic and the steps.</p>
+  <p>The reservoir holds one single-phase fluid. At the surface it splits into gas and condensate. To find what is in place, you <b>recombine</b> the produced gas and liquid in the ratio they are produced, treat the result as one <b>total well fluid</b>, then apply the real-gas law.</p>
+
+  <h3>Step 1 · Average specific gravity of the total well fluid</h3>
+  <div class="eq"><span class="lbl">(4.1)</span>γ<sub>w</sub> = ( R·γ<sub>g</sub> + 4,584·γ<sub>o</sub> ) / ( R + 132,800·γ<sub>o</sub>/M<sub>o</sub> )</div>
+  <p class="where">R = surface GOR, scf/STB (all separator + stock-tank gas); γ<sub>g</sub> = rate-weighted average gas gravity (air = 1); γ<sub>o</sub> = 141.5/(131.5 + °API); M<sub>o</sub> = molecular weight of stock-tank liquid.</p>
+  <div class="eq">M<sub>o</sub> = 5,954 / (°API − 8.811) = 42.43·γ<sub>o</sub> / (1.008 − γ<sub>o</sub>)</div>
+  <details><summary>Where do 4,584 and 132,800 come from?</summary>
+    <p>Per stock-tank barrel: gas mass = R·γ<sub>g</sub>·28.97/379.4, liquid mass = 350·γ<sub>o</sub> lb; gas moles = R/379.4, liquid moles = 350·γ<sub>o</sub>/M<sub>o</sub>. Then γ<sub>w</sub> = (total mass/total moles)/28.97. Multiply top and bottom by 379.4/28.97 and you get 350×379.4/28.97 ≈ <b>4,584</b> and 350×379.4 ≈ <b>132,800</b>.</p>
+  </details>
+
+  <h3>Step 2 · z-factor of the total well fluid at reservoir P &amp; T (Slide 9)</h3>
+  <ul>
+    <li><b>From composition:</b> recombine the gas and liquid analyses in the produced ratio, then use pseudo-critical properties from the mole-weighted composition.</li>
+    <li><b>From gravity:</b> get T<sub>pc</sub>, p<sub>pc</sub> from γ<sub>w</sub> with a condensate-gas correlation, then read z at T<sub>pr</sub>, p<sub>pr</sub> from the Standing–Katz chart.</li>
+  </ul>
+
+  <h3>Step 3 · Moles and total gas in place</h3>
+  <div class="eq">V<sub>HC</sub> = 43,560·φ·(1 − S<sub>w</sub>)  ft³/ac-ft &nbsp;&nbsp; n = p·V<sub>HC</sub> / (z·R·T) &nbsp;&nbsp; G<sub>total</sub> = 379.4·n  scf</div>
+  <p class="where">R = 10.73 psia·ft³/(lb-mol·°R); 379.4 scf/lb-mol at 14.7 psia and 60 °F (379.4 = 10.73×520/14.7).</p>
+
+  <h3>Step 4 · Split into gas and condensate</h3>
+  <div class="eq">f<sub>g</sub> = n<sub>g</sub>/n<sub>t</sub> = (R/379.4) / ( R/379.4 + 350·γ<sub>o</sub>/M<sub>o</sub> )</div>
+  <div class="eq">Gas in place = f<sub>g</sub>·G<sub>total</sub> &nbsp;&nbsp;&nbsp; Condensate in place N = (gas in place) / R  STB</div>
+
+  <div class="card">
+    <b>Worked example</b> (same reservoir as the slide-26 example: φ = 25%, S<sub>w</sub> = 30% → V<sub>HC</sub> = 7,623 ft³/ac-ft)
+    <p class="note">Daily: separator gas 3,100 Mscf (γ 0.650), stock-tank gas 120 Mscf (γ 1.20), tank oil 242 STB at 48 °API. p<sub>i</sub> = 2,740 psia, T = 215 °F.</p>
+    <div class="tbl"><table>
+      <tbody>
+        <tr><td>R = 3,220,000 / 242</td><td>13,306 scf/STB</td></tr>
+        <tr><td>γ<sub>g</sub> = (3,100×0.650 + 120×1.20)/3,220</td><td>0.6705</td></tr>
+        <tr><td>γ<sub>o</sub> = 141.5/(131.5 + 48)</td><td>0.7883</td></tr>
+        <tr><td>M<sub>o</sub> = 5,954/(48 − 8.811)</td><td>151.9</td></tr>
+        <tr><td>γ<sub>w</sub> (Eq. 4.1)</td><td>0.896</td></tr>
+        <tr><td>T<sub>pc</sub>, p<sub>pc</sub> → T<sub>pr</sub> = 1.59, p<sub>pr</sub> = 4.21</td><td>z ≈ 0.82</td></tr>
+        <tr><td>n = 2,740×7,623 / (0.82×10.73×675)</td><td>≈ 3,506 lb-mol/ac-ft</td></tr>
+        <tr><td>G<sub>total</sub> = 379.4 n</td><td>≈ 1,330 Mscf/ac-ft</td></tr>
+        <tr><td>f<sub>g</sub></td><td>0.951</td></tr>
+        <tr><td><b>Gas in place</b></td><td><b>≈ 1,265 Mscf/ac-ft</b></td></tr>
+        <tr><td><b>Condensate in place</b></td><td><b>≈ 95 STB/ac-ft</b></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ============ CALCULATOR ============ -->
+<section class="block" id="calc">
+  <div class="sec-head"><h2>Calculator: gas and condensate in place</h2><span class="slides">Slides 8–9</span></div>
+  <p class="note">Pre-filled with the worked example. z is computed from γ<sub>w</sub> with Standing's condensate-gas pseudo-critical correlation and the Dranchuk–Abou-Kassem fit of the Standing–Katz chart. Type your own z to override it.</p>
+  <form class="card" id="calcForm" onsubmit="event.preventDefault();calc();">
+    <div class="calc">
+      <fieldset><legend>Production test</legend>
+        <label for="qsep">Separator gas, Mscf/d<input id="qsep" type="number" step="any" value="3100"></label>
+        <label for="gsep">Separator gas SG<input id="gsep" type="number" step="any" value="0.650"></label>
+        <label for="qst">Stock-tank gas, Mscf/d<input id="qst" type="number" step="any" value="120"></label>
+        <label for="gst">Stock-tank gas SG<input id="gst" type="number" step="any" value="1.20"></label>
+        <label for="qo">Tank oil, STB/d<input id="qo" type="number" step="any" value="242"></label>
+        <label for="api">Oil gravity, °API<input id="api" type="number" step="any" value="48"></label>
+      </fieldset>
+      <fieldset><legend>Reservoir</legend>
+        <label for="p">Pressure, psia<input id="p" type="number" step="any" value="2740"></label>
+        <label for="tf">Temperature, °F<input id="tf" type="number" step="any" value="215"></label>
+        <label for="phi">Porosity, fraction<input id="phi" type="number" step="any" value="0.25"></label>
+        <label for="sw">Water saturation, fraction<input id="sw" type="number" step="any" value="0.30"></label>
+        <label for="acft">Bulk volume, ac-ft<input id="acft" type="number" step="any" value="1"></label>
+        <label for="zin">z override (blank = auto)<input id="zin" type="number" step="any" placeholder="auto"></label>
+      </fieldset>
+    </div>
+    <div style="display:flex;gap:10px;margin:14px 0 10px;flex-wrap:wrap">
+      <button class="btn" type="submit">Calculate</button>
+      <button class="btn ghost" type="button" onclick="resetCalc()">Reset to example</button>
+    </div>
+    <div class="out" id="out" aria-live="polite"></div>
+  </form>
+</section>
+
+<!-- ============ VOLUMETRIC ============ -->
+<section class="block" id="volumetric">
+  <div class="sec-head"><h2>Performance of volumetric reservoirs</h2><span class="slides">Slide 10</span></div>
+  <p>A <b>volumetric</b> reservoir has no water influx: the hydrocarbon pore volume stays constant and production comes from pressure depletion. What happens depends on where reservoir temperature sits relative to the <b>cricondentherm</b> (the highest temperature at which two phases can coexist).</p>
+  <div class="two">
+    <div class="card" style="border-top:4px solid var(--gas)"><b>T<sub>res</sub> &gt; cricondentherm</b>
+      <ul><li>No liquid phase develops in the reservoir.</li><li>Single-phase flow, so calculations are simple (dry/wet gas methods from Chapter 3).</li></ul></div>
+    <div class="card" style="border-top:4px solid var(--cond)"><b>T<sub>res</sub> &lt; cricondentherm</b> (gas condensate)
+      <ul><li>Liquid develops in the reservoir when <b>P &lt; dew point</b>, by retrograde condensation.</li><li>Two-phase, so the treatment is more complex.</li></ul></div>
+  </div>
+  <div class="key"><strong>Definition: retrograde condensation</strong>
+  Formation of liquid hydrocarbons in a gas reservoir as pressure decreases below the dew point during production. It is called <i>retrograde</i> because gas <b>condenses</b> into liquid under isothermal conditions when pressure is decreased, the opposite of normal behavior where lowering pressure vaporizes liquid.</div>
+</section>
+
+<!-- ============ CVD ============ -->
+<section class="block" id="cvd">
+  <div class="sec-head"><h2>Constant volume depletion (CVD) test</h2><span class="slides">Slides 11–13</span></div>
+  <p><b>Purpose:</b> duplicate the reservoir's depletion in the laboratory using a <b>representative sample of the initial single-phase reservoir fluid</b>.</p>
+  <ol class="steps">
+    <li>Place the sample in a high-pressure cell at <b>reservoir temperature</b> and <b>initial reservoir pressure</b>.</li>
+    <li>Expand the cell contents: pressure drops and, below the dew point, liquid forms.</li>
+    <li>Produce <b>only the gas phase</b> from the top of the cell at <b>constant pressure</b> until the two-phase contents return to the <b>initial cell volume</b>.</li>
+    <li>Measure the produced gas (volume, composition, z) and the retrograde liquid volume left in the cell.</li>
+    <li>Repeat in steps down to <b>abandonment pressure</b>.</li>
+  </ol>
+  <figure>
+    <div class="fig">
+    <svg viewBox="0 0 600 230" role="img" aria-label="Four PVT cell sketches showing the constant volume depletion cycle">
+      <g font-size="12">
+        <!-- cell 1 -->
+        <rect x="30" y="40" width="90" height="140" rx="4" fill="var(--gas-soft)" stroke="var(--ink)"/>
+        <line x1="20" y1="40" x2="130" y2="40" stroke="var(--muted)" stroke-dasharray="3 3"/>
+        <text x="75" y="115" text-anchor="middle">Gas</text>
+        <text x="75" y="205" text-anchor="middle" font-weight="600">At dew point</text>
+        <text x="75" y="221" text-anchor="middle" class="mut">volume V<tspan baseline-shift="sub" font-size="8">cell</tspan></text>
+        <!-- cell 2 expanded -->
+        <rect x="175" y="15" width="90" height="165" rx="4" fill="var(--gas-soft)" stroke="var(--ink)"/>
+        <rect x="176" y="160" width="88" height="19" fill="var(--cond)" opacity=".85"/>
+        <line x1="165" y1="40" x2="275" y2="40" stroke="var(--muted)" stroke-dasharray="3 3"/>
+        <text x="220" y="100" text-anchor="middle">Gas</text>
+        <text x="220" y="205" text-anchor="middle" font-weight="600">Expand, P drops</text>
+        <text x="220" y="221" text-anchor="middle" class="mut">liquid condenses</text>
+        <!-- cell 3 remove gas -->
+        <rect x="320" y="40" width="90" height="140" rx="4" fill="var(--gas-soft)" stroke="var(--ink)"/>
+        <rect x="321" y="160" width="88" height="19" fill="var(--cond)" opacity=".85"/>
+        <line x1="365" y1="40" x2="365" y2="12" stroke="var(--gas)" stroke-width="3"/>
+        <path d="M358,20 L365,8 L372,20z" fill="var(--gas)"/>
+        <text x="380" y="18" fill="var(--gas)" font-weight="600">gas only</text>
+        <text x="365" y="110" text-anchor="middle">Gas</text>
+        <text x="365" y="205" text-anchor="middle" font-weight="600">Remove gas at const P</text>
+        <text x="365" y="221" text-anchor="middle" class="mut">back to V<tspan baseline-shift="sub" font-size="8">cell</tspan></text>
+        <!-- cell 4 repeat -->
+        <rect x="470" y="40" width="90" height="140" rx="4" fill="var(--gas-soft)" stroke="var(--ink)"/>
+        <rect x="471" y="150" width="88" height="29" fill="var(--cond)" opacity=".85"/>
+        <text x="515" y="105" text-anchor="middle">Leaner gas</text>
+        <text x="515" y="205" text-anchor="middle" font-weight="600">Repeat to p<tspan baseline-shift="sub" font-size="8">ab</tspan></text>
+        <text x="515" y="221" text-anchor="middle" class="mut">liquid stays in cell</text>
+        <!-- arrows -->
+        <path d="M128,110 L165,110" stroke="var(--ink)" marker-end="url(#arr2)"/>
+        <path d="M273,110 L310,110" stroke="var(--ink)" marker-end="url(#arr2)"/>
+        <path d="M418,110 L460,110" stroke="var(--ink)" marker-end="url(#arr2)"/>
+      </g>
+      <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="var(--ink)"/></marker></defs>
+    </svg>
+    </div>
+    <figcaption>The CVD cycle. Dashed line = original cell volume. The <span class="cond">amber</span> retrograde liquid is never produced.</figcaption>
+  </figure>
+  <div class="key"><strong>Why remove only gas?</strong>
+  In the reservoir, the retrograde liquid that forms is trapped as an <b>immobile liquid phase</b> in the pore spaces. Holding cell volume constant mimics a <b>volumetric</b> reservoir (constant pore volume). Removing only gas mimics the fact that only gas flows to the wells.</div>
+
+  <figure>
+    <div class="fig">
+    <svg viewBox="0 0 560 300" role="img" aria-label="Schematic liquid dropout curve versus pressure for a CVD test">
+      <line x1="70" y1="250" x2="520" y2="250" stroke="var(--muted)"/>
+      <line x1="70" y1="250" x2="70" y2="30" stroke="var(--muted)"/>
+      <text x="295" y="288" text-anchor="middle" class="mut" font-size="13">Pressure, psia → (depletion runs right to left)</text>
+      <text x="26" y="140" text-anchor="middle" class="mut" font-size="13" transform="rotate(-90 26 140)">Retrograde liquid, % of cell volume</text>
+      <path d="M480,250 C430,140 360,70 290,68 C220,66 160,100 100,150" fill="none" stroke="var(--cond)" stroke-width="3"/>
+      <path d="M480,250 C430,140 360,70 290,68 C220,66 160,100 100,150 L100,250 Z" fill="var(--cond)" opacity=".12"/>
+      <circle cx="480" cy="250" r="5" fill="var(--gas)"/>
+      <text x="480" y="270" text-anchor="middle" font-size="12">p<tspan baseline-shift="sub" font-size="8">dew</tspan></text>
+      <circle cx="290" cy="68" r="5" fill="var(--cond)"/>
+      <text x="290" y="54" text-anchor="middle" font-size="12" font-weight="600">maximum liquid dropout</text>
+      <text x="370" y="205" font-size="12">condensation</text>
+      <text x="370" y="221" font-size="12" class="mut">(P ↓ ⇒ liquid ↑)</text>
+      <text x="112" y="190" font-size="12">re-vaporization</text>
+      <text x="112" y="206" font-size="12" class="mut">(P ↓ ⇒ liquid ↓)</text>
+      <line x1="80" y1="250" x2="80" y2="255" stroke="var(--muted)"/>
+      <text x="100" y="270" text-anchor="middle" font-size="12">p<tspan baseline-shift="sub" font-size="8">ab</tspan></text>
+    </svg>
+    </div>
+    <figcaption>Schematic CVD liquid-dropout curve. In the lecture's example, liquid is 62.5 cm³ in a 947.5 cm³ cell at 2,500 psia, i.e. <b>6.6%</b> of the cell volume, with a dew point of 2,960 psia. Liquid saturations this low are below the critical condensate saturation, so the liquid does not flow.</figcaption>
+  </figure>
+  <p><b>Why composition changes:</b> each step removes gas that is richer in light components, so the fluid left in the cell (and in the reservoir) changes composition. The equilibrium ratios (K = y/x) depend on P, T <i>and composition</i>, so they change during depletion too.</p>
+</section>
+
+<!-- ============ FAR ============ -->
+<section class="block" id="far">
+  <div class="sec-head"><h2>Far from the wellbore: condensate is immobile</h2><span class="slides">Slide 14</span></div>
+  <ul>
+    <li>The oil (condensate) phase is <b>immobile until S<sub>o</sub> builds up to about 10–20%</b> (the critical condensate saturation). The exact value depends on the pore structure and connate water.</li>
+    <li>Liquid saturations for most retrograde fluids are <b>≤ 10%</b>, below that threshold.</li>
+    <li>So the condensate that forms in most of the reservoir is <b>lost to production</b> unless the depletion plan includes <b>gas cycling</b>.</li>
+    <li>The effect of this dropout on <b>gas mobility</b> out here is typically <b>negligible</b>.</li>
+  </ul>
+  <div class="key"><strong>Logic chain to memorize</strong>
+  P &lt; p<sub>dew</sub> → liquid condenses → S<sub>o</sub> ≤ 10% &lt; S<sub>oc</sub> (10–20%) → liquid cannot flow → valuable heavy ends are stranded → <b>inject dry gas</b> to keep P above the dew point so they never drop out.</div>
+</section>
+
+<!-- ============ NEAR ============ -->
+<section class="block" id="near">
+  <div class="sec-head"><h2>Near the wellbore: two-phase flow and condensate banking</h2><span class="slides">Slides 15–16</span></div>
+  <p>Single-phase gas loses pressure as it approaches the wellbore. Once the local pressure falls below the dew point, liquid starts to build up. Because a large volume of gas passes through this small region, liquid keeps accumulating until its saturation <b>exceeds the critical value and the liquid starts to flow</b>. The high-saturation ring is the <b>condensate bank</b>.</p>
+  <figure>
+    <div class="fig">
+    <svg viewBox="0 0 620 300" role="img" aria-label="Three-region model of gas-condensate flow toward a well with saturation profile">
+      <rect x="40" y="40" width="20" height="210" fill="var(--muted)" opacity=".5"/>
+      <text x="50" y="268" text-anchor="middle" font-size="11" class="mut">well</text>
+      <!-- regions -->
+      <rect x="60" y="150" width="140" height="100" fill="var(--cond)" opacity=".28"/>
+      <rect x="200" y="150" width="170" height="100" fill="var(--cond)" opacity=".12"/>
+      <rect x="370" y="150" width="220" height="100" fill="var(--gas-soft)"/>
+      <text x="130" y="178" text-anchor="middle" font-size="13" font-weight="600">Region 1</text>
+      <text x="130" y="196" text-anchor="middle" font-size="11">gas + condensate</text>
+      <text x="130" y="211" text-anchor="middle" font-size="11">both flow</text>
+      <text x="130" y="228" text-anchor="middle" font-size="11" class="mut">S<tspan baseline-shift="sub" font-size="8">o</tspan> &gt; S<tspan baseline-shift="sub" font-size="8">oc</tspan></text>
+      <text x="285" y="178" text-anchor="middle" font-size="13" font-weight="600">Region 2</text>
+      <text x="285" y="196" text-anchor="middle" font-size="11">condensate builds up</text>
+      <text x="285" y="211" text-anchor="middle" font-size="11">only gas flows</text>
+      <text x="285" y="228" text-anchor="middle" font-size="11" class="mut">0 &lt; S<tspan baseline-shift="sub" font-size="8">o</tspan> &lt; S<tspan baseline-shift="sub" font-size="8">oc</tspan></text>
+      <text x="480" y="178" text-anchor="middle" font-size="13" font-weight="600">Region 3</text>
+      <text x="480" y="196" text-anchor="middle" font-size="11">single-phase gas</text>
+      <text x="480" y="211" text-anchor="middle" font-size="11">p &gt; p<tspan baseline-shift="sub" font-size="8">dew</tspan></text>
+      <text x="480" y="228" text-anchor="middle" font-size="11" class="mut">S<tspan baseline-shift="sub" font-size="8">o</tspan> = 0</text>
+      <!-- saturation profile -->
+      <line x1="60" y1="130" x2="590" y2="130" stroke="var(--muted)"/>
+      <line x1="60" y1="130" x2="60" y2="30" stroke="var(--muted)"/>
+      <text x="66" y="26" font-size="11" class="mut">S<tspan baseline-shift="sub" font-size="8">o</tspan></text>
+      <line x1="60" y1="85" x2="590" y2="85" stroke="var(--muted)" stroke-dasharray="3 4"/>
+      <text x="586" y="80" text-anchor="end" font-size="11" class="mut">critical condensate saturation</text>
+      <path d="M60,42 C120,48 170,62 200,85 C250,105 320,115 370,130 L590,130" fill="none" stroke="var(--cond)" stroke-width="3"/>
+      <text x="370" y="290" text-anchor="middle" font-size="12" class="mut">distance from well →</text>
+      <line x1="370" y1="40" x2="370" y2="250" stroke="var(--gas)" stroke-dasharray="4 3"/>
+      <text x="376" y="54" font-size="11" fill="var(--gas)">p = p<tspan baseline-shift="sub" font-size="8">dew</tspan></text>
+    </svg>
+    </div>
+    <figcaption>Three-region flow model (after SLB, <i>Understanding Gas-Condensate Reservoirs</i>). Region 1 is the condensate bank, where gas relative permeability is reduced most.</figcaption>
+  </figure>
+
+  <h3>Consequences of condensate banking</h3>
+  <ul>
+    <li><b>Reduced gas flow</b> from the well (lower k<sub>rg</sub> in Region 1).</li>
+    <li><b>Unreliable well samples:</b> sampling assumes one-phase flow into the wellbore. With liquid held back in the bank, the sampled stream is leaner than the true reservoir fluid.</li>
+  </ul>
+
+  <h3>The productivity curve turns around</h3>
+  <p>Well productivity keeps falling <b>until the pressure throughout the reservoir drops below the dew point</b>. After that, gas productivity <b>begins to increase</b>:</p>
+  <ol>
+    <li>Liquid now drops out <b>everywhere</b> in the reservoir, not just near the well.</li>
+    <li>So the gas arriving at the near-well region is already <b>leaner</b>, with less condensate left to drop out.</li>
+    <li>Less new liquid forms near the well, so <b>condensate saturation there decreases</b> and k<sub>rg</sub> recovers.</li>
+  </ol>
+  <div class="key"><strong>Permeability matters (your slide-16 note)</strong>
+  Condensate blockage hurts most in <b>lower-permeability</b> formations, where the pressure drawdown needed to produce is large and the bank is a big part of the total flow resistance. In high-k formations the problem is milder.</div>
+</section>
+
+<!-- ============ DETECT ============ -->
+<section class="block" id="detect">
+  <div class="sec-head"><h2>Detecting condensate blockage</h2><span class="slides">Slides 17–18</span></div>
+  <p>Two signals:</p>
+  <ol>
+    <li><b>Productivity decline</b> larger than pressure depletion alone would explain.</li>
+    <li><b>Pressure transient testing (PTA):</b> control the well rate, measure the bottom-hole pressure response, and interpret it.</li>
+  </ol>
+  <div class="two">
+    <div class="card"><b>Short test times</b><br>Reflect <b>near-well</b> conditions. Blockage shows as a <b>steeper pressure gradient near the wellbore</b> (low gas mobility in the bank).</div>
+    <div class="card"><b>Longer test times</b><br>The <b>gas permeability far from the wellbore</b> dominates the response, giving the true formation k.</div>
+  </div>
+  <figure>
+    <div class="fig">
+    <svg viewBox="0 0 560 280" role="img" aria-label="Pressure versus log radius showing steeper gradient inside the condensate bank">
+      <line x1="70" y1="235" x2="520" y2="235" stroke="var(--muted)"/>
+      <line x1="70" y1="235" x2="70" y2="25" stroke="var(--muted)"/>
+      <text x="295" y="268" text-anchor="middle" class="mut" font-size="13">log (r)</text>
+      <text x="28" y="130" text-anchor="middle" class="mut" font-size="13" transform="rotate(-90 28 130)">Pressure</text>
+      <rect x="70" y="25" width="140" height="210" fill="var(--cond)" opacity=".13"/>
+      <text x="140" y="44" text-anchor="middle" font-size="12" font-weight="600" fill="var(--cond)">condensate bank</text>
+      <!-- blocked profile -->
+      <path d="M78,205 L210,115.5 L505,45" fill="none" stroke="var(--cond)" stroke-width="3"/>
+      <!-- no-blockage profile -->
+      <path d="M78,147 L505,45" fill="none" stroke="var(--gas)" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <circle cx="78" cy="205" r="4" fill="var(--cond)"/>
+      <circle cx="78" cy="147" r="4" fill="var(--gas)"/>
+      <text x="148" y="200" font-size="12">steeper slope</text>
+      <text x="148" y="216" font-size="11" class="mut">(bank: low k<tspan baseline-shift="sub" font-size="8">rg</tspan>)</text>
+      <text x="340" y="112" font-size="12">same slope far away</text>
+      <text x="340" y="128" font-size="12" class="mut">→ far-field gas k</text>
+      <line x1="300" y1="180" x2="330" y2="180" stroke="var(--cond)" stroke-width="3"/>
+      <text x="338" y="184" font-size="11">with condensate bank</text>
+      <line x1="300" y1="200" x2="330" y2="200" stroke="var(--gas)" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <text x="338" y="204" font-size="11">no bank (single-phase gas)</text>
+    </svg>
+    </div>
+    <figcaption>Pressure vs log r during steady flow. With a bank, the gradient is steeper near the well, so the extra pressure drop acts like a positive skin. On a PTA derivative plot this appears as a radial-composite response: an early, higher plateau (inner low-mobility zone), then a lower plateau for the outer gas zone.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ MANAGE ============ -->
+<section class="block" id="manage">
+  <div class="sec-head"><h2>Gas-condensate reservoir management</h2><span class="slides">Slide 19</span></div>
+  <p>Two families of solution: <b>keep the liquid from forming</b> (stay above the dew point) or <b>get around / remove the bank</b> near the well.</p>
+
+  <h3>Gas cycling</h3>
+  <ul>
+    <li>Condensate liquids have historically been <b>much more valuable than gas</b>; that price difference made cycling common.</li>
+    <li><b>Inject dry gas</b> to keep reservoir pressure <b>above the dew point</b>. The dry gas slowly displaces the valuable heavy ends still in solution in the reservoir gas toward the producers.</li>
+    <li>Eventually the reservoir is <b>blown down</b>: the dry or lean gas is produced at a lower bottom-hole pressure.</li>
+  </ul>
+
+  <h3>Increasing contact area / bypassing the bank</h3>
+  <p class="note">Your note: these create communication between the wellbore and the region beyond the condensate bank, and they lower drawdown for the same rate.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Method</th><th>How it helps</th></tr></thead>
+    <tbody>
+      <tr><td><b>Hydraulic fracturing</b></td><td>Increases contact area; fracture reaches past the bank.</td></tr>
+      <tr><td><b>Acidizing</b> (carbonates)</td><td>Increases contact area in carbonate reservoirs.</td></tr>
+      <tr><td><b>Horizontal or inclined wells</b></td><td>More formation contact, so less drawdown for the same rate.</td></tr>
+      <tr><td><b>Shutting in wells</b></td><td>Pressure builds back up, giving gas and condensate time to <b>recombine</b>.</td></tr>
+      <tr><td><b>Huff &amp; puff</b></td><td>Inject dry gas to <b>vaporize</b> condensate around a well, then produce it back.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="trap"><strong>Exam trap</strong>
+  Gas cycling acts on the <b>whole reservoir</b> (prevents dropout and recovers stranded liquid). Fracturing, acidizing, horizontal wells, shut-ins and huff &amp; puff act on the <b>near-well bank</b> (restore deliverability). Know which problem each one solves.</div>
+</section>
+
+<!-- ============ CHEAT SHEET ============ -->
+<section class="block" id="cheat">
+  <div class="sec-head"><h2>One-page summary</h2><span class="slides">Slides 1–19</span></div>
+  <div class="tbl"><table>
+    <tbody>
+      <tr><td><b>Identify</b></td><td>API &gt; 45°, GOR 5,000–100,000 scf/bbl, light-colored liquid. T<sub>c</sub> &lt; T<sub>res</sub> &lt; cricondentherm.</td></tr>
+      <tr><td><b>Key behavior</b></td><td>Below p<sub>dew</sub>: retrograde condensation, isothermal liquid dropout in the reservoir.</td></tr>
+      <tr><td><b>GOR trend</b></td><td>Rises with depletion: liquid left in reservoir + lower separator efficiency at lower wellhead pressure. Separator stages/P/T change reported GOR and API.</td></tr>
+      <tr><td><b>In place</b></td><td>Recombine to total well fluid: γ<sub>w</sub> → z → n = pV/zRT → G = 379.4n → split with f<sub>g</sub>.</td></tr>
+      <tr><td><b>Lab test</b></td><td>CVD: constant cell volume, remove gas only, repeat to p<sub>ab</sub>. Mimics a volumetric reservoir with immobile liquid.</td></tr>
+      <tr><td><b>Far field</b></td><td>S<sub>o</sub> ≤ 10% &lt; S<sub>oc</sub> 10–20%: immobile, lost unless cycled; negligible effect on gas mobility.</td></tr>
+      <tr><td><b>Near well</b></td><td>Condensate bank: two-phase flow, k<sub>rg</sub> ↓, rate ↓, samples biased lean. Productivity recovers once whole reservoir is below p<sub>dew</sub>.</td></tr>
+      <tr><td><b>Detect</b></td><td>Productivity decline; PTA: early time = steep near-well gradient, late time = far-field k.</td></tr>
+      <tr><td><b>Manage</b></td><td>Gas cycling + blowdown; fracturing, acidizing, horizontal wells, shut-in, huff &amp; puff.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="block" id="quiz">
+  <div class="sec-head"><h2>Self-check quiz</h2><span class="score" id="score">Score: 0 / 0</span></div>
+  <div id="quizBox"></div>
+  <button class="btn ghost" type="button" onclick="buildQuiz()">Reset quiz</button>
+</section>
+
+</main>
+</div>
+
+<script>
+/* ---------- calculator ---------- */
+const DEF={qsep:3100,gsep:0.650,qst:120,gst:1.20,qo:242,api:48,p:2740,tf:215,phi:0.25,sw:0.30,acft:1,zin:""};
+function v(id){return parseFloat(document.getElementById(id).value)}
+function zDAK(Tpr,ppr){
+  const A=[0.3265,-1.0700,-0.5339,0.01569,-0.05165,0.5475,-0.7361,0.1844,0.1056,0.6134,0.7210],t=Tpr;
+  const f=r=>{const z=1+(A[0]+A[1]/t+A[2]/t**3+A[3]/t**4+A[4]/t**5)*r+(A[5]+A[6]/t+A[7]/t**2)*r*r
+      -A[8]*(A[6]/t+A[7]/t**2)*r**5+A[9]*(1+A[10]*r*r)*r*r/t**3*Math.exp(-A[10]*r*r);
+      return z-0.27*ppr/(r*t)};
+  let lo=1e-4,hi=3.5,flo=f(lo);
+  for(let i=0;i<200;i++){const m=(lo+hi)/2,fm=f(m);if(flo*fm<=0){hi=m}else{lo=m;flo=fm}}
+  const r=(lo+hi)/2;return 0.27*ppr/(r*Tpr);
+}
+function fmt(x,d){return isFinite(x)?x.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):"—"}
+function calc(){
+  const qsep=v('qsep'),gsep=v('gsep'),qst=v('qst'),gst=v('gst'),qo=v('qo'),api=v('api');
+  const p=v('p'),T=v('tf')+460,phi=v('phi'),sw=v('sw'),acft=v('acft');
+  const out=document.getElementById('out');
+  if([qsep,gsep,qst,gst,qo,api,p,T,phi,sw,acft].some(x=>!isFinite(x))||qo<=0||api<=8.811){
+    out.innerHTML='<div><span>Fill in every field with a number. Oil rate must be above 0 and API above 8.8.</span><span></span></div>';return}
+  const R=(qsep+qst)*1000/qo, gg=(qsep*gsep+qst*gst)/(qsep+qst), go=141.5/(131.5+api), Mo=5954/(api-8.811);
+  const gw=(R*gg+4584*go)/(R+132800*go/Mo);
+  const Tpc=187+330*gw-71.5*gw*gw, ppc=706-51.7*gw-11.1*gw*gw, Tpr=T/Tpc, ppr=p/ppc;
+  const zo=parseFloat(document.getElementById('zin').value);
+  const z=isFinite(zo)&&zo>0?zo:zDAK(Tpr,ppr);
+  const V=43560*phi*(1-sw)*acft, n=p*V/(z*10.73*T), G=379.4*n;
+  const fg=(R/379.4)/(R/379.4+350*go/Mo), Gg=G*fg, N=Gg/R;
+  const rows=[["GOR, R (scf/STB)",fmt(R,0)],["Avg gas SG, γg",fmt(gg,4)],["Oil SG, γo",fmt(go,4)],["Oil MW, Mo",fmt(Mo,1)],
+    ["Well-fluid SG, γw",fmt(gw,4)],["Tpc (°R) / ppc (psia)",fmt(Tpc,0)+" / "+fmt(ppc,0)],["Tpr / ppr",fmt(Tpr,2)+" / "+fmt(ppr,2)],
+    ["z"+(isFinite(zo)&&zo>0?" (override)":" (computed)"),fmt(z,3)],["HC pore volume (ft³)",fmt(V,0)],["Moles, n (lb-mol)",fmt(n,0)],
+    ["Total well fluid (Mscf)",fmt(G/1000,0)],["Gas mole fraction, fg",fmt(fg,4)]];
+  out.innerHTML=rows.map(r=>`<div><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')+
+    `<div class="big g"><span>Gas in place (Mscf)</span><span>${fmt(Gg/1000,0)}</span></div>`+
+    `<div class="big"><span>Condensate in place (STB)</span><span>${fmt(N,1)}</span></div>`;
+}
+function resetCalc(){for(const k in DEF)document.getElementById(k).value=DEF[k];calc()}
+calc();
+
+/* ---------- quiz ---------- */
+const Q=[
+ {s:"Which GOR range identifies a gas-condensate reservoir in this chapter?",o:["Below 2,000 scf/bbl","2,000–5,000 scf/bbl","5,000–100,000 scf/bbl","Above 100,000 scf/bbl"],a:2,e:"Gas condensate: 5,000–100,000 scf/bbl with API above 45°. Above 100,000 is lean or dry gas."},
+ {s:"Reservoir temperature is above the cricondentherm. What happens during depletion?",o:["Retrograde liquid forms below the dew point","No liquid forms in the reservoir; flow stays single-phase","Liquid forms as soon as production starts","A bubble point is reached first"],a:1,e:"Above the cricondentherm the depletion path never enters the two-phase envelope, so no liquid develops in the reservoir."},
+ {s:"In a constant volume depletion test, why is only gas removed from the cell?",o:["Liquid would damage the pump","Retrograde liquid is trapped as an immobile phase in the reservoir pores","Gas is easier to measure","To keep the pressure constant"],a:1,e:"The test mimics a volumetric reservoir where condensate saturation stays below the critical value and does not flow."},
+ {s:"Why is most of the condensate that forms far from the wellbore lost?",o:["It re-vaporizes completely at abandonment","Its saturation (≤ 10%) is below the critical saturation (about 10–20%), so it cannot flow","Water drive sweeps it away","It reacts with the rock"],a:1,e:"Immobile liquid stays in the pores unless the depletion plan includes gas cycling."},
+ {s:"Why does GOR increase as reservoir pressure declines?",o:["Separator efficiency rises at lower wellhead pressure","Heavy ends stay in the reservoir and separator efficiency falls as wellhead pressure drops","Water production increases","The dew point rises"],a:1,e:"Two reasons on slide 7: reservoir mechanisms controlling relative flow, and declining separator efficiency with lower flowing wellhead pressure."},
+ {s:"After pressure throughout the reservoir falls below the dew point, gas productivity often starts to rise. Why?",o:["The bank re-vaporizes immediately","Gas reaching the well is already leaner, so less liquid drops out nearby and condensate saturation there decreases","Permeability increases with depletion","The well is stimulated automatically"],a:1,e:"Liquid now drops out everywhere, so the near-well region gets leaner gas and its condensate saturation declines."},
+ {s:"On a pressure transient test, what indicates condensate blockage?",o:["A flatter gradient at late time","A steeper pressure gradient near the wellbore at short times","No pressure change","A sudden pressure increase at late time"],a:1,e:"Early-time data reflect near-well conditions; low gas mobility in the bank gives a steeper gradient. Late time gives far-field gas permeability."},
+ {s:"Which method vaporizes condensate around a single well by injecting dry gas and then producing it back?",o:["Gas cycling","Hydraulic fracturing","Huff & puff","Shutting in"],a:2,e:"Huff & puff: inject dry gas to vaporize the bank, then flow the well back."},
+ {s:"What is the main purpose of gas cycling?",o:["Increase gas sales early","Keep reservoir pressure above the dew point and displace the rich gas, so heavy ends are not stranded","Raise the dew point","Reduce the number of wells"],a:1,e:"Dry gas injection maintains pressure above the dew point and slowly displaces valuable heavy ends; the reservoir is blown down later."},
+ {s:"A higher producing GOR in a gas condensate usually means…",o:["More C5+ in the gas","Fewer pentanes and heavier components (leaner gas)","Higher liquid yield in bbl/MMscf","Lower API gravity"],a:1,e:"Higher GOR is associated with low concentrations of pentanes and heavier."}
+];
+let answered=0,correct=0;
+function buildQuiz(){
+  answered=0;correct=0;updScore();
+  const box=document.getElementById('quizBox');box.innerHTML='';
+  Q.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML=`<p class="stem">${i+1}. ${q.s}</p><div class="opts"></div><div class="fb" aria-live="polite"></div>`;
+    const opts=d.querySelector('.opts');
+    q.o.forEach((t,j)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=t;
+      b.onclick=()=>{opts.querySelectorAll('button').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right')});
+        if(j!==q.a)b.classList.add('wrong');else correct++;answered++;updScore();
+        d.querySelector('.fb').innerHTML=(j===q.a?'<b style="color:var(--ok)">Correct.</b> ':'<b style="color:var(--warn)">Not quite.</b> ')+q.e;};
+      opts.appendChild(b)});
+    box.appendChild(d)});
+}
+function updScore(){document.getElementById('score').textContent=`Score: ${correct} / ${answered} (of ${Q.length})`}
+buildQuiz();
+</script>
+</body>
+</html>

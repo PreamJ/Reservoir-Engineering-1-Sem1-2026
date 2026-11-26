@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-Phase Fluid Flow Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky slide-indexed contents rail + one reading column (same system as the Chapter 4 guide).
+   Brown = oil, teal = gas, blue = water; used the same way in text and figures. */
+:root{
+  --paper:#f3f6f7;
+  --surface:#ffffff;
+  --ink:#15212b;
+  --muted:#56656f;
+  --rule:#d5dde1;
+  --oil:#8a5a12;
+  --oil-soft:#f6ead3;
+  --gas:#1b7486;
+  --gas-soft:#e0eff2;
+  --water:#2e5fa8;
+  --water-soft:#e2eaf6;
+  --warn:#a8402a;
+  --warn-soft:#f6e3de;
+  --ok:#2f7a45;
+  --font-display:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e151a; --surface:#152029; --ink:#e3eaee; --muted:#98a7b0; --rule:#2a3943;
+    --oil:#e0a956; --oil-soft:#3a2c14; --gas:#62bccd; --gas-soft:#173640; --water:#7fa8e6; --water-soft:#1a2a44;
+    --warn:#ec8b74; --warn-soft:#3b211b; --ok:#71c38a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e151a; --surface:#152029; --ink:#e3eaee; --muted:#98a7b0; --rule:#2a3943;
+  --oil:#e0a956; --oil-soft:#3a2c14; --gas:#62bccd; --gas-soft:#173640; --water:#7fa8e6; --water-soft:#1a2a44;
+  --warn:#ec8b74; --warn-soft:#3b211b; --ok:#71c38a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16.5px;line-height:1.62}
+a{color:var(--gas)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--oil);outline-offset:2px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,4.5vw,2.9rem);font-weight:700}
+h2{font-size:1.75rem;font-weight:600}
+h3{font-size:1.2rem;font-weight:600;margin-top:1.6rem}
+p{margin:.7rem 0}
+ul,ol{padding-left:1.3rem;margin:.6rem 0}
+li{margin:.25rem 0}
+sub,sup{font-size:.72em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--rule);background:var(--surface)}
+header.top .wrap{padding-top:36px;padding-bottom:30px;display:grid;gap:10px}
+.eyebrow{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:70ch;color:var(--muted);margin:0}
+.legend-row{display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem;color:var(--muted)}
+.sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;padding-top:32px;padding-bottom:80px}
+nav.toc{position:sticky;top:20px;align-self:start;font-size:.88rem;max-height:calc(100vh - 40px);overflow-y:auto}
+nav.toc ol{list-style:none;padding:0;margin:0;display:grid;gap:1px}
+nav.toc a{display:grid;grid-template-columns:3.6em 1fr;gap:6px;text-decoration:none;color:var(--ink);padding:4px 8px;border-radius:6px}
+nav.toc a:hover{background:var(--gas-soft)}
+nav.toc .sl{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);padding-top:2px}
+nav.toc .part{font-family:var(--font-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:10px 8px 2px}
+main{min-width:0;max-width:800px}
+section.block{padding:30px 0 10px;border-top:1px solid var(--rule)}
+section.block:first-child{border-top:none;padding-top:0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.slides{font-family:var(--font-mono);font-size:.78rem;color:var(--muted);border:1px solid var(--rule);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:18px 20px;margin:16px 0}
+.key,.trap,.fill{padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+.key{border-left:4px solid var(--oil);background:var(--oil-soft)}
+.trap{border-left:4px solid var(--warn);background:var(--warn-soft)}
+.fill{border-left:4px solid var(--muted);background:var(--surface);border-top:1px solid var(--rule);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:.9rem;color:var(--muted)}
+.key>strong:first-child,.trap>strong:first-child,.fill>strong:first-child{display:block;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.key>strong:first-child{color:var(--oil)}
+.trap>strong:first-child{color:var(--warn)}
+.note{font-size:.9rem;color:var(--muted)}
+.oil{color:var(--oil);font-weight:600}
+.gas{color:var(--gas);font-weight:600}
+.water{color:var(--water);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:.84rem;color:var(--muted)}
+td.num,th.num{text-align:right}
+.tbl{overflow-x:auto;margin:14px 0}
+.eq{font-family:var(--font-mono);font-size:.96rem;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:13px 16px;margin:12px 0;overflow-x:auto;white-space:nowrap;line-height:1.9}
+.eq .lbl{float:right;color:var(--muted);font-size:.78rem;margin-left:20px}
+.where{font-size:.9rem;color:var(--muted);margin-top:-4px}
+figure{margin:18px 0;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px}
+figure .fig{overflow-x:auto}
+figure svg{display:block;width:100%;height:auto;min-width:440px}
+figcaption{font-size:.87rem;color:var(--muted);margin-top:8px}
+svg text{font-family:var(--font-body);fill:var(--ink)}
+svg .mut{fill:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two .card{margin:0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:2.3rem;margin:.6rem 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--gas);color:var(--surface);font-family:var(--font-mono);font-size:.8rem;display:grid;place-items:center}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 16px;margin:6px 0 12px}
+.ctrls label{display:block;font-size:.84rem;color:var(--muted)}
+.ctrls label input{display:block;margin-top:3px}
+input[type=number],select{font:inherit;font-family:var(--font-mono);font-size:.88rem;width:100%;padding:5px 7px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--oil)}
+.pvt input{text-align:right;min-width:70px}
+.pvt td{padding:4px 6px}
+.out{font-family:var(--font-mono);font-size:.86rem}
+.stat-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--rule);border-radius:8px;padding:8px 12px;background:var(--paper);min-width:130px}
+.stat b{display:block;font-family:var(--font-mono);font-size:1.05rem;color:var(--oil)}
+.stat span{font-size:.78rem;color:var(--muted)}
+.pill{display:inline-block;font-family:var(--font-mono);font-size:.75rem;padding:1px 8px;border-radius:99px;border:1px solid currentColor}
+.pill.ok{color:var(--ok)}
+.pill.bad{color:var(--warn)}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--gas);background:var(--gas);color:var(--surface);border-radius:6px;padding:6px 14px;font-size:.88rem;font-weight:500}
+.btn.ghost{background:transparent;color:var(--gas)}
+.q{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin:12px 0}
+.q p.stem{margin:0 0 10px;font-weight:500}
+.q .opts{display:grid;gap:6px}
+.q button.opt{text-align:left;background:var(--paper);border:1px solid var(--rule);color:var(--ink);border-radius:7px;padding:8px 12px;font-size:.93rem}
+.q button.opt:hover:not(:disabled){border-color:var(--gas)}
+.q button.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
+.q button.opt.wrong{border-color:var(--warn);background:var(--warn-soft)}
+.q .fb{font-size:.9rem;margin-top:10px;color:var(--muted)}
+.score{font-family:var(--font-mono);font-size:.9rem}
+details{border:1px solid var(--rule);border-radius:8px;padding:10px 14px;background:var(--surface);margin:12px 0}
+summary{cursor:pointer;font-weight:600}
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr;gap:10px}
+  nav.toc{position:static;max-height:none;border:1px solid var(--rule);border-radius:10px;padding:10px;background:var(--surface)}
+  nav.toc ol{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .two{grid-template-columns:1fr}
+  nav.toc ol{grid-template-columns:1fr}
+  body{font-size:16px}
+}
+
+.eq .lbl{float:none;display:block;margin:0 0 2px;line-height:1.4}
+</style>
+<style>
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:99px;padding:4px 12px;font-size:.84rem}
+.chip[aria-pressed="true"]{background:var(--gas);border-color:var(--gas);color:var(--surface)}
+.regime{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.regime div{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;background:var(--surface);font-size:.88rem}
+.regime b{display:block;font-size:.92rem;margin-bottom:2px}
+.layers td input{min-width:64px}
+@media (max-width:620px){.regime{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Reservoir Engineering I · Chapter 7 · Slides 1–61</div>
+    <h1>Single-Phase Fluid Flow in Reservoirs</h1>
+    <p class="lede">A detailed study guide: Darcy's law, how flow systems are classified, steady-state linear and radial flow, average permeability, flow in capillaries and fractures, the radial diffusivity equation, transient and pseudosteady-state solutions for oil and gas, productivity index, and superposition. Every section is tagged with its slides. All equations are in field units.</p>
+    <div class="legend-row">
+      <span><span class="sw" style="background:var(--oil)"></span>Oil / liquid</span>
+      <span><span class="sw" style="background:var(--gas)"></span>Gas</span>
+      <span><span class="sw" style="background:var(--water)"></span>Water / boundary</span>
+      <span><span class="sw" style="background:var(--warn)"></span>Common exam trap</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+<nav class="toc" aria-label="Contents">
+  <ol>
+    <li><a href="#big-picture"><span class="sl">S1–3</span><span>Big picture &amp; units</span></a></li>
+    <li class="part">2 · Darcy's law</li>
+    <li><a href="#darcy"><span class="sl">S3–5</span><span>Darcy's law</span></a></li>
+    <li><a href="#perm"><span class="sl">S6–8</span><span>Permeability, gradients, mobility</span></a></li>
+    <li class="part">3 · Classification</li>
+    <li><a href="#classify"><span class="sl">S9–12</span><span>Fluid &amp; geometry</span></a></li>
+    <li><a href="#time"><span class="sl">S13–17</span><span>Time regimes, diffusivity, t<sub>pss</sub></span></a></li>
+    <li class="part">4 · Steady state</li>
+    <li><a href="#linear"><span class="sl">S18–21</span><span>Linear flow</span></a></li>
+    <li><a href="#avgk"><span class="sl">S22–24, 31–32</span><span>Average permeability</span></a></li>
+    <li><a href="#capillary"><span class="sl">S25–27</span><span>Capillaries &amp; fractures</span></a></li>
+    <li><a href="#radial"><span class="sl">S28–32</span><span>Radial flow</span></a></li>
+    <li class="part">5 · Diffusivity equation</li>
+    <li><a href="#derive"><span class="sl">S33–38</span><span>Derivation</span></a></li>
+    <li class="part">6 · Transient</li>
+    <li><a href="#transient"><span class="sl">S39–43</span><span>Oil: line source</span></a></li>
+    <li><a href="#gas"><span class="sl">S44–47</span><span>Gas: pseudopressure</span></a></li>
+    <li class="part">7 · Pseudosteady state</li>
+    <li><a href="#pss"><span class="sl">S48–52</span><span>PSS oil &amp; gas</span></a></li>
+    <li><a href="#tool"><span class="sl">S40–52</span><span>Pressure explorer</span></a></li>
+    <li class="part">8–9</li>
+    <li><a href="#pi"><span class="sl">S53–55</span><span>Productivity index</span></a></li>
+    <li><a href="#super"><span class="sl">S56–61</span><span>Superposition</span></a></li>
+    <li><a href="#supertool"><span class="sl">S57–61</span><span>Superposition calculator</span></a></li>
+    <li class="part">Review</li>
+    <li><a href="#cheat"><span class="sl">—</span><span>Formula sheet</span></a></li>
+    <li><a href="#quiz"><span class="sl">—</span><span>Self-check quiz</span></a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ================= BIG PICTURE ================= -->
+<section class="block" id="big-picture">
+  <div class="sec-head"><h2>The big picture</h2><span class="slides">Slides 1–3</span></div>
+  <p>Chapters 3–6 used the <b>material balance</b>: a tank model that links average reservoir pressure to cumulative production. Your slide-1 note says it well: the MBE compares the <b>initial and present state</b> and has <b>nothing to do with time</b>. Engineers also need production <b>as a function of time</b>, and that needs a flow equation: <b>Darcy's law + mass balance</b>.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Part</th><th>What it gives you</th></tr></thead>
+    <tbody>
+      <tr><td>1–2</td><td>Introduction, Darcy's law</td><td>Rate ∝ (k/μ) × pressure gradient</td></tr>
+      <tr><td>3</td><td>Classification</td><td>Fluid type × geometry × time regime</td></tr>
+      <tr><td>4</td><td>Steady state</td><td>Simple rate equations (linear, radial; liquid, gas)</td></tr>
+      <tr><td>5</td><td>Radial differential equation</td><td>The diffusivity equation</td></tr>
+      <tr><td>6</td><td>Transient</td><td>Line-source (Ei) solution: basis of well testing</td></tr>
+      <tr><td>7</td><td>Pseudosteady state</td><td>Bounded reservoir: pressure falls linearly with time</td></tr>
+      <tr><td>8</td><td>Productivity index</td><td>J = q / drawdown</td></tr>
+      <tr><td>9</td><td>Superposition</td><td>Many wells, rate changes, boundaries</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Your slide-2 note: rate depends on drawdown (Δp) and on kh, and Darcy's law holds only for <b>laminar</b> flow.</p>
+  <h3>Field-unit constants you will see everywhere</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Constant</th><th>Where</th><th>Origin</th></tr></thead>
+    <tbody style="font-family:var(--font-mono);font-size:.86rem">
+      <tr><td>0.001127</td><td>Linear Darcy (bbl/d, md, ft², cp, psi/ft)</td><td>darcy units → field units</td></tr>
+      <tr><td>0.00708</td><td>Radial Darcy</td><td>2π × 0.001127</td></tr>
+      <tr><td>141.2</td><td>Radial, solved for Δp</td><td>1/0.00708</td></tr>
+      <tr><td>70.6 · 162.6</td><td>Transient (Ei / log form)</td><td>141.2/2 · 70.6 × 2.303</td></tr>
+      <tr><td>0.0002637</td><td>Diffusivity (ft²/hr)</td><td>0.001127 × 5.615 / 24</td></tr>
+      <tr><td>948</td><td>Ei argument, radius of investigation</td><td>1/(4 × 0.0002637)</td></tr>
+      <tr><td>0.23395</td><td>PSS pressure decline</td><td>5.615 / 24</td></tr>
+      <tr><td>0.003164 · 0.01988</td><td>Gas linear · radial SS</td><td>0.01988 = 2π × 0.003164</td></tr>
+      <tr><td>1422 · 1637</td><td>Gas PSS · gas transient</td><td>with T<sub>sc</sub> = 520 °R, p<sub>sc</sub> = 14.7 psia</td></tr>
+    </tbody>
+  </table></div>
+  <div class="fill"><strong>About the source</strong>Most equations in these slides are images, so their text was not readable. Equations here are the Craft &amp; Hawkins (3rd ed.) field-unit forms, which match the equation numbers and remarks that are readable (e.g. slide 49's 0.2339 = 5.616/24). Grey boxes mark places reconstructed from the textbook.</div>
+</section>
+
+<!-- ================= DARCY ================= -->
+<section class="block" id="darcy">
+  <div class="sec-head"><h2>Darcy's law</h2><span class="slides">Slides 3–5</span></div>
+  <p>The velocity of a homogeneous fluid in a porous medium is <b>proportional to the driving force</b> and <b>inversely proportional to the fluid viscosity</b>.</p>
+  <div class="eq"><span class="lbl">Eq. 7.1</span>ν = qB/A = −0.001127 · (k/μ) · ( dp/ds − 0.433·γ·cos α )</div>
+  <p class="where">ν apparent velocity, bbl/(d·ft²) · k md · μ cp · dp/ds psi/ft along the flow path s · γ specific gravity (water = 1) · α angle between flow direction and vertical downward.</p>
+  <div class="two">
+    <div class="card"><b>Driving force</b>
+      <ul style="margin-bottom:0"><li><b>Fluid pressure gradient</b> dp/ds</li><li><b>Hydraulic (gravity) gradient</b> 0.433γ cos α</li></ul></div>
+    <div class="card"><b>Why the minus sign?</b> (your slide-3 note)<br>Fluid flows from high to low pressure, so dp/ds is negative in the flow direction. The minus sign makes ν positive.</div>
+  </div>
+  <p><b>Mobility</b> λ = k/μ: effective permeability over phase viscosity. It controls how easily a phase flows for a given gradient.</p>
+  <h3>Apparent vs actual velocity (Slides 5–6)</h3>
+  <div class="eq">Apparent (Darcy) velocity: ν = qB/A &nbsp;&nbsp;&nbsp; Actual average forward velocity: v̄ = ν/φ</div>
+  <ul>
+    <li>A is the <b>total</b> cross-section (rock grains + pore channels), so ν is <b>not</b> the real speed of the fluid. It <b>underestimates</b> the actual velocity (your note).</li>
+    <li>v̄ = ν/φ assumes the fluid completely saturates the rock. Actual velocity varies from point to point because of <b>porosity</b>, <b>tortuosity</b> of the flow paths, and <b>dead pore spaces</b> with no flow.</li>
+    <li>B converts surface rate (stb/d) to reservoir rate.</li>
+  </ul>
+  <h3>When Darcy's law applies</h3>
+  <ul>
+    <li><b>Only laminar (viscous) flow.</b> At high velocities, e.g. large production or injection rates near the wellbore, flow becomes turbulent and the pressure gradient grows faster than the rate.</li>
+    <li>Not within individual pore channels, but over rock portions <b>large compared with the pore size</b> (a continuum average).</li>
+  </ul>
+</section>
+
+<!-- ================= PERM ================= -->
+<section class="block" id="perm">
+  <div class="sec-head"><h2>Permeability, gradients, datum and mobility ratio</h2><span class="slides">Slides 6–8</span></div>
+  <h3>Permeability</h3>
+  <ul>
+    <li>1 md = 0.001 darcy.</li>
+    <li><b>1 darcy</b>: a 1 cp fluid moves at <b>1 cm/s</b> under a pressure gradient of <b>1 atm/cm</b>.</li>
+    <li>Varies laterally and vertically. Typically <b>k<sub>v</sub> ≈ 0.1 k<sub>h</sub></b>.</li>
+    <li>Selected wells are cored throughout the field, measuring k and φ on <b>every foot</b> of core.</li>
+  </ul>
+  <h3>Gradients (Slide 7)</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Gradient</th><th>Typical value</th></tr></thead>
+    <tbody>
+      <tr><td>Hydraulic, salt water</td><td>up to about 0.500 psi/ft</td></tr>
+      <tr><td>Hydraulic, fresh water at 60 °F</td><td>0.433 psi/ft (depends on P, T, salinity)</td></tr>
+      <tr><td>Reservoir oils, high-pressure gas, gas condensate</td><td>0.10–0.30 psi/ft (depends on P, T, composition)</td></tr>
+      <tr><td>Fluid pressure gradient near the well</td><td>as high as <b>10 psi/ft</b> within a few feet, falling off <b>inversely with radius</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="key"><strong>Why the gradient is so steep near the well (your slide-7 note)</strong>
+  In radial flow the area is A = 2πrh. For the same q, A shrinks as r → r<sub>w</sub>, so velocity rises, and by Darcy's law so does dp/dr (∝ 1/r). Most of the pressure drop happens within a few feet of the well. High drawdown near the well can also pull water or gas toward it (<b>coning</b>).</div>
+  <h3>Correcting pressures to a datum (Slide 8)</h3>
+  <ol>
+    <li>Measured static well pressures are corrected to the <b>top of the perforated interval</b> using the gradient <b>in the well</b>.</li>
+    <li>Then up or down to the <b>datum</b> using the gradient of the <b>reservoir fluid</b>.</li>
+    <li><b>Datum level</b> = center of gravity of the initial hydrocarbon accumulation.</li>
+  </ol>
+  <h3>Mobility ratio</h3>
+  <div class="eq">M = λ<sub>displacing</sub>/λ<sub>displaced</sub> = λ<sub>w</sub>/λ<sub>o</sub> = (k<sub>w</sub>/μ<sub>w</sub>)/(k<sub>o</sub>/μ<sub>o</sub>) &nbsp; for waterflooding</div>
+  <p class="note">M &gt; 1 means the displacing water is more mobile than the oil and tends to finger through it; M ≤ 1 is favorable.</p>
+</section>
+
+<!-- ================= CLASSIFY ================= -->
+<section class="block" id="classify">
+  <div class="sec-head"><h2>Classifying reservoir flow systems</h2><span class="slides">Slides 9–12</span></div>
+  <p>Every flow problem is a combination of <b>(a) fluid type</b> × <b>(b) geometry</b> × <b>(c) time regime</b>. Pick one from each to choose the right equation.</p>
+  <h3>(a) Fluid type</h3>
+  <div class="eq">c = −(1/V)(dV/dp)</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Type</th><th>Example</th><th>Behavior</th></tr></thead>
+    <tbody>
+      <tr><td><b>Incompressible</b></td><td>(water, approximately)</td><td>V constant. No true incompressible fluid exists.</td></tr>
+      <tr><td><b>Slightly compressible</b></td><td>Oil, nearly all liquids</td><td>V = V<sub>R</sub>·e<sup>c(p<sub>R</sub>−p)</sup> ≈ V<sub>R</sub>[1 + c(p<sub>R</sub> − p)], c constant</td></tr>
+      <tr><td><b>Compressible</b></td><td>Gas</td><td>c<sub>g</sub> = 1/p − (1/z)(dz/dp), <b>not constant</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="where">R = reference condition. The ≈ form uses e<sup>x</sup> ≈ 1 + x for small x (since c is small).</p>
+  <h3>(b) Geometry (Slide 12)</h3>
+  <figure>
+    <div class="fig">
+    <svg viewBox="0 0 620 180" role="img" aria-label="Linear, radial and spherical flow geometries">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="var(--oil)"/></marker></defs>
+      <rect x="20" y="40" width="160" height="90" fill="var(--oil-soft)" stroke="var(--oil)"/>
+      <g stroke="var(--oil)" stroke-width="2" marker-end="url(#ah)"><line x1="30" y1="60" x2="168" y2="60"/><line x1="30" y1="85" x2="168" y2="85"/><line x1="30" y1="110" x2="168" y2="110"/></g>
+      <text x="100" y="160" text-anchor="middle" font-size="13" font-weight="600">Linear</text>
+      <circle cx="310" cy="85" r="62" fill="var(--oil-soft)" stroke="var(--oil)"/>
+      <circle cx="310" cy="85" r="6" fill="var(--ink)"/>
+      <g stroke="var(--oil)" stroke-width="2" marker-end="url(#ah)">
+        <line x1="368" y1="85" x2="322" y2="85"/><line x1="252" y1="85" x2="298" y2="85"/><line x1="310" y1="27" x2="310" y2="73"/><line x1="310" y1="143" x2="310" y2="97"/>
+        <line x1="351" y1="44" x2="319" y2="76"/><line x1="269" y1="126" x2="301" y2="94"/><line x1="351" y1="126" x2="319" y2="94"/><line x1="269" y1="44" x2="301" y2="76"/></g>
+      <text x="310" y="170" text-anchor="middle" font-size="13" font-weight="600">Radial (2-D)</text>
+      <circle cx="520" cy="85" r="62" fill="var(--oil-soft)" stroke="var(--oil)"/>
+      <ellipse cx="520" cy="85" rx="62" ry="18" fill="none" stroke="var(--oil)" stroke-dasharray="3 3"/>
+      <circle cx="520" cy="85" r="5" fill="var(--ink)"/>
+      <g stroke="var(--oil)" stroke-width="2" marker-end="url(#ah)"><line x1="520" y1="27" x2="520" y2="74"/><line x1="520" y1="143" x2="520" y2="96"/><line x1="568" y1="60" x2="530" y2="80"/><line x1="472" y1="110" x2="510" y2="90"/><line x1="568" y1="110" x2="530" y2="90"/><line x1="472" y1="60" x2="510" y2="80"/></g>
+      <text x="520" y="170" text-anchor="middle" font-size="13" font-weight="600">Spherical (3-D)</text>
+    </svg>
+    </div>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Geometry</th><th>Flow lines</th><th>Cross-section</th><th>Example (your notes)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Linear</b></td><td>Parallel</td><td>Constant</td><td>Core plugs, flow in pipes, flow into a fracture</td></tr>
+      <tr><td><b>Radial</b></td><td>Straight, converge in 2-D toward a well</td><td>Decreases toward the center (2πrh)</td><td>Fully penetrating vertical well</td></tr>
+      <tr><td><b>Spherical</b></td><td>Straight, converge in 3-D to a point</td><td>Decreases faster (4πr²)</td><td>Partial penetration, a single perforation shot</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= TIME ================= -->
+<section class="block" id="time">
+  <div class="sec-head"><h2>Time regimes, diffusivity and t<sub>pss</sub></h2><span class="slides">Slides 13–17</span></div>
+  <p><b>Setup (Slide 14):</b> one well in a circular reservoir of radius r<sub>e</sub>, constant thickness and rock properties (isotropic), producing at a constant rate after a disturbance.</p>
+  <h3>Diffusion of pressure (Slide 15)</h3>
+  <p>When the rate changes at the well, a pressure disturbance moves outward. Its speed is set by the <b>diffusivity</b> (your note: η measures how fast pressure changes travel through the formation):</p>
+  <div class="eq">η = 0.0002637·k / (φ·μ·c<sub>t</sub>) &nbsp; ft²/hr &nbsp;&nbsp;&nbsp; c<sub>t</sub> = c<sub>o</sub>S<sub>o</sub> + c<sub>w</sub>S<sub>w</sub> + c<sub>g</sub>S<sub>g</sub> + c<sub>f</sub></div>
+  <p class="where">k effective permeability of the flowing phase (md) · φ total effective porosity · μ viscosity of the flowing phase (cp) · c<sub>t</sub> total compressibility (1/psi) · c<sub>f</sub> = (change in pore volume)/(pore volume)/Δp.</p>
+  <div class="regime">
+    <div style="border-top:4px solid var(--gas)"><b>Transient</b>Pressure travels at a rate ∝ η. Boundary not felt: <b>infinite-acting</b>.</div>
+    <div style="border-top:4px solid var(--muted)"><b>Late transient</b>Pressure has reached the boundary but has not stabilized. No longer ∝ η.</div>
+    <div style="border-top:4px solid var(--oil)"><b>Pseudosteady state</b>Every point declines at the <b>same constant rate</b>, linear in time. Closed (no-flow) boundary.</div>
+    <div style="border-top:4px solid var(--water)"><b>Steady state</b>Pressure constant everywhere. Production replaced by equal mass from outside (e.g. water influx).</div>
+  </div>
+  <div class="eq"><span class="lbl">time to reach PSS, hours</span>t<sub>pss</sub> ≈ 1200·φ·μ·c<sub>t</sub>·r<sub>e</sub>² / k</div>
+  <ul>
+    <li>If a well is <b>shut in</b>, it takes roughly t<sub>pss</sub> hours for pressure to equalize so that the measured bottom-hole pressure equals the <b>average drainage-area pressure</b>. Your note: shut in for less than t<sub>pss</sub> and the measured pressure is <b>lower</b> than the true average.</li>
+    <li><b>Gas reservoirs reach PSS faster</b> than oil reservoirs: μ<sub>g</sub> is so much lower that it more than offsets the higher c<sub>g</sub>.</li>
+    <li>Gas wells are usually on <b>wider spacing</b> (larger r<sub>e</sub>) than oil wells.</li>
+  </ul>
+  <div class="trap"><strong>Exam trap</strong>
+  Steady state and pseudosteady state are different. <b>SS</b>: pressure does not change with time (needs pressure support at the boundary). <b>PSS</b>: pressure changes with time, but at the same rate everywhere (closed boundary).</div>
+</section>
+
+<!-- ================= LINEAR ================= -->
+<section class="block" id="linear">
+  <div class="sec-head"><h2>Steady-state linear flow</h2><span class="slides">Slides 18–21</span></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Fluid</th><th>Equation</th><th>Assumptions</th></tr></thead>
+    <tbody style="font-size:.9rem">
+      <tr><td><b>Incompressible</b></td><td style="font-family:var(--font-mono)">qB = 0.001127·kA(p<sub>1</sub> − p<sub>2</sub>)/(μL)</td><td>B, q, μ, k independent of p</td></tr>
+      <tr><td><b>Slightly compressible</b></td><td style="font-family:var(--font-mono)">q<sub>R</sub> = [0.001127·kA/(μcL)]·ln{[1 + c(p<sub>R</sub>−p<sub>2</sub>)]/[1 + c(p<sub>R</sub>−p<sub>1</sub>)]}</td><td>c constant over the pressure drop; qB = q<sub>R</sub>[1 + c(p<sub>R</sub> − p)]</td></tr>
+      <tr><td><b>Gas, p &lt; 1,500–2,000 psia</b> (Eq. 7.10)</td><td style="font-family:var(--font-mono)">q<sub>sc</sub> = 0.003164·T<sub>sc</sub>Ak(p<sub>1</sub>² − p<sub>2</sub>²)/(p<sub>sc</sub>TLzμ)</td><td>T, k and μz constant; q in scf/d</td></tr>
+      <tr><td><b>Gas, p &gt; 2,000 psia</b></td><td style="font-family:var(--font-mono)">q<sub>sc</sub> = 0.006328·T<sub>sc</sub>Ak(p<sub>1</sub> − p<sub>2</sub>)/[p<sub>sc</sub>TL(μz/p)]</td><td>μz/p constant</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>Gas expands as pressure drops, so its velocity is <b>greater at the downstream end</b>. Mass rate is constant, volume rate is not.</li>
+    <li>Your slide-20/21 notes: at low pressure μz ≈ constant, so the gas equation is in p². At high pressure μz/p ≈ constant and the equation goes back to a <b>linear-in-p form like a liquid</b>.</li>
+    <li>Slide 18: k varies with <b>net overburden pressure</b> = gross overburden − internal fluid pressure. As fluid pressure drops, net stress rises and k can decrease.</li>
+  </ul>
+  <div class="key"><strong>Why the gas uses p² (your note)</strong>
+  If properties change with pressure you cannot just plug numbers into Darcy's law: you must integrate. For gas, Bμ ∝ μz/p, so integrating (p/μz)dp with μz constant gives (p<sub>1</sub>² − p<sub>2</sub>²)/2.</div>
+</section>
+
+<!-- ================= AVG K ================= -->
+<section class="block" id="avgk">
+  <div class="sec-head"><h2>Average permeability</h2><span class="slides">Slides 22–24, 31–32</span></div>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Beds in series (flow crosses each bed)</th><th>Beds in parallel (layers side by side)</th></tr></thead>
+    <tbody style="font-family:var(--font-mono);font-size:.88rem">
+      <tr><td style="font-family:var(--font-body)"><b>Linear</b></td><td>k̄ = L / Σ(L<sub>j</sub>/k<sub>j</sub>) &nbsp;(Eq. 7.12)</td><td>k̄ = Σk<sub>j</sub>h<sub>j</sub> / Σh<sub>j</sub> &nbsp;(or Σk<sub>j</sub>A<sub>j</sub>/ΣA<sub>j</sub>)</td></tr>
+      <tr><td style="font-family:var(--font-body)"><b>Radial</b></td><td>k̄ = ln(r<sub>e</sub>/r<sub>w</sub>) / Σ[ln(r<sub>j</sub>/r<sub>j−1</sub>)/k<sub>j</sub>]</td><td>k̄ = Σk<sub>j</sub>h<sub>j</sub> / Σh<sub>j</sub></td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>Series</b> = harmonic average (dominated by the <b>lowest</b> k). Same q through every bed, pressure drops add up.</li>
+    <li><b>Parallel</b> = thickness-weighted arithmetic average (dominated by the <b>highest</b> k). Same Δp across every layer, rates add up.</li>
+    <li><b>kh = flow capacity</b> (Slide 31): the ability of the formation to flow, combining heterogeneous layers.</li>
+    <li>Eq. 7.12 was derived for an incompressible fluid, but it applies to gas too: substituting the gas equation gives the same result, and permeability is a property of the rock, not the fluid.</li>
+  </ul>
+  <div class="key"><strong>Formation damage (your slide-32 note)</strong>
+  A damaged zone of permeability k<sub>s</sub> out to r<sub>s</sub> is a radial series case. Because ln(r/r<sub>w</sub>) weights the near-well rings heavily, a thin damaged zone can cut k̄ a lot.
+  <div class="eq" style="margin-bottom:0">k̄ = ln(r<sub>e</sub>/r<sub>w</sub>) / [ ln(r<sub>s</sub>/r<sub>w</sub>)/k<sub>s</sub> + ln(r<sub>e</sub>/r<sub>s</sub>)/k ]</div></div>
+
+  <div class="card">
+    <b>Average-permeability calculator</b>
+    <div class="chip-row" role="group" aria-label="Arrangement">
+      <button type="button" class="chip kchip" data-mode="ls" aria-pressed="true">Linear, series</button>
+      <button type="button" class="chip kchip" data-mode="rs" aria-pressed="false">Radial, series</button>
+      <button type="button" class="chip kchip" data-mode="p" aria-pressed="false">Parallel (linear or radial)</button>
+    </div>
+    <p class="note" id="kHint" style="margin:4px 0"></p>
+    <div class="tbl"><table class="pvt layers"><thead><tr><th>Bed</th><th id="kCol">Length L<sub>j</sub>, ft</th><th>k<sub>j</sub>, md</th></tr></thead><tbody id="kBody"></tbody></table></div>
+    <div class="stat-row" id="kOut"></div>
+  </div>
+</section>
+
+<!-- ================= CAPILLARY ================= -->
+<section class="block" id="capillary">
+  <div class="sec-head"><h2>Flow through capillaries and fractures</h2><span class="slides">Slides 25–27</span></div>
+  <p>It is instructive to treat the pore space as <b>bundles of parallel capillary tubes</b>. For one tube of length L and inner radius r<sub>0</sub>, laminar flow of an incompressible fluid:</p>
+  <div class="eq"><span class="lbl">Poiseuille</span>q = π·r<sub>0</sub><sup>4</sup>·(p<sub>1</sub> − p<sub>2</sub>) / (8·μ·L)</div>
+  <div class="eq"><span class="lbl">Darcy, A<sub>c</sub> = πr<sub>0</sub>²</span>q = k·A<sub>c</sub>·(p<sub>1</sub> − p<sub>2</sub>) / (μ·L)</div>
+  <p>Setting them equal (consistent units):</p>
+  <div class="two">
+    <div class="card"><b>Capillary tube</b><div class="eq" style="margin:8px 0">k = r<sub>0</sub>² / 8</div><span class="note">With diameter d in inches: k ≈ 20 × 10<sup>6</sup>·d² darcy</span></div>
+    <div class="card"><b>Fracture (slit) of width W</b><div class="eq" style="margin:8px 0">q = W²·A<sub>c</sub>Δp/(12μL) ⇒ k = W² / 12</div><span class="note">With W in inches: k ≈ 54 × 10<sup>6</sup>·W² darcy</span></div>
+  </div>
+  <div class="key"><strong>Why fractures matter</strong>
+  A fracture only 0.001 in. wide has k ≈ 54 darcies, thousands of times a typical matrix. This is why natural fractures dominate flow in tight rocks, and why hydraulic fracturing works.</div>
+  <p class="note">Your slide-26 note: when plotting these relationships, use log axes.</p>
+</section>
+
+<!-- ================= RADIAL ================= -->
+<section class="block" id="radial">
+  <div class="sec-head"><h2>Steady-state radial flow</h2><span class="slides">Slides 28–32</span></div>
+  <div class="eq"><span class="lbl">incompressible, q in stb/d</span>q = 0.00708·k·h·(p<sub>e</sub> − p<sub>w</sub>) / [ μ·B·ln(r<sub>e</sub>/r<sub>w</sub>) ]</div>
+  <div class="eq"><span class="lbl">pressure at any r</span>p = p<sub>w</sub> + [ qμB / (0.00708·kh) ]·ln(r/r<sub>w</sub>)</div>
+  <div class="eq"><span class="lbl">slightly compressible, ref. at p<sub>w</sub></span>q<sub>R</sub> = [0.00708·kh / (μ·c·ln(r<sub>e</sub>/r<sub>w</sub>))]·ln[1 + c(p<sub>e</sub> − p<sub>w</sub>)]</div>
+  <div class="eq"><span class="lbl">gas, q in scf/d</span>q<sub>sc</sub> = 0.01988·k·h·T<sub>sc</sub>(p<sub>e</sub>² − p<sub>w</sub>²) / [ p<sub>sc</sub>·T·(μz)·ln(r<sub>e</sub>/r<sub>w</sub>) ] &nbsp;≈ 0.703·kh(p<sub>e</sub>² − p<sub>w</sub>²)/[Tμz·ln(r<sub>e</sub>/r<sub>w</sub>)]</div>
+  <p class="where">For gas, μz constant below 1,500–2,000 psia; above it, μz/p constant and the equation becomes linear in Δp (constant ×2 → 0.03976).</p>
+  <h3>Where the inputs come from (Slide 28)</h3>
+  <div class="tbl"><table><tbody>
+    <tr><td>r<sub>e</sub></td><td>Inferred from well spacing (e.g. 40 acres → r<sub>e</sub> = √(40·43,560/π) ≈ 745 ft)</td></tr>
+    <tr><td>r<sub>w</sub></td><td>From the bit diameter</td></tr>
+    <tr><td>p<sub>e</sub></td><td>Static well pressure, corrected to the middle of the producing interval</td></tr>
+    <tr><td>p<sub>w</sub></td><td>Flowing well pressure during stabilized flow, corrected to the middle of the producing interval</td></tr>
+  </tbody></table></div>
+  <div class="key"><strong>Your slide-28 notes</strong>
+  Steady state is only possible if fluid is <b>supplied at the boundary</b> (pressure support at r<sub>e</sub>). Velocity is highest near the well, so the pressure drop is concentrated there: pressure is linear in ln r, not in r.</div>
+  <p>See the interactive pressure profile in the <a href="#tool">pressure explorer</a>, which also shows a damaged zone.</p>
+</section>
+
+<!-- ================= DERIVE ================= -->
+<section class="block" id="derive">
+  <div class="sec-head"><h2>Developing the radial differential equation</h2><span class="slides">Slides 33–38</span></div>
+  <p>Time-dependent flow needs a differential equation. Combine three things:</p>
+  <ol class="steps">
+    <li><b>Mass balance</b> (continuity) on a ring of thickness Δr at radius r: mass in − mass out = accumulation (your notes: mass entering vs leaving; accumulated mass changes pressure).</li>
+    <li><b>Darcy's law</b> for the flux (laminar flow).</li>
+    <li>An <b>equation of state</b> for the fluid density ρ(p).</li>
+  </ol>
+  <figure>
+    <div class="fig">
+    <svg viewBox="0 0 560 200" role="img" aria-label="Radial ring element of thickness delta r at radius r with mass flowing in and out">
+      <circle cx="120" cy="100" r="90" fill="none" stroke="var(--rule)"/>
+      <circle cx="120" cy="100" r="70" fill="var(--oil-soft)" stroke="var(--oil)"/>
+      <circle cx="120" cy="100" r="50" fill="var(--paper)" stroke="var(--oil)"/>
+      <circle cx="120" cy="100" r="6" fill="var(--ink)"/>
+      <line x1="120" y1="100" x2="170" y2="100" stroke="var(--muted)"/><text x="140" y="94" font-size="11" class="mut">r</text>
+      <line x1="170" y1="118" x2="190" y2="118" stroke="var(--ink)"/><text x="174" y="133" font-size="11">Δr</text>
+      <text x="260" y="60" font-size="13">Mass in at r + Δr: &nbsp;(2π(r+Δr)h·ρν)<tspan baseline-shift="sub" font-size="9">r+Δr</tspan>·Δt</text>
+      <text x="260" y="88" font-size="13">Mass out at r: &nbsp;(2πrh·ρν)<tspan baseline-shift="sub" font-size="9">r</tspan>·Δt</text>
+      <text x="260" y="116" font-size="13">Accumulation: &nbsp;2πrhΔr·[(φρ)<tspan baseline-shift="sub" font-size="9">t+Δt</tspan> − (φρ)<tspan baseline-shift="sub" font-size="9">t</tspan>]</text>
+      <text x="260" y="150" font-size="12" class="mut">flow is toward the well (inward)</text>
+    </svg>
+    </div>
+  </figure>
+  <div class="eq"><span class="lbl">Eq. 7.28 continuity, any fluid</span>(1/r)·∂(r·ρ·ν)/∂r = ∂(φρ)/∂t &nbsp;&nbsp;(ν taken positive toward the well)</div>
+  <div class="eq"><span class="lbl">Darcy</span>ν = 0.001127·(k/μ)·∂p/∂r &nbsp;(magnitude, inward)</div>
+  <div class="eq"><span class="lbl">Eq. 7.32, general radial PDE</span>(0.0002637/r)·∂/∂r( ρ·(k/μ)·r·∂p/∂r ) = ∂(φρ)/∂t</div>
+  <p>Eq. 7.32 describes <b>any fluid</b> flowing radially in porous media, under the single condition that flow is <b>laminar</b> (Darcy). The fluid type enters only through ρ(p).</p>
+  <h3>Slightly compressible fluid → diffusivity equation (Slides 39–40)</h3>
+  <div class="eq">ρ = ρ<sub>R</sub>·e<sup>c(p − p<sub>R</sub>)</sup> &nbsp;⇒&nbsp; ∂²p/∂r² + (1/r)∂p/∂r + c(∂p/∂r)² = [φμc<sub>t</sub>/(0.0002637·k)]·∂p/∂t</div>
+  <p>The term c(∂p/∂r)² is very small for liquids and is dropped:</p>
+  <div class="eq"><span class="lbl">radial diffusivity equation</span>∂²p/∂r² + (1/r)·∂p/∂r = (1/η)·∂p/∂t, &nbsp;&nbsp; η = 0.0002637·k/(φμc<sub>t</sub>)</div>
+  <p class="where">Assumes k and μ constant, homogeneous and isotropic rock, single phase, laminar flow. The equation is <b>linear</b>, which is what makes superposition possible later.</p>
+</section>
+
+<!-- ================= TRANSIENT ================= -->
+<section class="block" id="transient">
+  <div class="sec-head"><h2>Transient flow of oil: the line-source solution</h2><span class="slides">Slides 39–43</span></div>
+  <h3>Conditions (Slide 40)</h3>
+  <ol>
+    <li><b>Initial:</b> at t = 0, p = p<sub>i</sub> everywhere (found from a shut-in; no flow, uniform pressure).</li>
+    <li><b>Inner boundary:</b> constant rate q at the wellbore.</li>
+    <li><b>Outer boundary:</b> infinite reservoir, p → p<sub>i</sub> as r → ∞.</li>
+  </ol>
+  <p class="note">Your notes add: isotropic (k<sub>x</sub> = k<sub>y</sub> = k<sub>z</sub>), homogeneous, and during this period the well cannot yet detect any boundary.</p>
+  <div class="eq"><span class="lbl">Eq. 7.36, line-source solution</span>p(r,t) = p<sub>i</sub> + (70.6·qBμ/kh)·Ei( −948·φμc<sub>t</sub>r² / (k·t) )</div>
+  <p class="where">t in hours. Ei(−x) = −∫<sub>x</sub><sup>∞</sup>(e<sup>−u</sup>/u)du is the exponential integral; it is negative, so p &lt; p<sub>i</sub>.</p>
+  <h3>Log approximation (Slide 43)</h3>
+  <p>When the argument x = 948φμc<sub>t</sub>r²/(kt) &lt; 0.01, Ei(−x) ≈ ln(1.781x). At the wellbore this holds after a very short time, giving:</p>
+  <div class="eq"><span class="lbl">Eq. 7.37</span>p<sub>wf</sub> = p<sub>i</sub> − (162.6·qBμ/kh)·[ log( k·t / (φμc<sub>t</sub>r<sub>w</sub>²) ) − 3.23 ]</div>
+  <div class="key"><strong>Basis of transient well testing</strong>
+  p<sub>wf</sub> vs log t is a <b>straight line</b> with slope m = 162.6·qBμ/(kh) psi per log cycle. Measure the slope, then <b>k = 162.6·qBμ/(m·h)</b>. (Your note: the straight portion of the plot is where Ei can be replaced by the log; early-time deviations come from effects like the well just opened after shut-in.)</div>
+  <h3>Radius of investigation (your slide-42 note)</h3>
+  <div class="eq">r<sub>inv</sub> = √( k·t / (948·φμc<sub>t</sub>) ) &nbsp; ft</div>
+  <p>Slide 42 shows pressure vs radius at several times for a well starting at about 3,600 psi. The pressure drop is confined to a region that grows with √t, and within it pressure is linear in log r. That region is the drainage reached so far.</p>
+</section>
+
+<!-- ================= GAS ================= -->
+<section class="block" id="gas">
+  <div class="sec-head"><h2>Transient flow of gas: real-gas pseudopressure</h2><span class="slides">Slides 44–47</span></div>
+  <p>For gas, ρ = pM/(zRT), and μ and z vary strongly with pressure, so the PDE is <b>nonlinear in p</b>. The fix is to change variables.</p>
+  <div class="eq"><span class="lbl">real-gas pseudopressure</span>m(p) = 2∫<sub>p<sub>0</sub></sub><sup>p</sup> p/(μz) dp &nbsp; psi²/cp</div>
+  <div class="eq"><span class="lbl">gas</span>∂²m/∂r² + (1/r)∂m/∂r = [φμc<sub>t</sub>/(0.0002637k)]·∂m/∂t</div>
+  <div class="eq"><span class="lbl">oil</span>∂²p/∂r² + (1/r)∂p/∂r = [φμc<sub>t</sub>/(0.0002637k)]·∂p/∂t</div>
+  <div class="two">
+    <div class="card"><b>Differences (Slide 46)</b><ul style="margin-bottom:0"><li><b>m(p)</b> instead of p.</li><li>The pressure-gradient-squared term that was dropped for oil can be large for gas; m(p) absorbs it.</li><li>For gas, μ and c<sub>t</sub> depend on pressure, so the equation is still slightly nonlinear (Eq. 7.45 has no exact analytical solution).</li></ul></div>
+    <div class="card"><b>m(p) behavior (your slide-45 note)</b><ul style="margin-bottom:0"><li><b>Low p</b> (μz ≈ const): m(p) ∝ p², like the p² method.</li><li><b>High p</b> (μz/p ≈ const): m(p) ∝ p, like a liquid.</li><li>Oil works in p; gas works in m(p).</li></ul></div>
+  </div>
+  <div class="eq"><span class="lbl">Eq. 7.46, approx. solution at the sandface</span>m(p<sub>wf</sub>) = m(p<sub>i</sub>) − 57,895·(p<sub>sc</sub>/T<sub>sc</sub>)·(q·T/kh)·[ log( k·t / (φμ<sub>i</sub>c<sub>ti</sub>r<sub>w</sub>²) ) − 3.23 ]</div>
+  <p class="where">q in Mscf/d (with p<sub>sc</sub> = 14.7 psia and T<sub>sc</sub> = 520 °R the coefficient is about 1,637). μ and c<sub>t</sub> evaluated at p<sub>i</sub>. Obtained from finite-difference solutions. Used to compute the flowing sandface pressure of a gas well.</p>
+</section>
+
+<!-- ================= PSS ================= -->
+<section class="block" id="pss">
+  <div class="sec-head"><h2>Pseudosteady-state flow</h2><span class="slides">Slides 48–52</span></div>
+  <p>Once the pressure disturbance has reached the boundary everywhere, the reservoir is no longer infinite-acting. Same PDE, same initial condition, constant rate at the well, but a <b>new outer boundary: no flow</b> (∂p/∂r = 0 at r<sub>e</sub>).</p>
+  <h3>Oil (Slide 49)</h3>
+  <div class="eq"><span class="lbl">Eq. 7.47</span>p<sub>wf</sub> = p<sub>i</sub> − 0.23395·qB·t / (φc<sub>t</sub>Ah) − 70.6·(qBμ/kh)·ln( 2.2458·A / (C<sub>A</sub>·r<sub>w</sub>²) )</div>
+  <p class="where">A drainage area ft² · C<sub>A</sub> shape factor (Table 7.2) · t hours · 0.23395 = 5.615/24.</p>
+  <ul>
+    <li>Valid only after t &gt; t<sub>pss</sub>.</li>
+    <li>Every point, and the <b>average pressure</b>, declines at the same rate:
+    <div class="eq">dp/dt = −0.23395·qB/(φc<sub>t</sub>Ah) &nbsp;&nbsp; p̄ = p<sub>i</sub> − 0.23395·qBt/(φc<sub>t</sub>Ah)</div></li>
+    <li>That constant rate is just a material balance: c<sub>t</sub> = −(dV/dp)/V, with V = φAh.</li>
+  </ul>
+  <div class="eq"><span class="lbl">drawdown from p̄</span>p̄ − p<sub>wf</sub> = 70.6·(qBμ/kh)·ln( 2.2458A / (C<sub>A</sub>r<sub>w</sub>²) ) &nbsp;=&nbsp; 141.2·(qBμ/kh)·[ ln(r<sub>e</sub>/r<sub>w</sub>) − 0.75 ] &nbsp;(circle)</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Drainage shape, well position</th><th class="num">C<sub>A</sub></th></tr></thead>
+    <tbody>
+      <tr><td>Circle, centered</td><td class="num">31.62</td></tr>
+      <tr><td>Hexagon, centered</td><td class="num">31.6</td></tr>
+      <tr><td>Square, centered</td><td class="num">30.88</td></tr>
+      <tr><td>Equilateral triangle, centered</td><td class="num">27.6</td></tr>
+      <tr><td>2:1 rectangle, centered</td><td class="num">21.84</td></tr>
+      <tr><td>4:1 rectangle, centered</td><td class="num">5.38</td></tr>
+    </tbody>
+  </table></div>
+  <div class="key"><strong>Your slide-49/50 notes</strong>
+  <ul style="margin:4px 0 0">
+    <li>C<sub>A</sub> depends on drainage shape and <b>where the well sits</b> in it. Larger C<sub>A</sub> → smaller drawdown (compact, centered drainage is most efficient). Off-center wells in elongated areas have small C<sub>A</sub>.</li>
+    <li>In PSS, p<sub>wf</sub> falls linearly with t, so the slope gives the <b>drainage area</b> (pore volume): the idea behind "flowing material balance".</li>
+    <li>p<sub>wf</sub> drops by the same amount as p̄ over time (constant drawdown).</li>
+  </ul></div>
+  <h3>Gas (Slide 52)</h3>
+  <div class="eq">q<sub>g</sub> = k·h·[ m(p̄) − m(p<sub>wf</sub>) ] / { 1422·T·[ ln(r<sub>e</sub>/r<sub>w</sub>) − 0.75 ] } &nbsp;= J<sub>g</sub>·[ m(p̄) − m(p<sub>wf</sub>) ]</div>
+  <p class="where">q<sub>g</sub> in Mscf/d, T in °R. Same initial and boundary conditions as for oil.</p>
+</section>
+
+<!-- ================= TOOL ================= -->
+<section class="block" id="tool">
+  <div class="sec-head"><h2>Pressure explorer</h2><span class="slides">Slides 28, 40–52</span></div>
+  <p class="note">Example oil well (illustrative, not from the slides): 160-acre circular drainage, p<sub>i</sub> = 3,600 psi. Edit any value.</p>
+  <div class="card">
+    <div class="ctrls">
+      <label for="tq">q, stb/d<input id="tq" type="number" value="500" step="any"></label>
+      <label for="tb">B, rb/stb<input id="tb" type="number" value="1.2" step="any"></label>
+      <label for="tmu">μ, cp<input id="tmu" type="number" value="1.5" step="any"></label>
+      <label for="tk">k, md<input id="tk" type="number" value="50" step="any"></label>
+      <label for="th">h, ft<input id="th" type="number" value="40" step="any"></label>
+      <label for="tphi">φ<input id="tphi" type="number" value="0.2" step="any"></label>
+      <label for="tct">c<sub>t</sub>, 1/psi<input id="tct" type="number" value="1.5e-5" step="any"></label>
+      <label for="trw">r<sub>w</sub>, ft<input id="trw" type="number" value="0.33" step="any"></label>
+      <label for="tre">r<sub>e</sub>, ft<input id="tre" type="number" value="1490" step="any"></label>
+      <label for="tpi">p<sub>i</sub>, psi<input id="tpi" type="number" value="3600" step="any"></label>
+    </div>
+    <div class="chip-row" role="group" aria-label="View">
+      <button type="button" class="chip vchip" data-v="time" aria-pressed="true">p<sub>wf</sub> vs time</button>
+      <button type="button" class="chip vchip" data-v="profile" aria-pressed="false">Transient p vs r</button>
+      <button type="button" class="chip vchip" data-v="ss" aria-pressed="false">Steady-state profile &amp; damage</button>
+    </div>
+    <div id="tExtra"></div>
+    <div class="stat-row" id="tStats"></div>
+    <div class="fig" id="tChart"></div>
+    <p class="note" id="tNote"></p>
+  </div>
+</section>
+
+<!-- ================= PI ================= -->
+<section class="block" id="pi">
+  <div class="sec-head"><h2>Productivity index</h2><span class="slides">Slides 53–55</span></div>
+  <div class="eq">J = PI = q / (p̄ − p<sub>wf</sub>) &nbsp; stb/d/psi</div>
+  <ul>
+    <li>Flow the well long enough to reach <b>PSS</b>. Only then is J constant, because the pressure at every point changes at the same rate and the drawdown stays fixed.</li>
+    <li>For an open hole fully penetrating a circular formation, normal to the strata, with <b>no permeability alteration</b> near the well:
+      <div class="eq">J = 0.00708·kh / { μB·[ ln(r<sub>e</sub>/r<sub>w</sub>) − 0.75 ] } &nbsp;(PSS, with p̄)<br>J = 0.00708·kh / [ μB·ln(r<sub>e</sub>/r<sub>w</sub>) ] &nbsp;(SS, with p<sub>e</sub>)</div></li>
+    <li><b>Specific PI</b> J<sub>s</sub> = J/h compares wells of different thickness.</li>
+  </ul>
+  <figure>
+    <div class="fig">
+    <svg viewBox="0 0 560 260" role="img" aria-label="Rate versus drawdown: straight line at low drawdown, bending below at high drawdown">
+      <line x1="60" y1="220" x2="520" y2="220" stroke="var(--muted)"/><line x1="60" y1="220" x2="60" y2="20" stroke="var(--muted)"/>
+      <text x="290" y="250" text-anchor="middle" font-size="12" class="mut">Drawdown, p̄ − p<tspan baseline-shift="sub" font-size="8">wf</tspan></text>
+      <text x="22" y="120" text-anchor="middle" font-size="12" class="mut" transform="rotate(-90 22 120)">Rate q</text>
+      <line x1="60" y1="220" x2="480" y2="30" stroke="var(--muted)" stroke-dasharray="5 4"/>
+      <path d="M60,220 L250,134 C320,104 400,88 490,80" fill="none" stroke="var(--oil)" stroke-width="3"/>
+      <text x="200" y="140" font-size="12" transform="rotate(-24 200 140)">slope = J (constant)</text>
+      <text x="370" y="110" font-size="12" fill="var(--warn)">PI declines</text>
+    </svg>
+    </div>
+  </figure>
+  <p><b>Why PI declines at high rates (Slide 54):</b></p>
+  <ol>
+    <li><b>Turbulence</b> at higher flow rates (non-Darcy flow)</li>
+    <li>Lower <b>oil permeability from free gas</b> (p<sub>wf</sub> &lt; p<sub>b</sub>)</li>
+    <li>Higher <b>oil viscosity</b> as pressure drops below the bubble point (gas leaves solution)</li>
+    <li>Lower <b>permeability from formation compressibility</b> (higher net stress)</li>
+  </ol>
+  <h3>Water, injection and comparisons (Slide 55)</h3>
+  <ul>
+    <li>In wells producing water, oil PI declines as <b>water cut</b> rises (lower k<sub>o</sub>). It is useful to quote PI on <b>total</b> (oil + water) flow.</li>
+    <li><b>Injectivity index</b> I = q<sub>inj</sub>/(p<sub>wf</sub> − p̄), for disposal wells and injection wells (secondary recovery, pressure maintenance).</li>
+    <li><b>Productivity ratio</b> PR = J/J<sub>sw</sub>, where J<sub>sw</sub> is the PI of a <b>standard well</b> (open hole, fully penetrating, undamaged). PR &lt; 1 suggests damage or partial completion; PR &gt; 1 suggests stimulation.</li>
+    <li>Your note: PI changes with time, so a declining PI may need attention (workover, stimulation).</li>
+  </ul>
+</section>
+
+<!-- ================= SUPERPOSITION ================= -->
+<section class="block" id="super">
+  <div class="sec-head"><h2>Superposition</h2><span class="slides">Slides 56–61</span></div>
+  <p>The radial diffusivity equation is a <b>linear second-order PDE</b>. Principle: adding solutions of a linear differential equation gives another solution. That lets you build complicated cases from the single-well, constant-rate line source.</p>
+  <div class="two">
+    <div class="card"><b>In space</b> (Slide 57)<br>Total Δp at a point = Δp from well 1 + Δp from well 2 + … For the producing well itself use r<sub>w</sub> (log form, with skin if any); for an offset well at distance d, use Ei with r = d.</div>
+    <div class="card"><b>In time</b> (Slide 60)<br>A rate change from q<sub>1</sub> to q<sub>2</sub> at t<sub>1</sub> = the original well continuing at q<sub>1</sub> + a new well at the same location producing (q<sub>2</sub> − q<sub>1</sub>) from t<sub>1</sub>.</div>
+  </div>
+  <div class="eq"><span class="lbl">space</span>Δp<sub>1,total</sub> = (162.6·q<sub>1</sub>Bμ/kh)[log(kt/(φμc<sub>t</sub>r<sub>w</sub>²)) − 3.23 + 0.869s] − (70.6·q<sub>2</sub>Bμ/kh)·Ei(−948φμc<sub>t</sub>d²/(kt))</div>
+  <div class="eq"><span class="lbl">time</span>Δp(t) = Σ<sub>j</sub> (q<sub>j</sub> − q<sub>j−1</sub>)·Δp<sub>unit</sub>(t − t<sub>j−1</sub>)</div>
+  <h3>Bounded reservoirs: image wells (Slide 61)</h3>
+  <figure>
+    <div class="fig">
+    <svg viewBox="0 0 560 150" role="img" aria-label="Real well near a no-flow fault with an image well mirrored across it">
+      <line x1="280" y1="15" x2="280" y2="135" stroke="var(--water)" stroke-width="4"/>
+      <text x="286" y="28" font-size="12" fill="var(--water)">no-flow boundary (fault)</text>
+      <circle cx="190" cy="80" r="9" fill="var(--oil)"/><text x="190" y="110" text-anchor="middle" font-size="12">real well</text>
+      <circle cx="370" cy="80" r="9" fill="none" stroke="var(--oil)" stroke-width="2" stroke-dasharray="3 2"/><text x="370" y="110" text-anchor="middle" font-size="12">image well (same q)</text>
+      <line x1="190" y1="60" x2="280" y2="60" stroke="var(--muted)"/><text x="235" y="55" text-anchor="middle" font-size="11" class="mut">L</text>
+      <line x1="280" y1="60" x2="370" y2="60" stroke="var(--muted)"/><text x="325" y="55" text-anchor="middle" font-size="11" class="mut">L</text>
+      <text x="280" y="130" text-anchor="middle" font-size="11" class="mut">real well feels the image at distance 2L</text>
+    </svg>
+    </div>
+  </figure>
+  <p>A no-flow boundary is reproduced by an <b>image well</b> with the same rate, mirrored across the boundary. Their combined pressure field has zero gradient (no flow) along the boundary line. The pressure drop at a point X = Δp from the real well + Δp from the image well.</p>
+  <div class="key"><strong>Your slide-61 note: likely exam question</strong>
+  Combine space and time: e.g. a well near a fault that changes rate, with a neighbor well. Calculate each piece separately, then add them.</div>
+</section>
+
+<!-- ================= SUPER TOOL ================= -->
+<section class="block" id="supertool">
+  <div class="sec-head"><h2>Superposition calculator</h2><span class="slides">Slides 57–61</span></div>
+  <p class="note">Pressure at well A, using the reservoir and fluid values from the pressure explorer above (infinite-acting reservoir). Set a value to 0 to switch that piece off.</p>
+  <div class="card">
+    <div class="ctrls">
+      <label for="st">Time t, hr<input id="st" type="number" value="48" step="any"></label>
+      <label for="sqa">Well A rate q<sub>A1</sub>, stb/d<input id="sqa" type="number" value="500" step="any"></label>
+      <label for="st1">Rate change at t<sub>1</sub>, hr<input id="st1" type="number" value="24" step="any"></label>
+      <label for="sqa2">New rate q<sub>A2</sub>, stb/d<input id="sqa2" type="number" value="300" step="any"></label>
+      <label for="ss">Skin s of well A<input id="ss" type="number" value="0" step="any"></label>
+      <label for="sqb">Well B rate, stb/d<input id="sqb" type="number" value="400" step="any"></label>
+      <label for="sdb">Distance A–B, ft<input id="sdb" type="number" value="500" step="any"></label>
+      <label for="sl">Distance A to fault L, ft<input id="sl" type="number" value="200" step="any"></label>
+    </div>
+    <div class="tbl"><table><thead><tr><th>Piece</th><th>Rate</th><th>Distance</th><th>Elapsed time</th><th class="num">Δp, psi</th></tr></thead><tbody id="sBody"></tbody></table></div>
+    <div class="stat-row" id="sOut"></div>
+    <p class="note" id="sNote"></p>
+  </div>
+</section>
+
+<!-- ================= CHEAT ================= -->
+<section class="block" id="cheat">
+  <div class="sec-head"><h2>Formula sheet</h2><span class="slides">All</span></div>
+  <div class="tbl"><table><tbody style="font-size:.88rem">
+    <tr><td><b>Darcy</b></td><td style="font-family:var(--font-mono)">ν = qB/A = −0.001127(k/μ)(dp/ds − 0.433γcosα); v̄ = ν/φ</td></tr>
+    <tr><td><b>Compressibility</b></td><td style="font-family:var(--font-mono)">c = −(1/V)dV/dp; V = V<sub>R</sub>[1 + c(p<sub>R</sub>−p)]</td></tr>
+    <tr><td><b>Diffusivity, t<sub>pss</sub></b></td><td style="font-family:var(--font-mono)">η = 0.0002637k/(φμc<sub>t</sub>); t<sub>pss</sub> = 1200φμc<sub>t</sub>r<sub>e</sub>²/k</td></tr>
+    <tr><td><b>Linear SS</b></td><td style="font-family:var(--font-mono)">qB = 0.001127kAΔp/(μL); gas q = 0.003164T<sub>sc</sub>Ak(p<sub>1</sub>²−p<sub>2</sub>²)/(p<sub>sc</sub>TLzμ)</td></tr>
+    <tr><td><b>Radial SS</b></td><td style="font-family:var(--font-mono)">q = 0.00708khΔp/(μB ln(r<sub>e</sub>/r<sub>w</sub>)); gas q = 0.703kh(p<sub>e</sub>²−p<sub>w</sub>²)/(Tμz ln(r<sub>e</sub>/r<sub>w</sub>))</td></tr>
+    <tr><td><b>Avg k</b></td><td style="font-family:var(--font-mono)">series: L/Σ(L<sub>j</sub>/k<sub>j</sub>), ln(r<sub>e</sub>/r<sub>w</sub>)/Σ[ln(r<sub>j</sub>/r<sub>j−1</sub>)/k<sub>j</sub>]; parallel: Σk<sub>j</sub>h<sub>j</sub>/Σh<sub>j</sub></td></tr>
+    <tr><td><b>Capillary, fracture</b></td><td style="font-family:var(--font-mono)">k = r<sub>0</sub>²/8; k = W²/12</td></tr>
+    <tr><td><b>Line source</b></td><td style="font-family:var(--font-mono)">p = p<sub>i</sub> + 70.6(qBμ/kh)Ei(−948φμc<sub>t</sub>r²/(kt))</td></tr>
+    <tr><td><b>Log approx.</b></td><td style="font-family:var(--font-mono)">p<sub>wf</sub> = p<sub>i</sub> − 162.6(qBμ/kh)[log(kt/(φμc<sub>t</sub>r<sub>w</sub>²)) − 3.23] (x &lt; 0.01)</td></tr>
+    <tr><td><b>r<sub>inv</sub></b></td><td style="font-family:var(--font-mono)">√(kt/(948φμc<sub>t</sub>))</td></tr>
+    <tr><td><b>Pseudopressure</b></td><td style="font-family:var(--font-mono)">m(p) = 2∫p/(μz)dp</td></tr>
+    <tr><td><b>PSS oil</b></td><td style="font-family:var(--font-mono)">p<sub>wf</sub> = p<sub>i</sub> − 0.23395qBt/(φc<sub>t</sub>Ah) − 70.6(qBμ/kh)ln(2.2458A/(C<sub>A</sub>r<sub>w</sub>²))</td></tr>
+    <tr><td><b>PSS gas</b></td><td style="font-family:var(--font-mono)">q = kh[m(p̄)−m(p<sub>wf</sub>)]/{1422T[ln(r<sub>e</sub>/r<sub>w</sub>)−0.75]}</td></tr>
+    <tr><td><b>PI</b></td><td style="font-family:var(--font-mono)">J = q/(p̄−p<sub>wf</sub>) = 0.00708kh/{μB[ln(r<sub>e</sub>/r<sub>w</sub>)−0.75]}</td></tr>
+  </tbody></table></div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="block" id="quiz">
+  <div class="sec-head"><h2>Self-check quiz</h2><span class="score" id="score"></span></div>
+  <div id="quizBox"></div>
+  <button class="btn ghost" type="button" onclick="buildQuiz()">Reset quiz</button>
+</section>
+
+</main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(x,d)=>isFinite(x)?x.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
+
+/* ---------- exponential integral: Ei(-x) = -E1(x) ---------- */
+function E1(x){
+  if(x<=0)return Infinity;
+  if(x<1){let s=-0.5772156649-Math.log(x),t=1;for(let k=1;k<60;k++){t*=-x/k;s-=t/k;}return s;}
+  let f=x,C=x,D=0;const tiny=1e-30;// Lentz continued fraction for e^x E1(x)
+  let b=x+1,c=1/tiny,d=1/b,h=d;
+  for(let i=1;i<200;i++){const a=-i*i;b+=2;d=1/(a*d+b);c=b+a/c;const del=c*d;h*=del;if(Math.abs(del-1)<1e-12)break;}
+  return h*Math.exp(-x);
+}
+const Ei=x=>-E1(-x); // for negative argument
+
+/* ---------- average permeability ---------- */
+let kMode='ls';
+const KDEF={ls:[[10,100],[5,20],[15,200]],rs:[[2,15],[100,100],[1490,100]],p:[[10,200],[15,50],[5,500]]};
+const KHINT={ls:'Each row: bed length along the flow path and its permeability. Flow passes through every bed in turn.',
+  rs:'Each row: outer radius of the ring and its permeability, from the well outward (r_w = 0.33 ft). The first row here is a damaged zone 2 ft out.',
+  p:'Each row: layer thickness and permeability. All layers see the same pressure drop.'};
+function buildK(){const rows=KDEF[kMode];$('kCol').innerHTML=kMode==='ls'?'Length L<sub>j</sub>, ft':kMode==='rs'?'Outer radius r<sub>j</sub>, ft':'Thickness h<sub>j</sub>, ft';
+  $('kHint').textContent=KHINT[kMode];
+  $('kBody').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td><input id="ka${i}" type="number" step="any" value="${r[0]}" aria-label="bed ${i+1} size"></td><td><input id="kb${i}" type="number" step="any" value="${r[1]}" aria-label="bed ${i+1} permeability"></td></tr>`).join('');
+  rows.forEach((_,i)=>{$('ka'+i).addEventListener('input',calcK);$('kb'+i).addEventListener('input',calcK)});calcK();}
+function calcK(){const rows=KDEF[kMode].map((_,i)=>[+$('ka'+i).value,+$('kb'+i).value]);let k,arith=0,sh=0;
+  rows.forEach(r=>{arith+=r[0]*r[1];sh+=r[0]});
+  if(kMode==='ls'){let s=0,L=0;rows.forEach(r=>{s+=r[0]/r[1];L+=r[0]});k=L/s;}
+  else if(kMode==='rs'){let s=0,prev=0.33;rows.forEach(r=>{s+=Math.log(r[0]/prev)/r[1];prev=r[0]});k=Math.log(prev/0.33)/s;}
+  else k=arith/sh;
+  const kmin=Math.min(...rows.map(r=>r[1])),kmax=Math.max(...rows.map(r=>r[1]));
+  $('kOut').innerHTML=`<div class="stat"><b>${fmt(k,1)} md</b><span>average k̄</span></div><div class="stat"><b>${fmt(kmin,0)} – ${fmt(kmax,0)} md</b><span>range of beds</span></div>${kMode!=='p'?`<div class="stat"><b>${fmt(arith/sh,1)} md</b><span>simple average (wrong here)</span></div>`:''}`;}
+document.querySelectorAll('.kchip').forEach(c=>c.addEventListener('click',()=>{kMode=c.dataset.mode;document.querySelectorAll('.kchip').forEach(x=>x.setAttribute('aria-pressed',x===c?'true':'false'));buildK()}));
+buildK();
+
+/* ---------- chart helper ---------- */
+function niceTicks(lo,hi,n){const span=hi-lo||1,s0=span/n,mag=Math.pow(10,Math.floor(Math.log10(s0))),f=s0/mag,st=(f<1.5?1:f<3?2:f<7?5:10)*mag;const t=[];for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st)t.push(+v.toFixed(10));return t}
+function chart(o){ // o: {series:[{pts,color,dash,width,label}], xlog, xl, yl, xr:[a,b], yr:[a,b], vlines:[{x,label,color}], bands:[{x0,x1,color,label}]}
+  const W=620,H=300,L=64,R=18,T=18,B=44;
+  const [xa,xb]=o.xr,[ya,yb]=o.yr;
+  const X=v=>o.xlog?L+(W-L-R)*(Math.log10(v)-Math.log10(xa))/(Math.log10(xb)-Math.log10(xa)):L+(W-L-R)*(v-xa)/(xb-xa);
+  const Y=v=>T+(H-T-B)*(1-(v-ya)/(yb-ya));
+  let g='';
+  (o.bands||[]).forEach(b=>{const x0=Math.max(L,X(b.x0)),x1=Math.min(W-R,X(b.x1));if(x1>x0)g+=`<rect x="${x0}" y="${T}" width="${x1-x0}" height="${H-T-B}" fill="${b.color}" opacity=".5"/>`+(x1-x0<44?'':`<text x="${(x0+x1)/2}" y="${T+14}" text-anchor="middle" font-size="10.5" class="mut">${b.label}</text>`)});
+  niceTicks(ya,yb,5).forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" class="mut">${fmt(v,0)}</text>`});
+  if(o.xlog){for(let e=Math.ceil(Math.log10(xa));e<=Math.floor(Math.log10(xb));e++){const v=Math.pow(10,e);g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H-B}" stroke="var(--rule)"/><text x="${X(v)}" y="${H-B+16}" text-anchor="middle" font-size="11" class="mut">${v>=1?fmt(v,0):v}</text>`}}
+  else niceTicks(xa,xb,6).forEach(v=>{g+=`<text x="${X(v)}" y="${H-B+16}" text-anchor="middle" font-size="11" class="mut">${fmt(v,0)}</text>`});
+  (o.vlines||[]).forEach(v=>{if(v.x>xa&&v.x<xb)g+=`<line x1="${X(v.x)}" x2="${X(v.x)}" y1="${T}" y2="${H-B}" stroke="${v.color}" stroke-dasharray="4 3"/><text x="${X(v.x)+4}" y="${H-B-8}" font-size="10.5" fill="${v.color}">${v.label}</text>`});
+  let s='';o.series.forEach(se=>{let d='';se.pts.forEach((p,i)=>{if(!isFinite(p[1]))return;d+=(d?'L':'M')+X(p[0]).toFixed(1)+','+Math.max(T-5,Math.min(H-B+5,Y(p[1]))).toFixed(1)});s+=`<path d="${d}" fill="none" stroke="${se.color}" stroke-width="${se.width||2.5}" ${se.dash?`stroke-dasharray="${se.dash}"`:''}/>`});
+  let leg='';let lx=L+10;o.series.filter(se=>se.label).forEach(se=>{leg+=`<line x1="${lx}" x2="${lx+22}" y1="${H-B+30}" y2="${H-B+30}" stroke="${se.color}" stroke-width="${se.width||2.5}" ${se.dash?`stroke-dasharray="${se.dash}"`:''}/><text x="${lx+27}" y="${H-B+34}" font-size="11">${se.label}</text>`;lx+=se.label.length*6.2+50});
+  return `<svg viewBox="0 0 ${W} ${H+16}" role="img" aria-label="${o.yl} versus ${o.xl}"><defs><clipPath id="cp"><rect x="${L}" y="${T-6}" width="${W-L-R}" height="${H-T-B+12}"/></clipPath></defs>${g}
+   <line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="var(--muted)"/><line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="var(--muted)"/>
+   <g clip-path="url(#cp)">${s}</g>${leg}
+   <text x="${W-R}" y="${H-B+34}" text-anchor="end" font-size="12" class="mut">${o.xl}</text>
+   <text x="14" y="${(T+H-B)/2}" text-anchor="middle" font-size="12" class="mut" transform="rotate(-90 14 ${(T+H-B)/2})">${o.yl}</text></svg>`;
+}
+
+/* ---------- pressure explorer ---------- */
+let view='time';
+const P=()=>({q:+$('tq').value,B:+$('tb').value,mu:+$('tmu').value,k:+$('tk').value,h:+$('th').value,phi:+$('tphi').value,ct:+$('tct').value,rw:+$('trw').value,re:+$('tre').value,pi:+$('tpi').value});
+function extraUI(){
+  if(view==='profile')$('tExtra').innerHTML=`<div class="ctrls"><label for="tt">Time: <b id="ttv"></b> hr<input id="tt" type="range" min="-2" max="3" step="0.05" value="1"></label></div>`;
+  else if(view==='ss')$('tExtra').innerHTML=`<div class="ctrls"><label for="tpw">p<sub>w</sub>, psi<input id="tpw" type="number" value="3200" step="any"></label><label for="tks">Damaged k<sub>s</sub>, md<input id="tks" type="number" value="10" step="any"></label><label for="trs">Damaged radius r<sub>s</sub>, ft<input id="trs" type="number" value="2" step="any"></label></div>`;
+  else $('tExtra').innerHTML='';
+  $('tExtra').querySelectorAll('input').forEach(i=>i.addEventListener('input',drawT));
+}
+function drawT(){
+  const p=P();if(Object.values(p).some(v=>!(v>0))){$('tStats').innerHTML='<span class="note">All inputs must be positive numbers.</span>';$('tChart').innerHTML='';return}
+  const C=p.phi*p.mu*p.ct, tpss=1200*C*p.re*p.re/p.k, tend=948*C*p.re*p.re/p.k, A=Math.PI*p.re*p.re;
+  const m=162.6*p.q*p.B*p.mu/(p.k*p.h), eta=0.0002637*p.k/C;
+  const pwfT=t=>p.pi+70.6*p.q*p.B*p.mu/(p.k*p.h)*Ei(-948*C*p.rw*p.rw/(p.k*t));
+  const pwfP=t=>p.pi-0.23395*p.q*p.B*t/(p.phi*p.ct*A*p.h)-141.2*p.q*p.B*p.mu/(p.k*p.h)*(Math.log(p.re/p.rw)-0.75);
+  if(view==='time'){
+    const ts=[];for(let e=-2;e<=Math.log10(tpss*20)+1e-9;e+=0.04)ts.push(Math.pow(10,e));
+    const tr=ts.map(t=>[t,pwfT(t)]),ps=ts.map(t=>[t,pwfP(t)]);
+    const act=ts.map(t=>[t,t<tpss?pwfT(t):pwfP(t)]);
+    const ys=act.map(a=>a[1]).concat(tr.map(a=>a[1]));const ymin=Math.min(...act.map(a=>a[1]),...tr.map(a=>a[1])),ymax=p.pi;
+    $('tChart').innerHTML=chart({xlog:true,xr:[ts[0],ts[ts.length-1]],yr:[ymin-(ymax-ymin)*0.05,ymax+(ymax-ymin)*0.05],xl:'time, hr (log)',yl:'p_wf, psi',
+      bands:[{x0:ts[0],x1:tend,color:'var(--gas-soft)',label:'transient'},{x0:tend,x1:tpss,color:'var(--paper)',label:'late'},{x0:tpss,x1:ts[ts.length-1],color:'var(--oil-soft)',label:'PSS'}],
+      series:[{pts:tr,color:'var(--gas)',dash:'5 4',width:1.6,label:'infinite-acting (Ei)'},{pts:ps,color:'var(--oil)',dash:'5 4',width:1.6,label:'PSS equation'},{pts:act,color:'var(--ink)',width:2.6,label:'expected'}],
+      vlines:[{x:tpss,label:'t_pss',color:'var(--warn)'}]});
+    const Jv=p.q/(141.2*p.q*p.B*p.mu/(p.k*p.h)*(Math.log(p.re/p.rw)-0.75));
+    $('tStats').innerHTML=`<div class="stat"><b>${fmt(eta,0)}</b><span>η, ft²/hr</span></div><div class="stat"><b>${fmt(tend,0)} hr</b><span>r<sub>inv</sub> reaches r<sub>e</sub></span></div><div class="stat"><b>${fmt(tpss,0)} hr</b><span>t<sub>pss</sub> = 1200φμc<sub>t</sub>r<sub>e</sub>²/k</span></div><div class="stat"><b>${fmt(m,1)} psi</b><span>semilog slope per cycle</span></div><div class="stat"><b>${fmt(Jv,2)}</b><span>PSS J, stb/d/psi</span></div>`;
+    $('tNote').textContent='On the log-time axis the transient part is a straight line (slope m gives k). After t_pss the PSS equation takes over and p_wf falls linearly in real time, which curves down on a log axis. The infinite-acting line overpredicts p_wf once the boundary is felt. (The "expected" curve simply switches at t_pss; the true late-transient shape lies between.)';
+  }else if(view==='profile'){
+    const t=Math.pow(10,+$('tt').value);$('ttv').textContent=fmt(t,t<1?2:t<10?1:0);
+    const rinv=Math.sqrt(p.k*t/(948*C));
+    const rs=[];for(let e=Math.log10(p.rw);e<=Math.log10(p.re)+1e-9;e+=0.02)rs.push(Math.pow(10,e));
+    const pr=rs.map(r=>[r,p.pi+70.6*p.q*p.B*p.mu/(p.k*p.h)*Ei(-948*C*r*r/(p.k*t))]);
+    const lg=rs.map(r=>{const x=948*C*r*r/(p.k*t);return [r,x<0.01?p.pi+70.6*p.q*p.B*p.mu/(p.k*p.h)*Math.log(1.781*x):NaN]});
+    const ymin=pwfT(Math.pow(10,3))-20;
+    $('tChart').innerHTML=chart({xlog:true,xr:[p.rw,p.re],yr:[Math.min(ymin,pr[0][1]-20),p.pi+20],xl:'r, ft (log)',yl:'p, psi',
+      series:[{pts:pr,color:'var(--oil)',width:3,label:'line source (Ei)'},{pts:lg,color:'var(--gas)',dash:'5 4',width:1.6,label:'log approx. (x < 0.01)'}],
+      vlines:[{x:rinv,label:'r_inv',color:'var(--warn)'}]});
+    const valid=t<tend;
+    $('tStats').innerHTML=`<div class="stat"><b>${fmt(pr[0][1],0)} psi</b><span>p<sub>wf</sub> at this time</span></div><div class="stat"><b>${fmt(rinv,0)} ft</b><span>radius of investigation</span></div><div class="stat"><b>${valid?'<span class="pill ok">infinite-acting</span>':'<span class="pill bad">boundary felt</span>'}</b><span>${valid?'line source valid':'past '+fmt(tend,0)+' hr, use PSS'}</span></div>`;
+    $('tNote').textContent='Drag the time slider. Pressure is a straight line in log r inside the disturbed region and returns to p_i beyond about the radius of investigation. The log approximation matches Ei wherever its argument is below 0.01 (near the well).';
+  }else{
+    const pw=+$('tpw').value,ks=+$('tks').value,rsd=+$('trs').value;
+    const rs=[];for(let e=Math.log10(p.rw);e<=Math.log10(p.re)+1e-9;e+=0.02)rs.push(Math.pow(10,e));
+    const qU=0.00708*p.k*p.h*(p.pi-pw)/(p.mu*p.B*Math.log(p.re/p.rw));
+    const und=rs.map(r=>[r,pw+(p.pi-pw)*Math.log(r/p.rw)/Math.log(p.re/p.rw)]);
+    const res=Math.log(rsd/p.rw)/ks+Math.log(p.re/rsd)/p.k, kbar=Math.log(p.re/p.rw)/res;
+    const qD=0.00708*p.h*(p.pi-pw)/(p.mu*p.B)/res;
+    const dam=rs.map(r=>{const part=r<=rsd?Math.log(r/p.rw)/ks:Math.log(rsd/p.rw)/ks+Math.log(r/rsd)/p.k;return [r,pw+(p.pi-pw)*part/res]});
+    $('tChart').innerHTML=chart({xlog:true,xr:[p.rw,p.re],yr:[pw-20,p.pi+20],xl:'r, ft (log)',yl:'p, psi',
+      series:[{pts:und,color:'var(--oil)',width:3,label:'undamaged'},{pts:dam,color:'var(--warn)',width:2.5,dash:'6 3',label:'damaged zone'}],
+      vlines:[{x:rsd,label:'r_s',color:'var(--warn)'}]});
+    $('tStats').innerHTML=`<div class="stat"><b>${fmt(qU,0)}</b><span>q undamaged, stb/d</span></div><div class="stat"><b>${fmt(qD,0)}</b><span>q with damage, stb/d</span></div><div class="stat"><b>${fmt(kbar,1)} md</b><span>average k̄ (radial series)</span></div><div class="stat"><b>${fmt(qD/qU*100,0)}%</b><span>rate retained</span></div>`;
+    $('tNote').textContent='Steady state with p_e = p_i held at r_e. Undamaged, pressure is a straight line on log r. A damaged zone (lower k near the well) makes the line much steeper inside r_s, so a few feet of damage take a large share of the total drawdown and cut the rate.';
+  }
+}
+['tq','tb','tmu','tk','th','tphi','tct','trw','tre','tpi'].forEach(id=>$(id).addEventListener('input',()=>{drawT();drawS()}));
+document.querySelectorAll('.vchip').forEach(c=>c.addEventListener('click',()=>{view=c.dataset.v;document.querySelectorAll('.vchip').forEach(x=>x.setAttribute('aria-pressed',x===c?'true':'false'));extraUI();drawT()}));
+extraUI();drawT();
+
+/* ---------- superposition ---------- */
+function drawS(){
+  const p=P(),C=p.phi*p.mu*p.ct,c70=70.6*p.B*p.mu/(p.k*p.h);
+  const t=+$('st').value,q1=+$('sqa').value,t1=+$('st1').value,q2=+$('sqa2').value,s=+$('ss').value,qb=+$('sqb').value,d=+$('sdb').value,L=+$('sl').value;
+  const own=(q,tt)=>tt>0?-c70*q*Ei(-948*C*p.rw*p.rw/(p.k*tt))+141.2*p.B*p.mu/(p.k*p.h)*q*s:0;
+  const off=(q,r,tt)=>tt>0&&r>0?-c70*q*Ei(-948*C*r*r/(p.k*tt)):0;
+  const rows=[];
+  rows.push(['Well A, original rate',q1,'r_w',t,own(q1,t)]);
+  if(t1>0&&t1<t&&q2!==q1)rows.push(['Well A, rate change (q_A2 − q_A1)',q2-q1,'r_w',t-t1,own(q2-q1,t-t1)]);
+  if(qb!==0&&d>0)rows.push(['Well B (space)',qb,fmt(d,0)+' ft',t,off(qb,d,t)]);
+  if(L>0){rows.push(['Image of A, original rate',q1,fmt(2*L,0)+' ft',t,off(q1,2*L,t)]);
+    if(t1>0&&t1<t&&q2!==q1)rows.push(['Image of A, rate change',q2-q1,fmt(2*L,0)+' ft',t-t1,off(q2-q1,2*L,t-t1)]);}
+  const tot=rows.reduce((a,r)=>a+r[4],0);
+  $('sBody').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1],0)} stb/d</td><td>${r[2].replace('r_w','r<sub>w</sub>')}</td><td>${fmt(r[3],1)} hr</td><td class="num">${fmt(r[4],1)}</td></tr>`).join('')+`<tr><td><b>Total</b></td><td></td><td></td><td></td><td class="num"><b>${fmt(tot,1)}</b></td></tr>`;
+  $('sOut').innerHTML=`<div class="stat"><b>${fmt(p.pi-tot,0)} psi</b><span>p<sub>wf</sub> of well A at t</span></div><div class="stat"><b>${fmt(Math.sqrt(p.k*t/(948*C)),0)} ft</b><span>r<sub>inv</sub> at t</span></div>`;
+  $('sNote').textContent=t1>=t?'The rate change time is after t, so it has no effect yet.':'Each row uses the Ei line source with its own rate, distance and elapsed time; the total is their sum. Offset wells beyond the radius of investigation contribute almost nothing.';
+}
+['st','sqa','st1','sqa2','ss','sqb','sdb','sl'].forEach(id=>$(id).addEventListener('input',drawS));
+drawS();
+
+/* ---------- quiz ---------- */
+const Q=[
+ {s:"Why do we need flow equations in addition to the material balance?",o:["MBE cannot handle gas","MBE gives production vs average pressure but not vs time","MBE ignores PVT","MBE only works for water drive"],a:1,e:"The MBE is a tank model of initial vs present state; rate vs time needs Darcy + mass balance."},
+ {s:"The Darcy (apparent) velocity ν = qB/A compared with the actual average fluid velocity is…",o:["Larger","Equal","Smaller (actual = ν/φ)","Unrelated"],a:2,e:"A includes rock grains; fluid only moves through pores, so actual velocity ν/φ is larger."},
+ {s:"Darcy's law does NOT apply to…",o:["Laminar flow in rock","Turbulent flow at high rates near the wellbore","Gas flow at low rate","Flow in a large core"],a:1,e:"At high velocity the pressure gradient grows faster than the rate."},
+ {s:"Why is the pressure gradient highest near the wellbore?",o:["Permeability is higher there","Flow area 2πrh shrinks, so velocity and dp/dr grow (∝ 1/r)","Viscosity is lower there","Gravity"],a:1,e:"Same q through a smaller area means higher velocity."},
+ {s:"Pseudosteady state means…",o:["Pressure is constant everywhere","Pressure declines at the same constant rate everywhere, closed boundary","The boundary has not been felt","Rate declines exponentially"],a:1,e:"Steady state is constant pressure; PSS is uniform constant-rate decline."},
+ {s:"Gas reservoirs reach PSS faster than oil reservoirs mainly because…",o:["c_g is lower","μ_g is much lower, more than offsetting higher c_g","Gas wells are closer","k is always higher"],a:1,e:"t_pss ∝ φμc_t r_e²/k."},
+ {s:"Three beds in series (linear) with 10, 100 and 1000 md and equal length. The average k is closest to…",o:["370 md","27 md","100 md","1000 md"],a:1,e:"Harmonic average: 3/(1/10 + 1/100 + 1/1000) ≈ 27 md, dominated by the lowest k."},
+ {s:"A fracture's permeability from equating slit flow with Darcy is…",o:["k = W²/12","k = r²/8","k = W/12","k = W³/12"],a:0,e:"Parallel-plate flow gives q = W²A_cΔp/(12μL)."},
+ {s:"The term dropped to get the linear diffusivity equation for oil is…",o:["∂p/∂t","(1/r)∂p/∂r","c(∂p/∂r)²","∂²p/∂r²"],a:2,e:"For slightly compressible liquids c is small, so c(∂p/∂r)² is negligible."},
+ {s:"On a semilog plot of p_wf vs log t during transient flow, the slope m gives…",o:["Porosity","k = 162.6qBμ/(mh)","Drainage area","Skin only"],a:1,e:"This is the basis of transient well testing."},
+ {s:"Why is real-gas pseudopressure m(p) used for gas?",o:["To include water","It linearizes the gas diffusivity equation by absorbing μ and z variation","It removes temperature","It is required for oil"],a:1,e:"m(p) = 2∫p/(μz)dp; at low p ∝ p², at high p ∝ p."},
+ {s:"In PSS, a larger shape factor C_A means…",o:["Larger drawdown","Smaller drawdown for the same rate","No effect","The well is near a corner"],a:1,e:"p̄ − p_wf ∝ ln(2.2458A/(C_A r_w²)); compact, centered drainage has the largest C_A."},
+ {s:"Which is NOT a reason for PI declining at high rates?",o:["Turbulence","Free gas reducing k_o","Lower oil viscosity below p_b","Permeability reduction from formation compressibility"],a:2,e:"Below p_b, oil viscosity increases (gas leaves solution), which lowers PI."},
+ {s:"A no-flow fault at distance L from a well is modeled by…",o:["An injection well at L","An image producing well at distance 2L","Doubling the rate","Ignoring it"],a:1,e:"The mirrored image well creates zero flow across the fault line."},
+ {s:"A rate change from q1 to q2 at t1 is handled in superposition by…",o:["Using q2 from t = 0","Adding a well at the same location producing (q2 − q1) from t1","Averaging the rates","Restarting time at t1"],a:1,e:"Superposition in time."}
+];
+let answered=0,correct=0;
+function updScore(){$('score').textContent=`Score: ${correct} / ${answered} (of ${Q.length})`}
+function buildQuiz(){answered=0;correct=0;updScore();const box=$('quizBox');box.innerHTML='';
+  Q.forEach((q,i)=>{const d=document.createElement('div');d.className='q';
+    d.innerHTML=`<p class="stem">${i+1}. ${q.s}</p><div class="opts"></div><div class="fb" aria-live="polite"></div>`;
+    const opts=d.querySelector('.opts');
+    q.o.forEach((t,j)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=t;
+      b.onclick=()=>{opts.querySelectorAll('button').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right')});
+        if(j!==q.a)b.classList.add('wrong');else correct++;answered++;updScore();
+        d.querySelector('.fb').innerHTML=(j===q.a?'<b style="color:var(--ok)">Correct.</b> ':'<b style="color:var(--warn)">Not quite.</b> ')+q.e;};
+      opts.appendChild(b)});box.appendChild(d)})}
+buildQuiz();
+</script>
+</body>
+</html>

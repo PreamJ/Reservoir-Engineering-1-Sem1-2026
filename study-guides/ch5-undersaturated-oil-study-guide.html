@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undersaturated Oil Reservoirs Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky slide-indexed contents rail + one reading column (same system as the Chapter 4 guide).
+   Brown = oil, teal = gas, blue = water; used the same way in text and figures. */
+:root{
+  --paper:#f3f6f7;
+  --surface:#ffffff;
+  --ink:#15212b;
+  --muted:#56656f;
+  --rule:#d5dde1;
+  --oil:#8a5a12;
+  --oil-soft:#f6ead3;
+  --gas:#1b7486;
+  --gas-soft:#e0eff2;
+  --water:#2e5fa8;
+  --water-soft:#e2eaf6;
+  --warn:#a8402a;
+  --warn-soft:#f6e3de;
+  --ok:#2f7a45;
+  --font-display:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e151a; --surface:#152029; --ink:#e3eaee; --muted:#98a7b0; --rule:#2a3943;
+    --oil:#e0a956; --oil-soft:#3a2c14; --gas:#62bccd; --gas-soft:#173640; --water:#7fa8e6; --water-soft:#1a2a44;
+    --warn:#ec8b74; --warn-soft:#3b211b; --ok:#71c38a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e151a; --surface:#152029; --ink:#e3eaee; --muted:#98a7b0; --rule:#2a3943;
+  --oil:#e0a956; --oil-soft:#3a2c14; --gas:#62bccd; --gas-soft:#173640; --water:#7fa8e6; --water-soft:#1a2a44;
+  --warn:#ec8b74; --warn-soft:#3b211b; --ok:#71c38a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16.5px;line-height:1.62}
+a{color:var(--gas)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--oil);outline-offset:2px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,4.5vw,2.9rem);font-weight:700}
+h2{font-size:1.75rem;font-weight:600}
+h3{font-size:1.2rem;font-weight:600;margin-top:1.6rem}
+p{margin:.7rem 0}
+ul,ol{padding-left:1.3rem;margin:.6rem 0}
+li{margin:.25rem 0}
+sub,sup{font-size:.72em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--rule);background:var(--surface)}
+header.top .wrap{padding-top:36px;padding-bottom:30px;display:grid;gap:10px}
+.eyebrow{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:70ch;color:var(--muted);margin:0}
+.legend-row{display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem;color:var(--muted)}
+.sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;padding-top:32px;padding-bottom:80px}
+nav.toc{position:sticky;top:20px;align-self:start;font-size:.88rem;max-height:calc(100vh - 40px);overflow-y:auto}
+nav.toc ol{list-style:none;padding:0;margin:0;display:grid;gap:1px}
+nav.toc a{display:grid;grid-template-columns:3.6em 1fr;gap:6px;text-decoration:none;color:var(--ink);padding:4px 8px;border-radius:6px}
+nav.toc a:hover{background:var(--gas-soft)}
+nav.toc .sl{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);padding-top:2px}
+nav.toc .part{font-family:var(--font-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:10px 8px 2px}
+main{min-width:0;max-width:800px}
+section.block{padding:30px 0 10px;border-top:1px solid var(--rule)}
+section.block:first-child{border-top:none;padding-top:0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.slides{font-family:var(--font-mono);font-size:.78rem;color:var(--muted);border:1px solid var(--rule);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:18px 20px;margin:16px 0}
+.key,.trap,.fill{padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+.key{border-left:4px solid var(--oil);background:var(--oil-soft)}
+.trap{border-left:4px solid var(--warn);background:var(--warn-soft)}
+.fill{border-left:4px solid var(--muted);background:var(--surface);border-top:1px solid var(--rule);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:.9rem;color:var(--muted)}
+.key>strong:first-child,.trap>strong:first-child,.fill>strong:first-child{display:block;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.key>strong:first-child{color:var(--oil)}
+.trap>strong:first-child{color:var(--warn)}
+.note{font-size:.9rem;color:var(--muted)}
+.oil{color:var(--oil);font-weight:600}
+.gas{color:var(--gas);font-weight:600}
+.water{color:var(--water);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:.84rem;color:var(--muted)}
+td.num,th.num{text-align:right}
+.tbl{overflow-x:auto;margin:14px 0}
+.eq{font-family:var(--font-mono);font-size:.96rem;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:13px 16px;margin:12px 0;overflow-x:auto;white-space:nowrap;line-height:1.9}
+.eq .lbl{float:right;color:var(--muted);font-size:.78rem;margin-left:20px}
+.where{font-size:.9rem;color:var(--muted);margin-top:-4px}
+figure{margin:18px 0;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px}
+figure .fig{overflow-x:auto}
+figure svg{display:block;width:100%;height:auto;min-width:440px}
+figcaption{font-size:.87rem;color:var(--muted);margin-top:8px}
+svg text{font-family:var(--font-body);fill:var(--ink)}
+svg .mut{fill:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two .card{margin:0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:2.3rem;margin:.6rem 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--gas);color:var(--surface);font-family:var(--font-mono);font-size:.8rem;display:grid;place-items:center}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 16px;margin:6px 0 12px}
+.ctrls label{display:block;font-size:.84rem;color:var(--muted)}
+.ctrls label input{display:block;margin-top:3px}
+input[type=number],select{font:inherit;font-family:var(--font-mono);font-size:.88rem;width:100%;padding:5px 7px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--oil)}
+.pvt input{text-align:right;min-width:70px}
+.pvt td{padding:4px 6px}
+.out{font-family:var(--font-mono);font-size:.86rem}
+.stat-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--rule);border-radius:8px;padding:8px 12px;background:var(--paper);min-width:130px}
+.stat b{display:block;font-family:var(--font-mono);font-size:1.05rem;color:var(--oil)}
+.stat span{font-size:.78rem;color:var(--muted)}
+.pill{display:inline-block;font-family:var(--font-mono);font-size:.75rem;padding:1px 8px;border-radius:99px;border:1px solid currentColor}
+.pill.ok{color:var(--ok)}
+.pill.bad{color:var(--warn)}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--gas);background:var(--gas);color:var(--surface);border-radius:6px;padding:6px 14px;font-size:.88rem;font-weight:500}
+.btn.ghost{background:transparent;color:var(--gas)}
+.q{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin:12px 0}
+.q p.stem{margin:0 0 10px;font-weight:500}
+.q .opts{display:grid;gap:6px}
+.q button.opt{text-align:left;background:var(--paper);border:1px solid var(--rule);color:var(--ink);border-radius:7px;padding:8px 12px;font-size:.93rem}
+.q button.opt:hover:not(:disabled){border-color:var(--gas)}
+.q button.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
+.q button.opt.wrong{border-color:var(--warn);background:var(--warn-soft)}
+.q .fb{font-size:.9rem;margin-top:10px;color:var(--muted)}
+.score{font-family:var(--font-mono);font-size:.9rem}
+details{border:1px solid var(--rule);border-radius:8px;padding:10px 14px;background:var(--surface);margin:12px 0}
+summary{cursor:pointer;font-weight:600}
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr;gap:10px}
+  nav.toc{position:static;max-height:none;border:1px solid var(--rule);border-radius:10px;padding:10px;background:var(--surface)}
+  nav.toc ol{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .two{grid-template-columns:1fr}
+  nav.toc ol{grid-template-columns:1fr}
+  body{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Reservoir Engineering I · Chapter 5 · Slides 1–47</div>
+    <h1>Undersaturated Oil Reservoirs</h1>
+    <p class="lede">A detailed study guide: fluid sampling, oil in place, recovery factors and reserves, decline curves, the volumetric and water-drive recovery equations, the lease-drainage problem, material balance above and below the bubble point, the Kelly-Snyder and Rodessa case histories, and material balance with rock and water compressibility. Every section is tagged with its slides.</p>
+    <div class="legend-row">
+      <span><span class="sw" style="background:var(--oil)"></span>Oil</span>
+      <span><span class="sw" style="background:var(--gas)"></span>Gas</span>
+      <span><span class="sw" style="background:var(--water)"></span>Water</span>
+      <span><span class="sw" style="background:var(--warn)"></span>Common exam trap</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+<nav class="toc" aria-label="Contents">
+  <ol>
+    <li><a href="#big-picture"><span class="sl">S1–2</span><span>Big picture</span></a></li>
+    <li class="part">1 · Introduction</li>
+    <li><a href="#intro"><span class="sl">S3–4</span><span>Fluids &amp; sampling</span></a></li>
+    <li class="part">2 · OIP &amp; recovery</li>
+    <li><a href="#reserves"><span class="sl">S5</span><span>OIP, RF, reserves</span></a></li>
+    <li><a href="#decline"><span class="sl">S6–7</span><span>Decline curves</span></a></li>
+    <li><a href="#volumetric"><span class="sl">S8–9</span><span>Volumetric method</span></a></li>
+    <li><a href="#hydraulic"><span class="sl">S10–13</span><span>Water drive (hydraulic control)</span></a></li>
+    <li><a href="#lease"><span class="sl">S13–14</span><span>Lease drainage problem</span></a></li>
+    <li class="part">3 · Material balance</li>
+    <li><a href="#mbe"><span class="sl">S15–19</span><span>MBE above &amp; below p<sub>b</sub></span></a></li>
+    <li class="part">4–5 · Case histories</li>
+    <li><a href="#kelly"><span class="sl">S20–25</span><span>Kelly-Snyder, Canyon Reef</span></a></li>
+    <li><a href="#rodessa"><span class="sl">S26–34</span><span>Rodessa, Gloyd-Mitchell</span></a></li>
+    <li><a href="#rate"><span class="sl">S35–37</span><span>Reserves, rate &amp; life</span></a></li>
+    <li class="part">6 · Compressibility</li>
+    <li><a href="#comp"><span class="sl">S38–43</span><span>Including c<sub>f</sub> and c<sub>w</sub></span></a></li>
+    <li><a href="#stepwise"><span class="sl">S44–47</span><span>Stepwise RF below p<sub>b</sub></span></a></li>
+    <li><a href="#calc"><span class="sl">S44–47</span><span>MBE calculator</span></a></li>
+    <li class="part">Review</li>
+    <li><a href="#cheat"><span class="sl">—</span><span>Formula sheet</span></a></li>
+    <li><a href="#quiz"><span class="sl">—</span><span>Self-check quiz</span></a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ================= BIG PICTURE ================= -->
+<section class="block" id="big-picture">
+  <div class="sec-head"><h2>The big picture</h2><span class="slides">Slides 1–2</span></div>
+  <p>An <b>undersaturated</b> oil reservoir starts at a pressure <b>above the bubble point</b> (p<sub>i</sub> &gt; p<sub>b</sub>): all the gas is dissolved in the oil and there is <b>no initial gas cap</b>. The chapter follows the reservoir through its life:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Stage</th><th>Drive energy</th><th>Pressure</th><th>Producing GOR</th><th>Typical RF</th></tr></thead>
+    <tbody>
+      <tr><td><b>p &gt; p<sub>b</sub></b></td><td>Liquid expansion (+ rock &amp; water compressibility)</td><td>Falls <b>fast</b></td><td>= R<sub>si</sub>, constant</td><td>&lt; 1% to a few %</td></tr>
+      <tr><td><b>p &lt; p<sub>b</sub>, S<sub>g</sub> &lt; S<sub>gc</sub></b></td><td>Expansion of liberated (immobile) gas</td><td>Falls <b>slowly</b></td><td>≈ R<sub>s</sub>, near initial</td><td>grows quickly</td></tr>
+      <tr><td><b>p &lt; p<sub>b</sub>, S<sub>g</sub> &gt; S<sub>gc</sub></b></td><td>Solution gas drive, gas now flows</td><td>Falls</td><td><b>Rises sharply</b>, then falls at low p</td><td>10–25% at abandonment</td></tr>
+      <tr><td><b>Active water drive</b></td><td>Water influx</td><td>Stays high</td><td>≈ constant</td><td>much higher (set by S<sub>or</sub> and sweep)</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <div class="fig">
+    <svg viewBox="0 0 600 300" role="img" aria-label="Schematic production history of a solution gas drive reservoir: pressure and GOR versus recovery">
+      <line x1="60" y1="250" x2="560" y2="250" stroke="var(--muted)"/>
+      <line x1="60" y1="250" x2="60" y2="25" stroke="var(--muted)"/>
+      <line x1="560" y1="250" x2="560" y2="25" stroke="var(--muted)"/>
+      <text x="310" y="285" text-anchor="middle" class="mut" font-size="13">Cumulative oil recovery, N<tspan baseline-shift="sub" font-size="9">p</tspan>/N →</text>
+      <text x="24" y="140" text-anchor="middle" font-size="13" fill="var(--oil)" transform="rotate(-90 24 140)">Reservoir pressure</text>
+      <text x="590" y="140" text-anchor="middle" font-size="13" fill="var(--gas)" transform="rotate(90 590 140)">Producing GOR</text>
+      <rect x="60" y="25" width="22" height="225" fill="var(--oil-soft)"/>
+      <rect x="82" y="25" width="68" height="225" fill="var(--gas-soft)" opacity=".55"/>
+      <path d="M60,35 L82,120 C110,130 140,138 170,145 C260,165 380,190 520,232" fill="none" stroke="var(--oil)" stroke-width="3"/>
+      <path d="M60,205 L150,205 C180,200 200,150 240,90 C270,55 300,45 340,52 C400,65 460,120 520,175" fill="none" stroke="var(--gas)" stroke-width="3"/>
+      <line x1="60" y1="120" x2="100" y2="120" stroke="var(--muted)" stroke-dasharray="3 3"/>
+      <text x="88" y="114" font-size="11" class="mut">p<tspan baseline-shift="sub" font-size="8">b</tspan></text>
+      <text x="64" y="20" font-size="11" class="mut">above p<tspan baseline-shift="sub" font-size="8">b</tspan></text>
+      <text x="100" y="244" font-size="11" class="mut">S<tspan baseline-shift="sub" font-size="8">g</tspan> &lt; S<tspan baseline-shift="sub" font-size="8">gc</tspan></text>
+      <text x="96" y="198" font-size="11" fill="var(--gas)">GOR ≈ R<tspan baseline-shift="sub" font-size="8">si</tspan></text>
+      <text x="350" y="42" font-size="11" fill="var(--gas)">gas flows: GOR peaks</text>
+      <text x="300" y="228" font-size="11" fill="var(--oil)">slow pressure decline: gas expansion</text>
+    </svg>
+    </div>
+    <figcaption>Schematic solution-gas-drive history. Steep pressure drop above p<sub>b</sub> (liquid is nearly incompressible), slow drop once gas comes out of solution, GOR flat until the critical gas saturation, then a sharp rise. Everything in this chapter explains one part of this picture.</figcaption>
+  </figure>
+  <div class="fill"><strong>About the source</strong>The slide text was readable, but slides that are only figures or equations (e.g. 12, 17, 30–32, 36–43) were not. Those parts are filled in from Craft &amp; Hawkins, <i>Applied Petroleum Reservoir Engineering</i>, Ch. 5, which these slides follow. Grey boxes like this one mark those places so you can check them against your PDF.</div>
+</section>
+
+<!-- ================= INTRO ================= -->
+<section class="block" id="intro">
+  <div class="sec-head"><h2>Reservoir fluids and sampling</h2><span class="slides">Slides 3–4</span></div>
+  <h3>Tank oil ≠ reservoir oil</h3>
+  <p>The stock-tank oil has a very different composition from the reservoir fluid it came from, because as pressure and temperature drop on the way to the tank:</p>
+  <ul>
+    <li><b>most of the methane and ethane</b> is released from solution, and</li>
+    <li><b>sizeable fractions of propane, butanes and pentanes</b> vaporize.</li>
+  </ul>
+  <p>There is a good correlation between the <b>oil-gas ratio (OGR)</b> and the <b>% methane + ethane</b> in the reservoir fluid: the more C<sub>1</sub>+C<sub>2</sub>, the more gas per barrel (lower OGR, higher GOR).</p>
+
+  <h3>Collecting reservoir fluid samples</h3>
+  <div class="two">
+    <div class="card"><b>Subsurface (bottom-hole) sampling</b><br>Sampling equipment is lowered into the well on a <b>wireline</b> and captures fluid at reservoir conditions.</div>
+    <div class="card"><b>Surface recombination</b><br>Oil and gas are collected at the separator and later <b>recombined in proportion to the GOR measured at the time of sampling</b>.</div>
+  </div>
+  <div class="key"><strong>Why sample as early as possible?</strong>
+  While p &gt; p<sub>b</sub> everywhere, the fluid entering the well is the original single-phase oil. Once pressure near the well falls below p<sub>b</sub>, free gas forms and flows at a different rate from the oil, so the sample (and the measured GOR) no longer represents the original fluid.</div>
+
+  <h3>What the PVT lab gives you</h3>
+  <ul>
+    <li>Solution and evolved GOR, liquid phase volumes</li>
+    <li>Formation volume factors, tank-oil gravities, separator and stock-tank GOR for various separator pressures</li>
+    <li>Bubble-point pressure p<sub>b</sub></li>
+    <li>Compressibility, viscosity</li>
+    <li>Fractional (compositional) analysis of the gas and of the saturated reservoir fluid</li>
+  </ul>
+  <p>No lab data → use <b>empirical correlations</b>.</p>
+
+  <h3>Why fluid properties vary within one reservoir</h3>
+  <ol>
+    <li><b>Temperature gradient</b> (thick or steeply dipping reservoirs)</li>
+    <li><b>Gravitational segregation</b> (heavier components settle downstructure)</li>
+    <li><b>Lack of equilibrium</b> between the oil and its solution gas</li>
+  </ol>
+</section>
+
+<!-- ================= RESERVES ================= -->
+<section class="block" id="reserves">
+  <div class="sec-head"><h2>Oil in place, recovery factor and reserves</h2><span class="slides">Slide 5</span></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Quantity</th><th>Estimated by</th></tr></thead>
+    <tbody>
+      <tr><td><b>Oil in place (OIP, N)</b></td><td>Volumetric method · material balance studies</td></tr>
+      <tr><td><b>Recovery factor (RF)</b></td><td>Displacement-efficiency studies · statistical correlations for particular drive mechanisms</td></tr>
+      <tr><td><b>Oil reserves</b></td><td>RF × OIP · decline-curve studies · bbl-per-acre-ft recovery from statistical studies</td></tr>
+    </tbody>
+  </table></div>
+  <div class="key"><strong>Definitions from your slide-5 notes</strong>
+  <b>UR</b> (ultimate recovery): total actually produced when the field is abandoned.<br>
+  <b>EUR</b> (estimated ultimate recovery): an estimate of UR made <i>before</i> abandonment, up to the economic limit.<br>
+  <b>Reserves = EUR − cumulative production</b>, equivalently EUR = N<sub>p</sub> + reserves.</div>
+</section>
+
+<!-- ================= DECLINE ================= -->
+<section class="block" id="decline">
+  <div class="sec-head"><h2>Decline-curve analysis (Arps, 1945)</h2><span class="slides">Slides 6–7</span></div>
+  <div class="eq">
+    <span class="lbl">hyperbolic 0 &lt; b &lt; 1, harmonic b = 1</span>q(t) = q<sub>i</sub> / (1 + b·D<sub>i</sub>·t)<sup>1/b</sup><br>
+    <span class="lbl">exponential b = 0</span>q(t) = q<sub>i</sub>·e<sup>−D<sub>i</sub>t</sup>
+  </div>
+  <p class="where">q<sub>i</sub> initial rate (stb/d or MMscf/d) · D<sub>i</sub> initial decline rate (1/time) · b decline exponent (dimensionless).</p>
+  <p>Cumulative production down to rate q (standard Arps results):</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Type</th><th>N<sub>p</sub></th><th>Time to reach rate q</th></tr></thead>
+    <tbody style="font-family:var(--font-mono);font-size:.86rem">
+      <tr><td>Exponential (b = 0)</td><td>(q<sub>i</sub> − q)/D<sub>i</sub></td><td>ln(q<sub>i</sub>/q)/D<sub>i</sub></td></tr>
+      <tr><td>Hyperbolic (0&lt;b&lt;1)</td><td>q<sub>i</sub><sup>b</sup>(q<sub>i</sub><sup>1−b</sup> − q<sup>1−b</sup>) / [(1−b)D<sub>i</sub>]</td><td>[(q<sub>i</sub>/q)<sup>b</sup> − 1]/(b·D<sub>i</sub>)</td></tr>
+      <tr><td>Harmonic (b = 1)</td><td>(q<sub>i</sub>/D<sub>i</sub>)·ln(q<sub>i</sub>/q)</td><td>(q<sub>i</sub>/q − 1)/D<sub>i</sub></td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Slide 7 type curve:</b> dimensionless rate q<sub>Dd</sub> = q/q<sub>i</sub> versus t<sub>Dd</sub> = D<sub>i</sub>t on a log scale. All curves start together; the larger b, the slower the late-time decline. b ≈ 0 is the steepest.</p>
+
+  <div class="card" id="declineTool">
+    <b>Decline-curve explorer</b>
+    <div class="ctrls">
+      <label for="dq">q<sub>i</sub>, stb/d<input id="dq" type="number" value="1000" step="any"></label>
+      <label for="dd">D<sub>i</sub>, per year<input id="dd" type="number" value="0.40" step="any"></label>
+      <label for="dl">Economic limit, stb/d<input id="dl" type="number" value="50" step="any"></label>
+      <label for="db">b = <span id="dbv">0.50</span><input id="db" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+    </div>
+    <div class="stat-row" id="dstats"></div>
+    <div class="fig" id="dchart"></div>
+    <p class="note">Plotted on a semilog scale: exponential decline is a straight line there. Reserves to the limit are the area under the curve.</p>
+  </div>
+
+  <h3>Cautions (your slide-6 notes)</h3>
+  <ul>
+    <li><b>Operating conditions must stay the same.</b> The history you fit has to follow the same pattern as the future: same choke size, same facilities, no workovers or new wells in the data. If conditions change, the extrapolation is invalid.</li>
+    <li><b>Do not fit transient (early) data.</b> Before the drainage area reaches the reservoir boundary, rate declines in a different way. Fitting that part gives a b that is too high and <b>overestimates</b> reserves.</li>
+    <li>EUR = cumulative production + reserves (remaining area under the curve to the economic limit).</li>
+  </ul>
+</section>
+
+<!-- ================= VOLUMETRIC ================= -->
+<section class="block" id="volumetric">
+  <div class="sec-head"><h2>Volumetric method</h2><span class="slides">Slides 8–9</span></div>
+  <p>Inputs: φ, S<sub>w</sub> and bulk volume from <b>logs and cores</b>; B<sub>oi</sub> from <b>fluid analysis</b>. 1 ac-ft = 43,560 ft³ = <b>7,758 bbl</b>.</p>
+  <div class="eq"><span class="lbl">initial, per ac-ft</span>N = 7,758 · φ · (1 − S<sub>w</sub>) / B<sub>oi</sub>  &nbsp; stb/ac-ft</div>
+  <h3>Solution gas drive, no water influx (Slide 9)</h3>
+  <p>As oil is produced, gas saturation S<sub>g</sub> grows as S<sub>o</sub> falls (water stays at S<sub>w</sub>). At abandonment:</p>
+  <div class="eq">Oil left = 7,758 · φ · (1 − S<sub>w</sub> − S<sub>g</sub>) / B<sub>o</sub>  &nbsp; stb/ac-ft</div>
+  <div class="eq">Recovery = 7,758 · φ · [ (1 − S<sub>w</sub>)/B<sub>oi</sub> − (1 − S<sub>w</sub> − S<sub>g</sub>)/B<sub>o</sub> ]  stb/ac-ft</div>
+  <div class="eq">RF = 1 − (B<sub>oi</sub>/B<sub>o</sub>) · (1 − S<sub>w</sub> − S<sub>g</sub>)/(1 − S<sub>w</sub>)</div>
+  <p class="where">B<sub>o</sub> and S<sub>g</sub> at abandonment. Total free-gas saturation at abandonment can be estimated from the oil and water saturations reported by core analysis (S<sub>g</sub> = 1 − S<sub>o</sub> − S<sub>w</sub>).</p>
+  <div class="key"><strong>Your slide-9 note</strong>
+  We would like to keep the gas in the reservoir as its energy source, but gas mobility is much higher than oil mobility. Once gas flows it outruns the oil (gas coning / high GOR), so the oil recovery stays low.</div>
+</section>
+
+<!-- ================= HYDRAULIC ================= -->
+<section class="block" id="hydraulic">
+  <div class="sec-head"><h2>Reservoirs under hydraulic control (active water drive)</h2><span class="slides">Slides 10–13</span></div>
+  <p>Strong aquifer support means <b>no appreciable pressure decline</b>, so <b>no free gas</b> forms and B<sub>o</sub> stays at B<sub>oi</sub>. Water invades and displaces oil, leaving a <b>residual oil saturation S<sub>or</sub></b>.</p>
+  <div class="eq">Oil left in water-invaded rock = 7,758 · φ · S<sub>or</sub> / B<sub>oi</sub>  stb/ac-ft</div>
+  <div class="eq">Recovery = 7,758 · φ · (1 − S<sub>w</sub> − S<sub>or</sub>) / B<sub>oi</sub>  stb/ac-ft</div>
+  <div class="eq">RF = (1 − S<sub>w</sub> − S<sub>or</sub>) / (1 − S<sub>w</sub>)</div>
+  <div class="trap"><strong>Exam trap</strong>
+  This RF is only valid at <b>constant pressure</b> (B<sub>o</sub> = B<sub>oi</sub>). It also assumes every part of the reservoir is swept, so it is a <b>maximum</b>. Your slide-11 note: in practice you never reach this; it is used to find the upper bound.</div>
+
+  <h3>Getting S<sub>or</sub> from cores (Slides 11–12)</h3>
+  <p>Oil content of cores is a reasonable estimate of <b>unrecoverable oil</b>, because the core has already been through:</p>
+  <ol>
+    <li>partial <b>water displacement</b> by mud filtrate during coring, and</li>
+    <li>displacement by <b>expansion of solution gas</b> as the pressure on the core is reduced while it is brought up.</li>
+  </ol>
+  <div class="fill"><strong>Figure slide 12, filled in from the textbook</strong>The oil in a surface core has shrunk (lost its gas), so the reservoir residual is usually taken as the core oil saturation multiplied by B<sub>o</sub>. Your note on slide 12 compares individual samples with the average: some cores read above it, some below, so use an average S<sub>or</sub> over the zone.</div>
+
+  <h3>Sweep efficiency (Slide 13)</h3>
+  <p>Real recovery = displacement efficiency × <b>sweep efficiency</b>. Sweep is less than 100% because of:</p>
+  <ul>
+    <li><b>well location</b>,</li>
+    <li><b>bypassed oil</b> in the less permeable layers,</li>
+    <li><b>abandonment of some leases</b> before flooding is complete in all zones, because of excessive water-oil ratio (WOR).</li>
+  </ul>
+  <div class="eq">N<sub>p</sub> ≈ 7,758 · φ · A · h · (1 − S<sub>w</sub> − S<sub>or</sub>) · E<sub>v</sub> / B<sub>oi</sub></div>
+  <details><summary>Water-drive recovery in sandstone reservoirs: statistical correlation</summary>
+    <div class="fill" style="margin-top:8px"><strong>Check against slide 13</strong>Slide 13 mentions a correlation for water-drive recovery in sandstones. The standard one in this textbook is the API (Arps et al., 1967) correlation below. Your note says the variables (φ, k, S<sub>o</sub>, …) need to be independent of each other, but in reality they are correlated, so be careful interpreting individual exponents.</div>
+    <div class="eq">RF(%) = 54.898 · [φ(1−S<sub>w</sub>)/B<sub>oi</sub>]<sup>0.0422</sup> · (k·μ<sub>wi</sub>/μ<sub>oi</sub>)<sup>0.0770</sup> · S<sub>w</sub><sup>−0.1903</sup> · (p<sub>i</sub>/p<sub>a</sub>)<sup>−0.2159</sup></div>
+  </details>
+</section>
+
+<!-- ================= LEASE ================= -->
+<section class="block" id="lease">
+  <div class="sec-head"><h2>Fluid migration and lease drainage</h2><span class="slides">Slides 13–14 · Fig. 5.1</span></div>
+  <p>In an active water-drive reservoir, oil <b>migrates updip</b> across lease lines as water advances. A downdip (flank) lease can lose much of its oil to its updip neighbors.</p>
+  <p><b>Assumptions:</b> wells on 40-acre units, one well per lease; each well has the <b>same daily allowable</b>; <b>uniform permeability</b>; water advances along a <b>horizontal surface</b>; (your note) no S<sub>or</sub> correction and no water coning.</p>
+  <figure>
+    <div class="fig">
+    <svg viewBox="0 0 620 220" role="img" aria-label="Seven leases A to G along a dipping reservoir with water advancing from the downdip end">
+      <polygon points="30,190 590,60 590,110 30,240" fill="var(--oil-soft)" stroke="var(--oil)"/>
+      <polygon points="30,190 110,171 110,221 30,240" fill="var(--water-soft)" stroke="var(--water)"/>
+      <g font-size="13" font-weight="600" text-anchor="middle">
+        <text x="70" y="160">A</text><text x="150" y="141">B</text><text x="230" y="123">C</text><text x="310" y="104">D</text><text x="390" y="86">E</text><text x="470" y="67">F</text><text x="550" y="49">G</text>
+      </g>
+      <g stroke="var(--muted)" stroke-dasharray="3 3">
+        <line x1="110" y1="171" x2="110" y2="221"/><line x1="190" y1="152" x2="190" y2="202"/><line x1="270" y1="134" x2="270" y2="184"/><line x1="350" y1="115" x2="350" y2="165"/><line x1="430" y1="97" x2="430" y2="147"/><line x1="510" y1="78" x2="510" y2="128"/>
+      </g>
+      <text x="40" y="214" font-size="11" fill="var(--water)">water</text>
+      <path d="M130,200 L520,108" stroke="var(--oil)" stroke-width="2" marker-end="url(#ar)" opacity=".8"/>
+      <text x="350" y="190" font-size="12" fill="var(--oil)">oil migrates updip</text>
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="var(--oil)"/></marker></defs>
+    </svg>
+    </div>
+    <figcaption>Seven equal leases A (downdip) to G (crest). Water reaches A first.</figcaption>
+  </figure>
+  <h3>Solving it</h3>
+  <p>Let each lease contain the same recoverable oil V. While water floods lease A, all 7 wells are producing at the same allowable, so lease A's oil is shared equally: each well gets V/7. When A waters out, the 6 remaining wells share lease B's oil (V/6 each), and so on.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Lease</th><th>Recovery</th><th class="num">× V</th><th class="num">% of own oil</th></tr></thead>
+    <tbody id="leaseBody"></tbody>
+  </table></div>
+  <div class="key"><strong>Takeaway</strong>
+  Total recovery is still 7V, but the downdip lease A recovers only 14% of its own oil while the crestal lease G recovers 259%. Lease drainage is generally <b>less severe with other drive mechanisms</b> (e.g. solution gas drive, where each well mostly drains its own area).</div>
+</section>
+
+<!-- ================= MBE ================= -->
+<section class="block" id="mbe">
+  <div class="sec-head"><h2>Material balance in undersaturated reservoirs</h2><span class="slides">Slides 15–19</span></div>
+  <h3>Two-phase formation volume factor</h3>
+  <div class="eq">B<sub>t</sub> = B<sub>o</sub> + B<sub>g</sub>·(R<sub>soi</sub> − R<sub>so</sub>)</div>
+  <p class="where">Reservoir volume of 1 stb of oil plus the gas that came out of solution with it. Above p<sub>b</sub>, R<sub>so</sub> = R<sub>soi</sub>, so <b>B<sub>t</sub> = B<sub>o</sub></b>.</p>
+  <p><b>Assumptions (Slide 15):</b> rock compressibility c<sub>f</sub> = 0 (and water compressibility neglected) · volumetric reservoir, no water influx · undersaturated oil, no gas cap · no gas solubility in water · no water production.</p>
+
+  <h3>Above the bubble point (Slide 16)</h3>
+  <p>Only oil exists. The reservoir oil volume is constant, so what is left must fill the same space:</p>
+  <div class="eq">N·B<sub>oi</sub> = (N − N<sub>p</sub>)·B<sub>o</sub> &nbsp;&nbsp;⇒&nbsp;&nbsp; RF = N<sub>p</sub>/N = (B<sub>o</sub> − B<sub>oi</sub>)/B<sub>o</sub></div>
+  <p>R<sub>p</sub> = R<sub>so</sub> = R<sub>soi</sub>: produced GOR stays at the constant solution GOR.</p>
+
+  <h3>Below the bubble point (Slides 17–18)</h3>
+  <p>A free gas phase forms, but the <b>hydrocarbon pore volume stays constant</b>. Track the gas:</p>
+  <div class="eq">Free gas = N·R<sub>si</sub> − N<sub>p</sub>·R<sub>p</sub> − (N − N<sub>p</sub>)·R<sub>s</sub> &nbsp; scf<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= [N·R<sub>si</sub> − N<sub>p</sub>·R<sub>p</sub> − (N − N<sub>p</sub>)·R<sub>s</sub>]·B<sub>g</sub> &nbsp; rb</div>
+  <p>Initial oil volume = remaining oil volume + free gas volume:</p>
+  <div class="eq">N·B<sub>oi</sub> = (N − N<sub>p</sub>)·B<sub>o</sub> + [N·R<sub>si</sub> − N<sub>p</sub>·R<sub>p</sub> − (N − N<sub>p</sub>)·R<sub>s</sub>]·B<sub>g</sub></div>
+  <div class="eq"><span class="lbl">volumetric MBE</span>N = N<sub>p</sub>·[B<sub>t</sub> + (R<sub>p</sub> − R<sub>si</sub>)·B<sub>g</sub>] / (B<sub>t</sub> − B<sub>ti</sub>)</div>
+  <details><summary>Show the algebra</summary>
+    <p>Expand and group N terms: N[B<sub>o</sub> + (R<sub>si</sub> − R<sub>s</sub>)B<sub>g</sub> − B<sub>oi</sub>] = N<sub>p</sub>[B<sub>o</sub> − R<sub>s</sub>B<sub>g</sub> + R<sub>p</sub>B<sub>g</sub>]. The left bracket is B<sub>t</sub> − B<sub>ti</sub> (B<sub>ti</sub> = B<sub>oi</sub>). On the right, add and subtract R<sub>si</sub>B<sub>g</sub>: B<sub>o</sub> + (R<sub>si</sub> − R<sub>s</sub>)B<sub>g</sub> + (R<sub>p</sub> − R<sub>si</sub>)B<sub>g</sub> = B<sub>t</sub> + (R<sub>p</sub> − R<sub>si</sub>)B<sub>g</sub>.</p>
+  </details>
+
+  <h3>Cumulative produced GOR, R<sub>p</sub> (Slide 19)</h3>
+  <ul>
+    <li>R<sub>p</sub> = G<sub>p</sub>/N<sub>p</sub>. If all produced gas were returned to the reservoir, R<sub>p</sub> = 0 (net).</li>
+    <li><b>Lower R<sub>p</sub> ⇒ higher RF</b> (look at the MBE: R<sub>p</sub> is in the numerator multiplying N<sub>p</sub>; for fixed N and pressure, smaller R<sub>p</sub> means larger N<sub>p</sub>).</li>
+  </ul>
+  <p>Ways to control the produced GOR:</p>
+  <ol>
+    <li><b>Working over</b> high-GOR wells (well service to fix the problem, e.g. re-completing to shut off gas)</li>
+    <li><b>Shutting in or cutting back</b> high-GOR wells</li>
+    <li><b>Returning produced gas</b> to the reservoir</li>
+  </ol>
+  <div class="trap"><strong>Limit of gas injection</strong>
+  Once S<sub>g</sub> reaches about <b>10–40%</b>, injected gas moves rapidly from injectors to producers, displacing very little oil, so RF stays low. Gas return works best before gas becomes highly mobile (above S<sub>gc</sub>).</div>
+  <div class="key"><strong>Your slide-19 note: match the strategy to the energy source</strong>
+  If the dominant energy is <b>solution gas</b>, keep as much gas in the reservoir as possible (do not produce it). If the dominant energy is <b>water drive</b>, gas is not needed for energy and can be produced.</div>
+</section>
+
+<!-- ================= KELLY-SNYDER ================= -->
+<section class="block" id="kelly">
+  <div class="sec-head"><h2>Case 1 · Kelly-Snyder field, Canyon Reef reservoir</h2><span class="slides">Slides 20–25</span></div>
+  <div class="two">
+    <div class="card"><b>What was observed</b>
+      <ul><li>Early years: <b>pressure declined rapidly</b>.</li><li>After p<sub>b</sub> (1,725 psig): decline became <b>much slower</b>.</li><li>Geology and other evidence: <b>volumetric</b> (negligible water influx).</li></ul></div>
+    <div class="card"><b>Why</b>
+      <ul><li>Above p<sub>b</sub>: liquid expansion only; liquids are nearly incompressible, so a little voidage drops pressure a lot.</li><li>Below p<sub>b</sub>: free gas is far more compressible, so the same voidage drops pressure much less.</li></ul></div>
+  </div>
+  <h3>Above the bubble point</h3>
+  <div class="eq">RF at p<sub>b</sub> = (B<sub>ob</sub> − B<sub>oi</sub>)/B<sub>ob</sub></div>
+  <p>Solution gas stays at <b>885 scf/stb</b> down to 1,725 psig, so <b>cumulative GOR = producing GOR = 885 scf/stb</b> in this period. (Your note: GOR = gas rate / oil rate; R<sub>so</sub> = solution GOR.)</p>
+  <h3>Below the bubble point (Slide 22)</h3>
+  <div class="two">
+    <div class="card" style="border-top:4px solid var(--ok)"><b>Immobile gas (S<sub>g</sub> &lt; 10%)</b><br>Free gas does not flow. Producing GOR R = R<sub>so</sub>. Average producing GOR between p<sub>1</sub> and p<sub>2</sub>:
+      <div class="eq" style="margin:8px 0 0">R<sub>avg</sub> = (R<sub>s1</sub> + R<sub>s2</sub>)/2</div></div>
+    <div class="card" style="border-top:4px solid var(--warn)"><b>Mobile gas (S<sub>g</sub> &gt; 10%)</b><br>Gas flows (two-phase flow). Producing GOR rises above R<sub>s</sub> and the calculation needs relative permeability, so it becomes much more complex.</div>
+  </div>
+  <p class="note">Your slide-22 note: do the calculation step by step with the MBE, and <b>after each step check whether the immobile-gas assumption is still valid</b> (S<sub>g</sub> below critical). If valid, continue to the next pressure.</p>
+  <h3>Computing saturations (Slide 23)</h3>
+  <div class="eq">Initial pore volume = N·B<sub>oi</sub> / (1 − S<sub>wi</sub>)<br>
+  Remaining oil volume = (N − N<sub>p</sub>)·B<sub>o</sub><br>
+  S<sub>o</sub> = (N − N<sub>p</sub>)B<sub>o</sub> / [N·B<sub>oi</sub>/(1 − S<sub>wi</sub>)] = (1 − S<sub>wi</sub>)·(1 − RF)·B<sub>o</sub>/B<sub>oi</sub><br>
+  S<sub>g</sub> = 1 − S<sub>o</sub> − S<sub>wi</sub></div>
+  <p class="where">S<sub>wi</sub> stays constant in a volumetric reservoir (no water influx, no water production).</p>
+  <h3>Results (Slides 24–25)</h3>
+  <ul>
+    <li>Free gas saturation reached <b>10% at 1,400 psig</b>: below that, gas is mobile.</li>
+    <li>A <b>pressure-maintenance program</b> was started: <b>water injection</b> and <b>shutting in high-GOR wells</b>.</li>
+    <li>Recovery: <b>RF ≈ 50%</b> with pressure maintenance vs <b>≈ 25%</b> by primary depletion, an increment of about <b>600 MMstb</b> of recoverable oil.</li>
+  </ul>
+</section>
+
+<!-- ================= RODESSA ================= -->
+<section class="block" id="rodessa">
+  <div class="sec-head"><h2>Case 2 · Gloyd-Mitchell zone, Rodessa field</h2><span class="slides">Slides 26–34</span></div>
+  <p>A classic <b>dissolved (solution) gas drive</b> reservoir.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Period</th><th>Mechanism</th><th>Behavior</th></tr></thead>
+    <tbody>
+      <tr><td><b>Above p<sub>b</sub></b></td><td>Liquid expansion</td><td>Rapid pressure decline; recovery from a fraction of 1% to a few % of OIP; GOR low, near initial R<sub>s</sub>.</td></tr>
+      <tr><td><b>Below p<sub>b</sub>, S<sub>g</sub> &lt; S<sub>gc</sub></b></td><td>Gas expansion (immobile gas)</td><td>Gas is immobile until the <b>critical gas saturation S<sub>gc</sub></b> (a few % to 20%). Much slower pressure decline; GOR near initial.</td></tr>
+      <tr><td><b>Below p<sub>b</sub>, S<sub>g</sub> &gt; S<sub>gc</sub></b></td><td>Gas flows</td><td>Gas flow cuts oil rate and drains the main energy source. For 15% &lt; S<sub>g</sub> &lt; 30%, oil flow is small compared with gas (high GOR); reservoir gas depletes rapidly.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Relative permeability (Slide 27)</h3>
+  <div class="eq">k<sub>ri</sub> = k<sub>i</sub> / k &nbsp;&nbsp;&nbsp; 0 ≤ k<sub>ri</sub> ≤ 1</div>
+  <p class="where">k = absolute permeability (single-phase flow); k<sub>i</sub> = effective permeability to phase i in multiphase flow.</p>
+  <figure>
+    <div class="fig">
+    <svg viewBox="0 0 560 290" role="img" aria-label="Gas-oil relative permeability curves versus gas saturation showing critical gas saturation">
+      <line x1="60" y1="240" x2="520" y2="240" stroke="var(--muted)"/>
+      <line x1="60" y1="240" x2="60" y2="30" stroke="var(--muted)"/>
+      <text x="290" y="275" text-anchor="middle" class="mut" font-size="13">Gas saturation, S<tspan baseline-shift="sub" font-size="9">g</tspan> →</text>
+      <text x="26" y="135" text-anchor="middle" class="mut" font-size="13" transform="rotate(-90 26 135)">Relative permeability</text>
+      <text x="52" y="44" text-anchor="end" font-size="11" class="mut">1</text>
+      <text x="52" y="244" text-anchor="end" font-size="11" class="mut">0</text>
+      <path d="M60,40 C120,90 180,160 260,205 C320,232 380,239 430,240" fill="none" stroke="var(--oil)" stroke-width="3"/>
+      <path d="M60,240 L115,240 C200,236 300,190 380,120 C420,85 460,60 500,48" fill="none" stroke="var(--gas)" stroke-width="3"/>
+      <line x1="115" y1="240" x2="115" y2="30" stroke="var(--gas)" stroke-dasharray="3 3"/>
+      <text x="119" y="40" font-size="12" fill="var(--gas)">S<tspan baseline-shift="sub" font-size="8">gc</tspan></text>
+      <text x="130" y="110" font-size="12" fill="var(--oil)">k<tspan baseline-shift="sub" font-size="8">ro</tspan></text>
+      <text x="400" y="88" font-size="12" fill="var(--gas)">k<tspan baseline-shift="sub" font-size="8">rg</tspan></text>
+      <text x="72" y="226" font-size="11" class="mut">gas immobile</text>
+      <rect x="160" y="30" width="90" height="210" fill="var(--warn)" opacity=".07"/>
+      <text x="205" y="60" text-anchor="middle" font-size="11" fill="var(--warn)">15–30%:</text>
+      <text x="205" y="74" text-anchor="middle" font-size="11" fill="var(--warn)">gas dominates</text>
+    </svg>
+    </div>
+    <figcaption>Gas cannot flow until S<sub>g</sub> exceeds S<sub>gc</sub>. Beyond that, k<sub>rg</sub> rises fast while k<sub>ro</sub> falls, so the GOR climbs steeply.</figcaption>
+  </figure>
+
+  <h3>Field data (Slide 28)</h3>
+  <div class="tbl"><table><tbody>
+    <tr><td>Oil gravity</td><td>42.8 °API</td></tr>
+    <tr><td>Original bottom-hole pressure</td><td>2,700 psig</td></tr>
+    <tr><td>Solution GOR</td><td>627 scf/stb</td></tr>
+    <tr><td>Free gas originally</td><td>None</td></tr>
+    <tr><td>Active water drive</td><td>No evidence</td></tr>
+    <tr><td><b>Ultimate recovery</b></td><td><b>20% of OIP</b></td></tr>
+  </tbody></table></div>
+  <p>RF at abandonment by solution gas drive alone is typically <b>10–25%</b>. It can be improved by <b>gravitational segregation</b> and <b>control of high-GOR wells</b>.</p>
+
+  <h3>Why attempts to reduce GOR failed (Slide 29)</h3>
+  <ul>
+    <li>They <b>blanked off the upper part of the formation</b> and perforated only the lowest sand. GOR did not drop.</li>
+    <li>This failure is <b>typical of dissolved-gas drive</b>: once S<sub>gc</sub> is reached, GOR depends on the <b>decline in reservoir pressure</b> (via saturation and k<sub>rg</sub>/k<sub>ro</sub>), not on production rate or completion method.</li>
+    <li><b>Gravitational segregation was negligible</b>: wells completed high on structure did not show especially high GOR, so there was no gas cap forming to avoid.</li>
+  </ul>
+  <h3>Average GOR from well tests</h3>
+  <div class="eq">R<sub>avg</sub> = Σ q<sub>g,j</sub> / Σ q<sub>o,j</sub> = Σ (R<sub>j</sub>·q<sub>o,j</sub>) / Σ q<sub>o,j</sub></div>
+  <div class="trap"><strong>Exam trap</strong>
+  Average GOR is <b>total gas ÷ total oil</b> (oil-rate weighted), not the arithmetic mean of the daily GORs. A day with little oil and a huge GOR should not count as much as a high-oil day.</div>
+  <div class="card">
+    <b>Try it</b>
+    <div class="tbl"><table class="pvt"><thead><tr><th>Day</th><th>Oil, stb/d</th><th>Gas, Mscf/d</th><th class="num">GOR</th></tr></thead><tbody id="gorBody"></tbody></table></div>
+    <div class="out" id="gorOut"></div>
+  </div>
+
+  <h3>Lessons from the production history (Slides 30–34)</h3>
+  <div class="fill"><strong>Slides 30–32 are figures</strong>They show Rodessa's pressure, GOR, oil rate and well count over time. The bullets on slide 33 summarize them.</div>
+  <ul>
+    <li>Daily allowable and well production depend on bottom-hole pressure and GOR, so <b>wells completed early in field life recover more oil</b>.</li>
+    <li>Because the controlling factor is <b>gas flow in the reservoir</b>, <b>production rate has no material effect on UR</b>, unless some gravity drainage occurs.</li>
+    <li><b>Well spacing has no proven effect on recovery</b>.</li>
+    <li>Well spacing and production rate <b>do</b> directly affect <b>economic return</b> (how fast you get the oil and what you spend).</li>
+    <li>Production cuts on high-GOR wells produced a <b>double hump</b> in the daily production curve.</li>
+  </ul>
+  <p class="note">Your slide-34 note: early on there is no free gas in the reservoir; the aim is to keep the solution gas in the reservoir as long as possible, because producing it wastes the drive energy.</p>
+</section>
+
+<!-- ================= RATE ================= -->
+<section class="block" id="rate">
+  <div class="sec-head"><h2>Reserves, production rate and field life</h2><span class="slides">Slides 35–37</span></div>
+  <p>For the same reserves, the <b>production rate sets the field life</b>. A higher plateau means a shorter life and faster cash flow, but bigger facilities.</p>
+  <div class="key"><strong>Your slide-35 notes</strong>
+  <ul style="margin:4px 0 0">
+    <li>Wells are drilled and brought online one by one, so rate builds up to a <b>plateau</b>.</li>
+    <li>The plateau is set by <b>facility capacity</b> and the market.</li>
+    <li>Raising the plateau needs more facility investment. Compare <b>incremental cost vs incremental profit</b>: beyond some point, extra capacity costs more than it earns.</li>
+    <li>So there is an <b>optimum</b> plateau rate and field life.</li>
+  </ul></div>
+  <div class="fill"><strong>Slides 36–37 are figures</strong>They show production-rate profiles for different plateau rates with the same reserves (build-up, plateau, decline).</div>
+</section>
+
+<!-- ================= COMPRESSIBILITY ================= -->
+<section class="block" id="comp">
+  <div class="sec-head"><h2>Including formation and water compressibilities</h2><span class="slides">Slides 38–43</span></div>
+  <div class="fill"><strong>Slides 38–43 are equation and example slides</strong>The equations below are the standard Craft &amp; Hawkins forms. They are consistent with the formula that is readable on slide 45.</div>
+  <p>Above the bubble point the oil compressibility is small, so <b>rock (pore) and connate-water compressibility are of the same order</b> and cannot be ignored. They add drive energy and raise the recovery at p<sub>b</sub>.</p>
+  <div class="eq">c = −(1/V)(∂V/∂p) &nbsp;&nbsp;&nbsp; c<sub>o</sub> ≈ (B<sub>o</sub> − B<sub>oi</sub>) / [B<sub>oi</sub>(p<sub>i</sub> − p)]</div>
+  <p>As pressure falls by Δp = p<sub>i</sub> − p, the pore volume V<sub>p</sub> shrinks by c<sub>f</sub>V<sub>p</sub>Δp and connate water expands by c<sub>w</sub>S<sub>wi</sub>V<sub>p</sub>Δp. Both push oil out. With V<sub>p</sub> = N·B<sub>oi</sub>/(1 − S<sub>wi</sub>):</p>
+  <div class="eq"><span class="lbl">p ≥ p<sub>b</sub></span>N<sub>p</sub>·B<sub>o</sub> = N·[ (B<sub>o</sub> − B<sub>oi</sub>) + B<sub>oi</sub>·(c<sub>w</sub>S<sub>wi</sub> + c<sub>f</sub>)/(1 − S<sub>wi</sub>)·Δp ]</div>
+  <div class="eq">Equivalent form: N<sub>p</sub>·B<sub>o</sub> = N·B<sub>oi</sub>·c<sub>e</sub>·Δp, &nbsp; c<sub>e</sub> = (c<sub>o</sub>S<sub>o</sub> + c<sub>w</sub>S<sub>wi</sub> + c<sub>f</sub>)/(1 − S<sub>wi</sub>)</div>
+  <div class="eq"><span class="lbl">p &lt; p<sub>b</sub></span>N·[ (B<sub>t</sub> − B<sub>ti</sub>) + B<sub>ti</sub>·(c<sub>w</sub>S<sub>wi</sub> + c<sub>f</sub>)/(1 − S<sub>wi</sub>)·Δp ] = N<sub>p</sub>·[ B<sub>t</sub> + (R<sub>p</sub> − R<sub>si</sub>)·B<sub>g</sub> ]</div>
+  <div class="key"><strong>When does compressibility matter? (your slide-42 note)</strong>
+  Above p<sub>b</sub> it can make a large difference (it can roughly double the recovery at p<sub>b</sub>). Once free gas appears, gas compressibility is so much larger that the c<sub>w</sub> and c<sub>f</sub> terms become small and are often neglected.</div>
+</section>
+
+<!-- ================= STEPWISE ================= -->
+<section class="block" id="stepwise">
+  <div class="sec-head"><h2>Stepwise recovery below the bubble point</h2><span class="slides">Slides 44–47</span></div>
+  <p>With <b>immobile gas</b>, the producing GOR equals R<sub>s</sub>, so you can march down in pressure steps. From a known point p<sub>0</sub> (RF<sub>0</sub>, R<sub>p,0</sub>) to the next pressure p<sub>1</sub>:</p>
+  <div class="eq"><span class="lbl">p ≥ p<sub>b</sub></span>RF = (B<sub>t</sub> − B<sub>ti</sub>)/B<sub>t</sub> = (B<sub>o</sub> − B<sub>oi</sub>)/B<sub>o</sub> &nbsp; (no compressibility)</div>
+  <div class="eq"><span class="lbl">p &lt; p<sub>b</sub></span>
+  RF<sub>1</sub> = [ (B<sub>t</sub> − B<sub>ti</sub>)/B<sub>g</sub> + (B<sub>ti</sub>/B<sub>g</sub>)·(c<sub>w</sub>S<sub>wi</sub> + c<sub>f</sub>)/(1 − S<sub>wi</sub>)·Δp − RF<sub>0</sub>·(R<sub>p,0</sub> − R<sub>1,avg</sub>) ] / [ B<sub>o</sub>/B<sub>g</sub> + R<sub>1,avg</sub> − R<sub>s</sub> ]<br>
+  R<sub>p,1</sub> = [ RF<sub>0</sub>·R<sub>p,0</sub> + (RF<sub>1</sub> − RF<sub>0</sub>)·R<sub>1,avg</sub> ] / RF<sub>1</sub></div>
+  <p class="where">R<sub>1,avg</sub> = (R<sub>s,0</sub> + R<sub>s</sub>)/2 · B<sub>t</sub>, B<sub>o</sub>, B<sub>g</sub>, R<sub>s</sub> at p<sub>1</sub> · B<sub>ti</sub> at initial · Δp = p<sub>i</sub> − p<sub>1</sub>.</p>
+  <details><summary>Where it comes from (Slide 47 derivation)</summary>
+    <ol>
+      <li>Start from the MBE with compressibility, divide by N·B<sub>g</sub>, and use B<sub>t</sub> + (R<sub>p</sub> − R<sub>si</sub>)B<sub>g</sub> = B<sub>o</sub> + (R<sub>p</sub> − R<sub>s</sub>)B<sub>g</sub>:<br>
+      (B<sub>t</sub>−B<sub>ti</sub>)/B<sub>g</sub> + (B<sub>ti</sub>/B<sub>g</sub>)c<sub>wf</sub>Δp = RF<sub>1</sub>·[B<sub>o</sub>/B<sub>g</sub> + R<sub>p,1</sub> − R<sub>s</sub>]</li>
+      <li>Gas balance: cumulative gas per stb of OIP = gas to p<sub>0</sub> + gas in the step, produced at R<sub>1,avg</sub>:<br>
+      RF<sub>1</sub>·R<sub>p,1</sub> = RF<sub>0</sub>·R<sub>p,0</sub> + (RF<sub>1</sub> − RF<sub>0</sub>)·R<sub>1,avg</sub></li>
+      <li>Substitute (2) into (1) and solve for RF<sub>1</sub>.</li>
+    </ol>
+  </details>
+  <h3>Procedure</h3>
+  <ol class="steps">
+    <li>Compute RF at p<sub>b</sub> with the above-bubble-point equation (with compressibility). At p<sub>b</sub>, R<sub>p</sub> = R<sub>si</sub>.</li>
+    <li>Pick the next pressure. Get B<sub>o</sub>, R<sub>s</sub>, B<sub>g</sub> there; compute B<sub>t</sub> and R<sub>1,avg</sub>.</li>
+    <li>Compute RF<sub>1</sub>, then R<sub>p,1</sub>.</li>
+    <li>Check the assumption: S<sub>o</sub> = (1−S<sub>wi</sub>)(1−RF)B<sub>o</sub>/B<sub>oi</sub>, S<sub>g</sub> = 1 − S<sub>o</sub> − S<sub>wi</sub>. If S<sub>g</sub> &lt; S<sub>gc</sub>, continue; otherwise stop: gas is mobile and the method no longer applies.</li>
+  </ol>
+  <p class="note">Slide 44 (Example 5.4) anchors: p<sub>b</sub> = 2,500 psia with R<sub>so</sub> = 1,000 scf/stb and RF = 2.76% at p<sub>b</sub>; at 2,030 psia R<sub>so</sub> = 900 scf/stb, and RF is asked. Your note: after getting RF, check S<sub>g</sub> at that point to confirm the gas is still immobile.</p>
+</section>
+
+<!-- ================= CALCULATOR ================= -->
+<section class="block" id="calc">
+  <div class="sec-head"><h2>Material-balance calculator</h2><span class="slides">Slides 44–47</span></div>
+  <div class="fill"><strong>Illustrative data, not from the slides</strong>The PVT table below is made up so the method can be shown end to end. It borrows the slide-44 anchors (p<sub>b</sub> = 2,500 psia, R<sub>s</sub> = 1,000 → 900 scf/stb at 2,030 psia) but the other values are invented. Replace them with your example's data to check your own answers.</div>
+  <div class="card">
+    <div class="ctrls">
+      <label for="cpi">p<sub>i</sub>, psia<input id="cpi" type="number" value="3500" step="any"></label>
+      <label for="cboi">B<sub>oi</sub> at p<sub>i</sub>, rb/stb<input id="cboi" type="number" value="1.3792" step="any"></label>
+      <label for="crsi">R<sub>si</sub>, scf/stb<input id="crsi" type="number" value="1000" step="any"></label>
+      <label for="cswi">S<sub>wi</sub>, fraction<input id="cswi" type="number" value="0.25" step="any"></label>
+      <label for="ccw">c<sub>w</sub>, 1/psi<input id="ccw" type="number" value="3e-6" step="any"></label>
+      <label for="ccf">c<sub>f</sub>, 1/psi<input id="ccf" type="number" value="6e-6" step="any"></label>
+      <label for="csgc">S<sub>gc</sub>, fraction<input id="csgc" type="number" value="0.10" step="any"></label>
+    </div>
+    <p class="note" style="margin:0">PVT table. First row is p<sub>b</sub> (B<sub>g</sub> not needed there). B<sub>g</sub> in rb/scf.</p>
+    <div class="tbl"><table class="pvt"><thead><tr><th>p, psia</th><th>B<sub>o</sub></th><th>R<sub>s</sub></th><th>B<sub>g</sub></th></tr></thead><tbody id="pvtBody"></tbody></table></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px"><button class="btn" type="button" onclick="runMB()">Calculate</button><button class="btn ghost" type="button" onclick="resetMB()">Reset example</button></div>
+    <div class="tbl"><table><thead><tr><th class="num">p</th><th class="num">B<sub>t</sub></th><th class="num">RF</th><th class="num">R<sub>p</sub></th><th class="num">S<sub>o</sub></th><th class="num">S<sub>g</sub></th><th>Gas</th></tr></thead><tbody id="mbOut"></tbody></table></div>
+    <p class="note" id="mbNote"></p>
+  </div>
+</section>
+
+<!-- ================= CHEAT ================= -->
+<section class="block" id="cheat">
+  <div class="sec-head"><h2>Formula sheet</h2><span class="slides">All</span></div>
+  <div class="tbl"><table><tbody style="font-size:.9rem">
+    <tr><td><b>OIP</b></td><td style="font-family:var(--font-mono)">N = 7,758 φ(1−S<sub>w</sub>)/B<sub>oi</sub> per ac-ft</td></tr>
+    <tr><td><b>RF, solution gas</b></td><td style="font-family:var(--font-mono)">1 − (B<sub>oi</sub>/B<sub>o</sub>)(1−S<sub>w</sub>−S<sub>g</sub>)/(1−S<sub>w</sub>)</td></tr>
+    <tr><td><b>RF, water drive</b></td><td style="font-family:var(--font-mono)">(1−S<sub>w</sub>−S<sub>or</sub>)/(1−S<sub>w</sub>) &nbsp;(constant p, full sweep)</td></tr>
+    <tr><td><b>Arps</b></td><td style="font-family:var(--font-mono)">q = q<sub>i</sub>/(1+bD<sub>i</sub>t)<sup>1/b</sup>; b=0: q<sub>i</sub>e<sup>−D<sub>i</sub>t</sup></td></tr>
+    <tr><td><b>B<sub>t</sub></b></td><td style="font-family:var(--font-mono)">B<sub>o</sub> + B<sub>g</sub>(R<sub>si</sub> − R<sub>s</sub>)</td></tr>
+    <tr><td><b>MBE p ≥ p<sub>b</sub></b></td><td style="font-family:var(--font-mono)">RF = [(B<sub>o</sub>−B<sub>oi</sub>) + B<sub>oi</sub>c<sub>wf</sub>Δp]/B<sub>o</sub>, c<sub>wf</sub> = (c<sub>w</sub>S<sub>wi</sub>+c<sub>f</sub>)/(1−S<sub>wi</sub>)</td></tr>
+    <tr><td><b>MBE p &lt; p<sub>b</sub></b></td><td style="font-family:var(--font-mono)">N[(B<sub>t</sub>−B<sub>ti</sub>) + B<sub>ti</sub>c<sub>wf</sub>Δp] = N<sub>p</sub>[B<sub>t</sub> + (R<sub>p</sub>−R<sub>si</sub>)B<sub>g</sub>]</td></tr>
+    <tr><td><b>Saturations</b></td><td style="font-family:var(--font-mono)">S<sub>o</sub> = (1−S<sub>wi</sub>)(1−RF)B<sub>o</sub>/B<sub>oi</sub>; S<sub>g</sub> = 1−S<sub>o</sub>−S<sub>wi</sub></td></tr>
+    <tr><td><b>Avg GOR</b></td><td style="font-family:var(--font-mono)">immobile gas: (R<sub>s1</sub>+R<sub>s2</sub>)/2 · tests: Σq<sub>g</sub>/Σq<sub>o</sub></td></tr>
+    <tr><td><b>Lease k of n</b></td><td style="font-family:var(--font-mono)">V·Σ<sub>j=1..k</sub> 1/(n−j+1)</td></tr>
+  </tbody></table></div>
+  <div class="tbl"><table><thead><tr><th>Number to remember</th><th>Value</th></tr></thead><tbody>
+    <tr><td>bbl per ac-ft</td><td>7,758</td></tr>
+    <tr><td>Critical gas saturation S<sub>gc</sub></td><td>a few % to 20% (Kelly-Snyder used 10%)</td></tr>
+    <tr><td>Oil flow small vs gas</td><td>15% &lt; S<sub>g</sub> &lt; 30%</td></tr>
+    <tr><td>Gas re-injection ineffective</td><td>S<sub>g</sub> ≈ 10–40%</td></tr>
+    <tr><td>RF above p<sub>b</sub></td><td>&lt; 1% to a few %</td></tr>
+    <tr><td>RF solution gas drive</td><td>10–25% (Rodessa 20%)</td></tr>
+    <tr><td>Kelly-Snyder</td><td>p<sub>b</sub> 1,725 psig · R<sub>si</sub> 885 · S<sub>g</sub> 10% at 1,400 psig · RF 25% → 50% · +600 MMstb</td></tr>
+    <tr><td>Rodessa</td><td>42.8 °API · 2,700 psig · R<sub>si</sub> 627 · UR 20%</td></tr>
+  </tbody></table></div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="block" id="quiz">
+  <div class="sec-head"><h2>Self-check quiz</h2><span class="score" id="score"></span></div>
+  <div id="quizBox"></div>
+  <button class="btn ghost" type="button" onclick="buildQuiz()">Reset quiz</button>
+</section>
+
+</main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(x,d)=>isFinite(x)?x.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
+
+/* ---------- decline explorer ---------- */
+function rateAt(qi,D,b,t){return b<1e-6?qi*Math.exp(-D*t):qi/Math.pow(1+b*D*t,1/b)}
+function tLim(qi,D,b,q){return b<1e-6?Math.log(qi/q)/D:(Math.pow(qi/q,b)-1)/(b*D)}
+function npTo(qi,D,b,q){ if(b<1e-6) return (qi-q)/D; if(Math.abs(b-1)<1e-6) return qi/D*Math.log(qi/q);
+  return Math.pow(qi,b)/((1-b)*D)*(Math.pow(qi,1-b)-Math.pow(q,1-b)); }
+function drawDecline(){
+  const qi=+$('dq').value,D=+$('dd').value,ql=+$('dl').value,b=+$('db').value;
+  $('dbv').textContent=b.toFixed(2);
+  if(!(qi>0&&D>0&&ql>0&&ql<qi)){$('dstats').innerHTML='<span class="note">Enter q<sub>i</sub> &gt; limit &gt; 0 and D<sub>i</sub> &gt; 0.</span>';$('dchart').innerHTML='';return}
+  const tl=tLim(qi,D,b,ql), np=npTo(qi,D,b,ql)*365;
+  const tl0=tLim(qi,D,0,ql), np0=npTo(qi,D,0,ql)*365;
+  const type=b<1e-6?'Exponential':Math.abs(b-1)<1e-6?'Harmonic':'Hyperbolic';
+  $('dstats').innerHTML=`<div class="stat"><b>${type}</b><span>decline type</span></div>
+   <div class="stat"><b>${fmt(tl,1)} yr</b><span>time to economic limit</span></div>
+   <div class="stat"><b>${fmt(np/1e6,3)} MMstb</b><span>reserves to limit</span></div>
+   <div class="stat"><b>${fmt(np0/1e6,3)} MMstb</b><span>if exponential (b = 0)</span></div>`;
+  const W=620,H=280,L=62,R=20,T=16,B=40,tMax=Math.min(Math.max(tl,tl0)*1.05,200);
+  const ymin=Math.pow(10,Math.floor(Math.log10(ql*0.8))),ymax=Math.pow(10,Math.ceil(Math.log10(qi)));
+  const X=t=>L+(W-L-R)*t/tMax, Y=q=>T+(H-T-B)*(1-(Math.log10(q)-Math.log10(ymin))/(Math.log10(ymax)-Math.log10(ymin)));
+  const path=(bb)=>{let d='';for(let i=0;i<=200;i++){const t=tMax*i/200,q=rateAt(qi,D,bb,t);if(q<ymin)break;d+=(i?'L':'M')+X(t).toFixed(1)+','+Y(q).toFixed(1)}return d};
+  let grid='';for(let e=Math.log10(ymin);e<=Math.log10(ymax);e++){const y=Y(Math.pow(10,e));grid+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--rule)"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="11" class="mut">${fmt(Math.pow(10,e),0)}</text>`}
+  const step=tMax>40?10:tMax>15?5:tMax>6?2:1;
+  for(let t=0;t<=tMax;t+=step){grid+=`<text x="${X(t)}" y="${H-B+16}" text-anchor="middle" font-size="11" class="mut">${t}</text>`}
+  $('dchart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Rate versus time decline curve">
+   ${grid}<line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="var(--muted)"/><line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="var(--muted)"/>
+   <line x1="${L}" x2="${W-R}" y1="${Y(ql)}" y2="${Y(ql)}" stroke="var(--warn)" stroke-dasharray="5 4"/>
+   <text x="${L+6}" y="${Y(ql)-5}" font-size="11" fill="var(--warn)">economic limit</text>
+   <path d="${path(0)}" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+   <path d="${path(1)}" fill="none" stroke="var(--gas)" stroke-width="1.5" stroke-dasharray="4 3"/>
+   <path d="${path(b)}" fill="none" stroke="var(--oil)" stroke-width="3"/>
+   <text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle" font-size="12" class="mut">time, years</text>
+   <text x="14" y="${(T+H-B)/2}" text-anchor="middle" font-size="12" class="mut" transform="rotate(-90 14 ${(T+H-B)/2})">q, stb/d (log)</text>
+   <g font-size="11" transform="translate(${W-R-L-270},0)"><line x1="${L+12}" x2="${L+34}" y1="${T+10}" y2="${T+10}" stroke="var(--oil)" stroke-width="3"/><text x="${L+40}" y="${T+14}">b = ${b.toFixed(2)}</text>
+   <line x1="${L+110}" x2="${L+132}" y1="${T+10}" y2="${T+10}" stroke="var(--muted)" stroke-dasharray="4 3"/><text x="${L+138}" y="${T+14}">b = 0</text>
+   <line x1="${L+190}" x2="${L+212}" y1="${T+10}" y2="${T+10}" stroke="var(--gas)" stroke-dasharray="4 3"/><text x="${L+218}" y="${T+14}">b = 1</text></g>
+  </svg>`;
+}
+['dq','dd','dl','db'].forEach(id=>$(id).addEventListener('input',drawDecline));
+drawDecline();
+
+/* ---------- lease drainage ---------- */
+(function(){const n=7,names='ABCDEFG';let rows='';for(let k=1;k<=n;k++){let s=0,terms=[];for(let j=1;j<=k;j++){s+=1/(n-j+1);terms.push('V/'+(n-j+1))}
+  rows+=`<tr><td><b>${names[k-1]}</b></td><td style="font-family:var(--font-mono);font-size:.82rem">${terms.join(' + ')}</td><td class="num">${s.toFixed(3)}</td><td class="num">${(s*100).toFixed(0)}%</td></tr>`}
+  rows+=`<tr><td><b>Total</b></td><td></td><td class="num"><b>7.000</b></td><td class="num"></td></tr>`;$('leaseBody').innerHTML=rows})();
+
+/* ---------- average GOR ---------- */
+const GOR0=[[100,60],[80,120],[20,200]];
+(function(){$('gorBody').innerHTML=GOR0.map((r,i)=>`<tr><td>${i+1}</td><td><input id="go${i}" type="number" value="${r[0]}" step="any" aria-label="Day ${i+1} oil"></td><td><input id="gg${i}" type="number" value="${r[1]}" step="any" aria-label="Day ${i+1} gas"></td><td class="num" id="gr${i}"></td></tr>`).join('');
+  GOR0.forEach((_,i)=>{$('go'+i).addEventListener('input',calcGOR);$('gg'+i).addEventListener('input',calcGOR)});calcGOR()})();
+function calcGOR(){let so=0,sg=0,sr=0,n=0;GOR0.forEach((_,i)=>{const o=+$('go'+i).value,g=+$('gg'+i).value*1000;const r=o>0?g/o:NaN;$('gr'+i).textContent=fmt(r,0);if(o>0){so+=o;sg+=g;sr+=r;n++}});
+  $('gorOut').innerHTML=`<div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding:4px 0"><span>Correct: Σq<sub>g</sub>/Σq<sub>o</sub></span><b style="color:var(--ok)">${fmt(sg/so,0)} scf/stb</b></div><div style="display:flex;justify-content:space-between;padding:4px 0"><span>Wrong: mean of daily GORs</span><b style="color:var(--warn)">${fmt(sr/n,0)} scf/stb</b></div>`}
+
+/* ---------- MBE calculator ---------- */
+const PVT0=[[2500,1.400,1000,''],[2300,1.380,958,0.001206],[2030,1.355,900,0.001382],[1800,1.333,850,0.001577],[1500,1.305,782,0.001914],[1200,1.277,712,0.002446]];
+const MB0={cpi:3500,cboi:1.3792,crsi:1000,cswi:0.25,ccw:3e-6,ccf:6e-6,csgc:0.10};
+function buildPVT(){$('pvtBody').innerHTML=PVT0.map((r,i)=>`<tr>${r.map((v,j)=>`<td><input id="pv${i}_${j}" type="number" step="any" value="${v}" ${i===0&&j===3?'disabled placeholder="—"':''} aria-label="row ${i+1} col ${j+1}"></td>`).join('')}</tr>`).join('')}
+function resetMB(){for(const k in MB0)$(k).value=MB0[k];buildPVT();runMB()}
+function runMB(){
+  const pi=+$('cpi').value,Boi=+$('cboi').value,Rsi=+$('crsi').value,Swi=+$('cswi').value,cw=+$('ccw').value,cf=+$('ccf').value,Sgc=+$('csgc').value;
+  const rows=PVT0.map((_,i)=>[0,1,2,3].map(j=>parseFloat($('pv'+i+'_'+j).value)));
+  const cwf=(cw*Swi+cf)/(1-Swi);let out='',stopped=false;
+  const [pb,Bob]=rows[0];
+  let RF0=((Bob-Boi)+Boi*cwf*(pi-pb))/Bob,Rp0=Rsi,Rs0=rows[0][2];
+  out+=`<tr><td class="num">${fmt(pb,0)}</td><td class="num">${fmt(Bob,4)}</td><td class="num">${fmt(RF0*100,2)}%</td><td class="num">${fmt(Rp0,0)}</td><td class="num">${fmt(1-Swi,3)}</td><td class="num">0</td><td><span class="pill ok">p<sub>b</sub></span></td></tr>`;
+  for(let i=1;i<rows.length;i++){
+    const [p,Bo,Rs,Bg]=rows[i]; if(![p,Bo,Rs,Bg].every(isFinite)) continue;
+    const Bt=Bo+Bg*(Rsi-Rs),Ravg=(Rs0+Rs)/2;
+    const RF1=((Bt-Boi)/Bg+Boi/Bg*cwf*(pi-p)-RF0*(Rp0-Ravg))/(Bo/Bg+Ravg-Rs);
+    const Rp1=(RF0*Rp0+(RF1-RF0)*Ravg)/RF1;
+    const So=(1-Swi)*(1-RF1)*Bo/Boi,Sg=1-So-Swi,ok=Sg<Sgc;
+    out+=`<tr style="${stopped?'opacity:.45':''}"><td class="num">${fmt(p,0)}</td><td class="num">${fmt(Bt,4)}</td><td class="num">${fmt(RF1*100,2)}%</td><td class="num">${fmt(Rp1,0)}</td><td class="num">${fmt(So,3)}</td><td class="num">${fmt(Sg,3)}</td><td>${stopped?'<span class="pill bad">invalid</span>':ok?'<span class="pill ok">immobile</span>':'<span class="pill bad">S<sub>g</sub> &gt; S<sub>gc</sub></span>'}</td></tr>`;
+    if(!ok)stopped=true;
+    RF0=RF1;Rp0=Rp1;Rs0=Rs;
+  }
+  $('mbOut').innerHTML=out;
+  $('mbNote').innerHTML='Rows after the first S<sub>g</sub> &gt; S<sub>gc</sub> are greyed out: once gas is mobile, producing GOR exceeds R<sub>s</sub> and this method overestimates RF. Saturations ignore the small pore-volume change from c<sub>f</sub>.';
+}
+resetMB();
+
+/* ---------- quiz ---------- */
+const Q=[
+ {s:"Above the bubble point in a volumetric undersaturated reservoir, the main drive energy is…",o:["Solution gas drive","Liquid expansion (plus rock and water compressibility)","Gas cap expansion","Water influx"],a:1,e:"Above p_b only liquid exists; it expands as pressure falls. Rock and water compressibility add a comparable amount of energy."},
+ {s:"Why does reservoir pressure decline much more slowly once pressure falls below p_b?",o:["Water influx starts","Free gas is far more compressible than liquid, so the same voidage causes less pressure drop","Wells are shut in","Oil viscosity increases"],a:1,e:"Kelly-Snyder showed exactly this: rapid decline above p_b, much slower below."},
+ {s:"With active water drive at constant pressure and full sweep, RF equals…",o:["(B_o − B_oi)/B_o","(1 − S_w − S_or)/(1 − S_w)","1 − (B_oi/B_o)(1 − S_w − S_g)/(1 − S_w)","S_or/(1 − S_w)"],a:1,e:"No free gas, B_o = B_oi. It is a maximum because real sweep is below 100%."},
+ {s:"In the 7-lease drainage problem with equal allowables, what fraction of its own oil does the most downdip lease A recover?",o:["1/7 ≈ 14%","1/2","100%","259%"],a:0,e:"While lease A is flooded, all 7 wells share its oil equally, so A gets V/7."},
+ {s:"For p < p_b with immobile gas, the average producing GOR between p1 and p2 is…",o:["R_si","(R_s1 + R_s2)/2","R_p","Σ of daily GORs / number of days"],a:1,e:"Gas does not flow, so producing GOR = R_s; the average over the step is the mean of R_s at the two pressures."},
+ {s:"Kelly-Snyder: which change raised RF from about 25% to about 50%?",o:["Infill drilling","Pressure maintenance by water injection plus shutting in high-GOR wells","Hydraulic fracturing","Lower well spacing"],a:1,e:"Pressure maintenance added roughly 600 MMstb of recoverable oil."},
+ {s:"In Rodessa, perforating only the lowest sand did not reduce GOR because…",o:["The perforations plugged","In dissolved-gas drive above S_gc, GOR depends on reservoir pressure decline, not on rate or completion","There was a water drive","The oil was too heavy"],a:1,e:"Gravity segregation was negligible, so there was no gas cap to complete away from."},
+ {s:"Which statement about solution-gas-drive reservoirs is correct?",o:["Higher production rate increases UR","Closer well spacing increases UR","Rate has no material effect on UR (unless gravity drainage occurs), but rate and spacing affect economics","Recovery is typically 50–70%"],a:2,e:"The controlling factor is gas flow in the reservoir. UR is typically 10–25%."},
+ {s:"The correct average GOR from well tests is…",o:["The arithmetic mean of daily GORs","Total gas / total oil","The maximum daily GOR","Initial solution GOR"],a:1,e:"Oil-rate weighting: Σq_g / Σq_o."},
+ {s:"Fitting a decline curve to early transient data, before the boundary is felt, usually…",o:["Underestimates reserves","Overestimates reserves","Has no effect","Gives b = 0"],a:1,e:"Transient flow mimics a slow decline (high apparent b), so extrapolating it overestimates reserves."},
+ {s:"Why can c_w and c_f often be ignored below the bubble point but not above it?",o:["They change sign at p_b","Below p_b gas compressibility dominates the expansion; above p_b oil, rock and water compressibilities are of similar size","They only apply to gas reservoirs","Water saturation becomes zero"],a:1,e:"Above p_b, including c_w and c_f can substantially raise the computed recovery."},
+ {s:"Reserves are defined as…",o:["OIP × RF only","EUR − cumulative production","UR + cumulative production","Initial rate × life"],a:1,e:"EUR = cumulative production + reserves."}
+];
+let answered=0,correct=0;
+function updScore(){$('score').textContent=`Score: ${correct} / ${answered} (of ${Q.length})`}
+function buildQuiz(){answered=0;correct=0;updScore();const box=$('quizBox');box.innerHTML='';
+  Q.forEach((q,i)=>{const d=document.createElement('div');d.className='q';
+    d.innerHTML=`<p class="stem">${i+1}. ${q.s}</p><div class="opts"></div><div class="fb" aria-live="polite"></div>`;
+    const opts=d.querySelector('.opts');
+    q.o.forEach((t,j)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=t;
+      b.onclick=()=>{opts.querySelectorAll('button').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right')});
+        if(j!==q.a)b.classList.add('wrong');else correct++;answered++;updScore();
+        d.querySelector('.fb').innerHTML=(j===q.a?'<b style="color:var(--ok)">Correct.</b> ':'<b style="color:var(--warn)">Not quite.</b> ')+q.e;};
+      opts.appendChild(b)});box.appendChild(d)})}
+buildQuiz();
+</script>
+</body>
+</html>

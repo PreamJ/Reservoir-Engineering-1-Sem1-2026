@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saturated Oil Reservoirs Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky slide-indexed contents rail + one reading column (same system as the Chapter 4 guide).
+   Brown = oil, teal = gas, blue = water; used the same way in text and figures. */
+:root{
+  --paper:#f3f6f7;
+  --surface:#ffffff;
+  --ink:#15212b;
+  --muted:#56656f;
+  --rule:#d5dde1;
+  --oil:#8a5a12;
+  --oil-soft:#f6ead3;
+  --gas:#1b7486;
+  --gas-soft:#e0eff2;
+  --water:#2e5fa8;
+  --water-soft:#e2eaf6;
+  --warn:#a8402a;
+  --warn-soft:#f6e3de;
+  --ok:#2f7a45;
+  --font-display:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e151a; --surface:#152029; --ink:#e3eaee; --muted:#98a7b0; --rule:#2a3943;
+    --oil:#e0a956; --oil-soft:#3a2c14; --gas:#62bccd; --gas-soft:#173640; --water:#7fa8e6; --water-soft:#1a2a44;
+    --warn:#ec8b74; --warn-soft:#3b211b; --ok:#71c38a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e151a; --surface:#152029; --ink:#e3eaee; --muted:#98a7b0; --rule:#2a3943;
+  --oil:#e0a956; --oil-soft:#3a2c14; --gas:#62bccd; --gas-soft:#173640; --water:#7fa8e6; --water-soft:#1a2a44;
+  --warn:#ec8b74; --warn-soft:#3b211b; --ok:#71c38a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16.5px;line-height:1.62}
+a{color:var(--gas)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--oil);outline-offset:2px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,4.5vw,2.9rem);font-weight:700}
+h2{font-size:1.75rem;font-weight:600}
+h3{font-size:1.2rem;font-weight:600;margin-top:1.6rem}
+p{margin:.7rem 0}
+ul,ol{padding-left:1.3rem;margin:.6rem 0}
+li{margin:.25rem 0}
+sub,sup{font-size:.72em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--rule);background:var(--surface)}
+header.top .wrap{padding-top:36px;padding-bottom:30px;display:grid;gap:10px}
+.eyebrow{font-family:var(--font-mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lede{max-width:70ch;color:var(--muted);margin:0}
+.legend-row{display:flex;flex-wrap:wrap;gap:14px;font-size:.88rem;color:var(--muted)}
+.sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;padding-top:32px;padding-bottom:80px}
+nav.toc{position:sticky;top:20px;align-self:start;font-size:.88rem;max-height:calc(100vh - 40px);overflow-y:auto}
+nav.toc ol{list-style:none;padding:0;margin:0;display:grid;gap:1px}
+nav.toc a{display:grid;grid-template-columns:3.6em 1fr;gap:6px;text-decoration:none;color:var(--ink);padding:4px 8px;border-radius:6px}
+nav.toc a:hover{background:var(--gas-soft)}
+nav.toc .sl{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);padding-top:2px}
+nav.toc .part{font-family:var(--font-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:10px 8px 2px}
+main{min-width:0;max-width:800px}
+section.block{padding:30px 0 10px;border-top:1px solid var(--rule)}
+section.block:first-child{border-top:none;padding-top:0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.slides{font-family:var(--font-mono);font-size:.78rem;color:var(--muted);border:1px solid var(--rule);border-radius:99px;padding:2px 10px;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:18px 20px;margin:16px 0}
+.key,.trap,.fill{padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+.key{border-left:4px solid var(--oil);background:var(--oil-soft)}
+.trap{border-left:4px solid var(--warn);background:var(--warn-soft)}
+.fill{border-left:4px solid var(--muted);background:var(--surface);border-top:1px solid var(--rule);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:.9rem;color:var(--muted)}
+.key>strong:first-child,.trap>strong:first-child,.fill>strong:first-child{display:block;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.key>strong:first-child{color:var(--oil)}
+.trap>strong:first-child{color:var(--warn)}
+.note{font-size:.9rem;color:var(--muted)}
+.oil{color:var(--oil);font-weight:600}
+.gas{color:var(--gas);font-weight:600}
+.water{color:var(--water);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:.84rem;color:var(--muted)}
+td.num,th.num{text-align:right}
+.tbl{overflow-x:auto;margin:14px 0}
+.eq{font-family:var(--font-mono);font-size:.96rem;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:13px 16px;margin:12px 0;overflow-x:auto;white-space:nowrap;line-height:1.9}
+.eq .lbl{float:right;color:var(--muted);font-size:.78rem;margin-left:20px}
+.where{font-size:.9rem;color:var(--muted);margin-top:-4px}
+figure{margin:18px 0;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px}
+figure .fig{overflow-x:auto}
+figure svg{display:block;width:100%;height:auto;min-width:440px}
+figcaption{font-size:.87rem;color:var(--muted);margin-top:8px}
+svg text{font-family:var(--font-body);fill:var(--ink)}
+svg .mut{fill:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.two .card{margin:0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:2.3rem;margin:.6rem 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--gas);color:var(--surface);font-family:var(--font-mono);font-size:.8rem;display:grid;place-items:center}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 16px;margin:6px 0 12px}
+.ctrls label{display:block;font-size:.84rem;color:var(--muted)}
+.ctrls label input{display:block;margin-top:3px}
+input[type=number],select{font:inherit;font-family:var(--font-mono);font-size:.88rem;width:100%;padding:5px 7px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--oil)}
+.pvt input{text-align:right;min-width:70px}
+.pvt td{padding:4px 6px}
+.out{font-family:var(--font-mono);font-size:.86rem}
+.stat-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.stat{border:1px solid var(--rule);border-radius:8px;padding:8px 12px;background:var(--paper);min-width:130px}
+.stat b{display:block;font-family:var(--font-mono);font-size:1.05rem;color:var(--oil)}
+.stat span{font-size:.78rem;color:var(--muted)}
+.pill{display:inline-block;font-family:var(--font-mono);font-size:.75rem;padding:1px 8px;border-radius:99px;border:1px solid currentColor}
+.pill.ok{color:var(--ok)}
+.pill.bad{color:var(--warn)}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--gas);background:var(--gas);color:var(--surface);border-radius:6px;padding:6px 14px;font-size:.88rem;font-weight:500}
+.btn.ghost{background:transparent;color:var(--gas)}
+.q{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;margin:12px 0}
+.q p.stem{margin:0 0 10px;font-weight:500}
+.q .opts{display:grid;gap:6px}
+.q button.opt{text-align:left;background:var(--paper);border:1px solid var(--rule);color:var(--ink);border-radius:7px;padding:8px 12px;font-size:.93rem}
+.q button.opt:hover:not(:disabled){border-color:var(--gas)}
+.q button.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
+.q button.opt.wrong{border-color:var(--warn);background:var(--warn-soft)}
+.q .fb{font-size:.9rem;margin-top:10px;color:var(--muted)}
+.score{font-family:var(--font-mono);font-size:.9rem}
+details{border:1px solid var(--rule);border-radius:8px;padding:10px 14px;background:var(--surface);margin:12px 0}
+summary{cursor:pointer;font-weight:600}
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr;gap:10px}
+  nav.toc{position:static;max-height:none;border:1px solid var(--rule);border-radius:10px;padding:10px;background:var(--surface)}
+  nav.toc ol{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .two{grid-template-columns:1fr}
+  nav.toc ol{grid-template-columns:1fr}
+  body{font-size:16px}
+}
+</style>
+<style>
+.bars{display:grid;gap:6px;margin:10px 0}
+.bar-row{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:center;font-family:var(--font-mono);font-size:.8rem}
+.bar{display:flex;height:22px;border-radius:4px;overflow:hidden;border:1px solid var(--rule)}
+.bar span{display:block;height:100%}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:1px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:99px;padding:4px 12px;font-size:.84rem}
+.chip[aria-pressed="true"]{background:var(--gas);border-color:var(--gas);color:var(--surface)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Reservoir Engineering I · Chapter 6 · Slides 1–17</div>
+    <h1>Saturated Oil Reservoirs</h1>
+    <p class="lede">A detailed study guide from the introduction up to the end of the Havlena–Odeh straight-line method (the slide before the one marked จบ). Covers gas-cap and water drives, the general material balance equation, drive indices and the straight-line forms. Every section is tagged with its slides.</p>
+    <div class="legend-row">
+      <span><span class="sw" style="background:var(--oil)"></span>Oil</span>
+      <span><span class="sw" style="background:var(--gas)"></span>Gas</span>
+      <span><span class="sw" style="background:var(--water)"></span>Water</span>
+      <span><span class="sw" style="background:var(--warn)"></span>Common exam trap</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+<nav class="toc" aria-label="Contents">
+  <ol>
+    <li><a href="#big-picture"><span class="sl">S1–2</span><span>Big picture</span></a></li>
+    <li class="part">1 · Introduction</li>
+    <li><a href="#gascap"><span class="sl">S3–4</span><span>Gas-cap drive</span></a></li>
+    <li><a href="#waterdrive"><span class="sl">S5</span><span>Water drive</span></a></li>
+    <li class="part">2 · Material balance</li>
+    <li><a href="#derive"><span class="sl">S6–8</span><span>Deriving the MBE</span></a></li>
+    <li><a href="#forms"><span class="sl">S8–10</span><span>Forms &amp; special cases</span></a></li>
+    <li><a href="#indices"><span class="sl">S11–13</span><span>Drive indices</span></a></li>
+    <li><a href="#example"><span class="sl">S12</span><span>Worked example</span></a></li>
+    <li class="part">3 · Straight line</li>
+    <li><a href="#ho"><span class="sl">S14–16</span><span>Havlena–Odeh method</span></a></li>
+    <li><a href="#hotool"><span class="sl">S15–17</span><span>Interactive plot</span></a></li>
+    <li><a href="#slope1"><span class="sl">S17</span><span>Reading the plot</span></a></li>
+    <li class="part">Review</li>
+    <li><a href="#cheat"><span class="sl">—</span><span>Formula sheet</span></a></li>
+    <li><a href="#quiz"><span class="sl">—</span><span>Self-check quiz</span></a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ================= BIG PICTURE ================= -->
+<section class="block" id="big-picture">
+  <div class="sec-head"><h2>The big picture</h2><span class="slides">Slides 1–2</span></div>
+  <p>A <b>saturated</b> oil reservoir is at its bubble point at discovery (p<sub>i</sub> = p<sub>b</sub>). Any extra gas sits on top as an <b>initial gas cap</b>. Chapter 6 has seven parts; slides 1–17 cover the first three:</p>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>Topic</th><th>In this guide?</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Introduction (gas-cap drive, water drive)</td><td>Yes</td></tr>
+      <tr><td>2</td><td>Material balance in saturated reservoirs (incl. drive indices)</td><td>Yes</td></tr>
+      <tr><td>3</td><td>Material balance as a straight line (Havlena–Odeh)</td><td>Yes</td></tr>
+      <tr><td>4–7</td><td>Flash vs differential liberation, B<sub>o</sub> &amp; R<sub>s</sub> from lab tests, volatile oils, maximum efficient rate</td><td class="note">After the จบ slide</td></tr>
+    </tbody>
+  </table></div>
+  <p>Compared with Chapter 5, the new ingredients are the <b>gas cap</b> (described by <b>m</b>) and <b>water influx</b> (W<sub>e</sub>). The material balance now has three energy terms, and the drive indices tell you how much each one contributes.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Drive</th><th>Main energy</th><th>Pressure</th><th>Producing GOR</th><th>Recovery</th></tr></thead>
+    <tbody>
+      <tr><td><b>Solution gas</b> (Ch. 5)</td><td>Liberated solution gas</td><td>Falls steadily</td><td>Rises sharply after S<sub>gc</sub></td><td>Low (10–25%)</td></tr>
+      <tr><td><b>Gas cap</b></td><td>Gas-cap expansion + solution gas</td><td>Falls more slowly</td><td>Rises in wells as the gas front reaches them, upper wells first</td><td>Higher; up to 70–80% with strong gravity segregation</td></tr>
+      <tr><td><b>Water</b></td><td>Water influx (edge or bottom)</td><td>Stays high</td><td>Stays low</td><td>Generally highest</td></tr>
+    </tbody>
+  </table></div>
+  <div class="fill"><strong>About the source</strong>Slides that are only equations or figures (6–8, 10, 12, 16) were not readable as text. Those parts are filled in from Craft &amp; Hawkins, <i>Applied Petroleum Reservoir Engineering</i>, Ch. 6, which these slides follow. Grey boxes mark those places so you can check them against your PDF.</div>
+</section>
+
+<!-- ================= GAS CAP ================= -->
+<section class="block" id="gascap">
+  <div class="sec-head"><h2>Gas-cap drive</h2><span class="slides">Slides 3–4</span></div>
+  <ul>
+    <li>With an initial gas cap the oil is already saturated, so there is <b>negligible liquid expansion energy</b>. (Your note: liquid expansion is dV = −c·V·dp and c<sub>o</sub> is tiny, so it is not a significant source.)</li>
+    <li>The energy stored in the <b>dissolved gas is supplemented by the gas cap</b>.</li>
+    <li>Other things equal (<i>ceteris paribus</i>), recovery from gas-cap reservoirs is <b>generally higher</b> than from reservoirs without caps.</li>
+    <li>As pressure declines, the expanding gas cap <b>displaces oil downward</b> toward the wells, so the <b>GOR increases in successively lower wells</b> as the gas front reaches them.</li>
+  </ul>
+  <figure>
+    <div class="fig">
+    <svg viewBox="0 0 620 260" role="img" aria-label="Anticline with gas cap expanding downward and displacing oil toward lower wells">
+      <defs><clipPath id="res"><path d="M20,230 C140,40 480,40 600,230 Z"/></clipPath></defs>
+      <path d="M20,230 C140,40 480,40 600,230 Z" fill="var(--oil-soft)"/>
+      <rect x="0" y="0" width="620" height="140" fill="var(--gas-soft)" clip-path="url(#res)"/>
+      <rect x="0" y="140" width="620" height="30" fill="var(--gas-soft)" opacity=".55" clip-path="url(#res)"/>
+      <path d="M20,230 C140,40 480,40 600,230 Z" fill="none" stroke="var(--oil)" stroke-width="1.5"/>
+      <g clip-path="url(#res)">
+        <line x1="0" y1="140" x2="620" y2="140" stroke="var(--gas)" stroke-width="1.5"/>
+        <line x1="0" y1="170" x2="620" y2="170" stroke="var(--gas)" stroke-width="2" stroke-dasharray="6 4"/>
+      </g>
+      <text x="310" y="115" text-anchor="middle" font-size="13" font-weight="600" fill="var(--gas)">Gas cap</text>
+      <text x="310" y="210" text-anchor="middle" font-size="13" font-weight="600" fill="var(--oil)">Oil zone</text>
+      <text x="616" y="134" text-anchor="end" font-size="11" class="mut">original GOC</text>
+      <text x="616" y="166" text-anchor="end" font-size="11" fill="var(--gas)">GOC later</text>
+      <g stroke="var(--ink)" stroke-width="2">
+        <line x1="140" y1="22" x2="140" y2="205"/><line x1="230" y1="22" x2="230" y2="160"/>
+        <line x1="390" y1="22" x2="390" y2="160"/><line x1="480" y1="22" x2="480" y2="205"/>
+      </g>
+      <g stroke="var(--oil)" stroke-width="5"><line x1="140" y1="190" x2="140" y2="205"/><line x1="230" y1="148" x2="230" y2="160"/><line x1="390" y1="148" x2="390" y2="160"/><line x1="480" y1="190" x2="480" y2="205"/></g>
+      <g font-size="11" text-anchor="middle">
+        <text x="140" y="15">GOR rises later</text><text x="230" y="15" fill="var(--warn)">GOR rises first</text><text x="390" y="15" fill="var(--warn)">GOR rises first</text><text x="480" y="15">GOR rises later</text>
+      </g>
+      <g fill="var(--gas)"><path d="M300,146 l10,14 l10,-14z"/></g>
+    </svg>
+    </div>
+    <figcaption>The gas–oil contact (GOC) moves down as the cap expands. Wells high on structure see gas first; the GOR rise works its way down to successively lower wells. Thick marks show the perforations. Oil wells are usually completed low in the oil column, away from the GOC.</figcaption>
+  </figure>
+  <h3>Why the gas cap helps (Slide 4)</h3>
+  <p>The gas cap <b>retards pressure decline</b>, which also delays the liberation of solution gas inside the oil zone. Less free gas in the oil zone → <b>lower producing GORs</b> → better recovery. RF can reach <b>70–80%</b> of initial stock-tank oil in place.</p>
+  <p>RF is higher for:</p>
+  <div class="two">
+    <div class="card"><b>Large gas caps</b><br>More expansion energy per barrel of oil.</div>
+    <div class="card"><b>Continuous, uniform formations</b><br>Less channeling of the expanding gas ahead of the oil and less bypassing of oil in less permeable portions.</div>
+  </div>
+  <div class="card"><b>Good gravitational segregation</b> (gas rises, oil drains down), helped by:
+    <ul style="margin-bottom:0"><li><b>pronounced structure</b> (steep dip)</li><li><b>low oil viscosity μ<sub>o</sub></b></li><li><b>high permeability k</b></li><li><b>low oil velocities</b> (moderate rates give gravity time to act)</li></ul></div>
+  <div class="trap"><strong>Exam trap</strong>
+  The gas cap helps only if its gas stays in the reservoir and expands. Producing gas-cap gas or letting it channel through high-k streaks throws that energy away. This is why high-GOR wells near the GOC are shut in or recompleted.</div>
+</section>
+
+<!-- ================= WATER DRIVE ================= -->
+<section class="block" id="waterdrive">
+  <div class="sec-head"><h2>Water drive and hydraulic control</h2><span class="slides">Slide 5</span></div>
+  <p>Water moves into the reservoir as gas and oil are produced. Influx can be <b>edge water</b> (from the flanks) or <b>bottom water</b> (vertical movement from below).</p>
+  <figure>
+    <div class="fig">
+    <svg viewBox="0 0 620 200" role="img" aria-label="Edge water drive and bottom water drive sketches">
+      <g>
+        <path d="M20,170 C90,50 210,50 280,170 Z" fill="var(--oil-soft)" stroke="var(--oil)"/>
+        <path d="M20,170 C40,138 55,120 70,108 L70,170 Z M280,170 C260,138 245,120 230,108 L230,170 Z" fill="var(--water-soft)" stroke="var(--water)"/>
+        <path d="M44,150 l22,-14 M256,150 l-22,-14" stroke="var(--water)" stroke-width="2.5" marker-end="url(#wa)"/>
+        <text x="150" y="190" text-anchor="middle" font-size="12" font-weight="600">Edge water</text>
+        <text x="150" y="120" text-anchor="middle" font-size="12" fill="var(--oil)">oil</text>
+      </g>
+      <g>
+        <path d="M340,130 C410,40 530,40 600,130 Z" fill="var(--oil-soft)" stroke="var(--oil)"/>
+        <rect x="340" y="130" width="260" height="40" fill="var(--water-soft)" stroke="var(--water)"/>
+        <path d="M400,160 l0,-22 M470,160 l0,-22 M540,160 l0,-22" stroke="var(--water)" stroke-width="2.5" marker-end="url(#wa)"/>
+        <text x="470" y="190" text-anchor="middle" font-size="12" font-weight="600">Bottom water</text>
+        <text x="470" y="100" text-anchor="middle" font-size="12" fill="var(--oil)">oil</text>
+      </g>
+      <defs><marker id="wa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="var(--water)"/></marker></defs>
+    </svg>
+    </div>
+  </figure>
+  <div class="fill"><strong>Slide 5 list, filled in from the textbook</strong>The slide lists the characteristics of a water-drive recovery process in a figure. The standard list is below.</div>
+  <ul>
+    <li>Reservoir pressure stays <b>high</b> (slow decline, or it levels off once influx balances withdrawal).</li>
+    <li>Producing GOR stays <b>low and nearly constant</b>, because little solution gas is liberated.</li>
+    <li><b>Water production starts early in downdip wells and increases</b> (WOR rises) as the front advances.</li>
+    <li>Recovery is <b>high</b>, controlled by residual oil saturation and sweep.</li>
+  </ul>
+  <div class="key"><strong>Your slide-5 note: rate matters</strong>
+  Producing too fast means a large drawdown (p<sub>i</sub> − p<sub>wf</sub>), which causes <b>water coning</b> into the wells. That raises WOR early and <b>lowers recovery</b>.</div>
+</section>
+
+<!-- ================= DERIVE ================= -->
+<section class="block" id="derive">
+  <div class="sec-head"><h2>Deriving the material balance equation</h2><span class="slides">Slides 6–8</span></div>
+  <p>The MBE is a <b>volume balance on the reservoir's hydrocarbon pore space</b>: the space the hydrocarbons occupied at the start is still occupied at a later pressure p, by the remaining oil, the expanded gas cap, the liberated gas, and any water that has entered. Slide 6: compressibility of formation and connate water is neglected.</p>
+  <h3>Define the gas-cap size</h3>
+  <div class="eq">m = G·B<sub>gi</sub> / (N·B<sub>oi</sub>)</div>
+  <p class="where" style="margin-top:0">= initial gas-cap reservoir volume ÷ initial oil-zone reservoir volume (dimensionless).</p>
+  <p class="where">G = initial gas-cap gas, scf. For a saturated oil, B<sub>ti</sub> = B<sub>oi</sub> (R<sub>s</sub> = R<sub>si</sub> at p<sub>i</sub>).</p>
+  <figure>
+    <div class="fig">
+    <svg viewBox="0 0 620 330" role="img" aria-label="Volume balance: initial gas cap and oil zone versus later state with remaining oil, gas and water influx">
+      <text x="155" y="20" text-anchor="middle" font-size="13" font-weight="600">Initial, p<tspan baseline-shift="sub" font-size="9">i</tspan></text>
+      <text x="460" y="20" text-anchor="middle" font-size="13" font-weight="600">Later, p</text>
+      <rect x="80" y="30" width="150" height="80" fill="var(--gas-soft)" stroke="var(--gas)"/>
+      <rect x="80" y="110" width="150" height="200" fill="var(--oil-soft)" stroke="var(--oil)"/>
+      <text x="155" y="66" text-anchor="middle" font-size="12" fill="var(--gas)" font-weight="600">Gas cap</text>
+      <text x="155" y="84" text-anchor="middle" font-size="12">m·N·B<tspan baseline-shift="sub" font-size="8">ti</tspan></text>
+      <text x="155" y="205" text-anchor="middle" font-size="12" fill="var(--oil)" font-weight="600">Oil zone</text>
+      <text x="155" y="223" text-anchor="middle" font-size="12">N·B<tspan baseline-shift="sub" font-size="8">ti</tspan></text>
+      <rect x="385" y="30" width="150" height="104" fill="var(--gas-soft)" stroke="var(--gas)"/>
+      <rect x="385" y="134" width="150" height="42" fill="var(--gas-soft)" stroke="var(--gas)" stroke-dasharray="4 3"/>
+      <rect x="385" y="176" width="150" height="104" fill="var(--oil-soft)" stroke="var(--oil)"/>
+      <rect x="385" y="280" width="150" height="30" fill="var(--water-soft)" stroke="var(--water)"/>
+      <text x="460" y="70" text-anchor="middle" font-size="12" fill="var(--gas)" font-weight="600">A · expanded gas cap</text>
+      <text x="460" y="88" text-anchor="middle" font-size="12">m·N·B<tspan baseline-shift="sub" font-size="8">ti</tspan>·B<tspan baseline-shift="sub" font-size="8">g</tspan>/B<tspan baseline-shift="sub" font-size="8">gi</tspan></text>
+      <text x="460" y="160" text-anchor="middle" font-size="12" fill="var(--gas)" font-weight="600">B · liberated solution gas</text>
+      <text x="460" y="225" text-anchor="middle" font-size="12" fill="var(--oil)" font-weight="600">C · remaining oil</text>
+      <text x="460" y="243" text-anchor="middle" font-size="12">(N − N<tspan baseline-shift="sub" font-size="8">p</tspan>)·B<tspan baseline-shift="sub" font-size="8">o</tspan></text>
+      <text x="460" y="300" text-anchor="middle" font-size="12" fill="var(--water)" font-weight="600">D · W<tspan baseline-shift="sub" font-size="8">e</tspan> − W<tspan baseline-shift="sub" font-size="8">p</tspan>B<tspan baseline-shift="sub" font-size="8">w</tspan></text>
+      <text x="307" y="175" text-anchor="middle" font-size="22">=</text>
+    </svg>
+    </div>
+    <figcaption>Same total height on both sides: the hydrocarbon pore volume is fixed (compressibility neglected), so whatever water enters takes space away from the hydrocarbons.</figcaption>
+  </figure>
+  <h3>Book-keeping the gas (in scf)</h3>
+  <div class="eq">Free gas now = G + N·R<sub>si</sub> − N<sub>p</sub>·R<sub>p</sub> − (N − N<sub>p</sub>)·R<sub>s</sub></div>
+  <p class="where">initial gas-cap gas + all initial solution gas − gas produced − gas still dissolved. Multiply by B<sub>g</sub> for its reservoir volume (A + B together).</p>
+  <h3>Volume balance</h3>
+  <div class="eq">N·B<sub>oi</sub> + G·B<sub>gi</sub> = (N − N<sub>p</sub>)·B<sub>o</sub> + [G + N·R<sub>si</sub> − N<sub>p</sub>R<sub>p</sub> − (N − N<sub>p</sub>)R<sub>s</sub>]·B<sub>g</sub> + (W<sub>e</sub> − W<sub>p</sub>B<sub>w</sub>)</div>
+  <details><summary>Algebra to the standard form</summary>
+    <ol>
+      <li>Replace G = m·N·B<sub>ti</sub>/B<sub>gi</sub>.</li>
+      <li>Collect all N terms on the left: N[B<sub>o</sub> + (R<sub>si</sub> − R<sub>s</sub>)B<sub>g</sub> − B<sub>ti</sub>] + m·N·B<sub>ti</sub>(B<sub>g</sub>/B<sub>gi</sub> − 1).</li>
+      <li>Use B<sub>t</sub> = B<sub>o</sub> + (R<sub>si</sub> − R<sub>s</sub>)B<sub>g</sub>: the first bracket is (B<sub>t</sub> − B<sub>ti</sub>).</li>
+      <li>Right side: N<sub>p</sub>[B<sub>o</sub> + (R<sub>p</sub> − R<sub>s</sub>)B<sub>g</sub>] = N<sub>p</sub>[B<sub>t</sub> + (R<sub>p</sub> − R<sub>si</sub>)B<sub>g</sub>].</li>
+    </ol>
+  </details>
+</section>
+
+<!-- ================= FORMS ================= -->
+<section class="block" id="forms">
+  <div class="sec-head"><h2>The general MBE and its special cases</h2><span class="slides">Slides 8–10</span></div>
+  <div class="eq"><span class="lbl">expansion = withdrawal</span>
+  N(B<sub>t</sub> − B<sub>ti</sub>) + (m·N·B<sub>ti</sub>/B<sub>gi</sub>)(B<sub>g</sub> − B<sub>gi</sub>) + (W<sub>e</sub> − W<sub>p</sub>B<sub>w</sub>) = N<sub>p</sub>[B<sub>t</sub> + (R<sub>p</sub> − R<sub>si</sub>)B<sub>g</sub>]</div>
+  <div class="eq"><span class="lbl">solved for N</span>
+  N = { N<sub>p</sub>[B<sub>t</sub> + (R<sub>p</sub> − R<sub>si</sub>)B<sub>g</sub>] − (W<sub>e</sub> − W<sub>p</sub>B<sub>w</sub>) } / { (B<sub>t</sub> − B<sub>ti</sub>) + (m·B<sub>ti</sub>/B<sub>gi</sub>)(B<sub>g</sub> − B<sub>gi</sub>) }</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Term</th><th>Physical meaning (rb)</th></tr></thead>
+    <tbody>
+      <tr><td>N(B<sub>t</sub> − B<sub>ti</sub>)</td><td>Expansion of the original oil + its solution gas (oil zone)</td></tr>
+      <tr><td>m·N·B<sub>ti</sub>(B<sub>g</sub>/B<sub>gi</sub> − 1)</td><td>Expansion of the gas cap</td></tr>
+      <tr><td>W<sub>e</sub> − W<sub>p</sub>B<sub>w</sub></td><td>Net water influx</td></tr>
+      <tr><td>N<sub>p</sub>[B<sub>t</sub> + (R<sub>p</sub> − R<sub>si</sub>)B<sub>g</sub>]</td><td>Reservoir voidage of produced oil + gas</td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>Including formation and water compressibility</summary>
+    <p>Add the expansion of connate water and the shrinkage of pore volume over the whole hydrocarbon zone (oil zone + gas cap):</p>
+    <div class="eq">+ (1 + m)·N·B<sub>ti</sub>·(c<sub>w</sub>S<sub>wi</sub> + c<sub>f</sub>)/(1 − S<sub>wi</sub>)·Δp &nbsp;on the expansion side</div>
+    <p class="note">Usually small for saturated reservoirs because gas compressibility dominates.</p>
+  </details>
+  <h3>Special cases</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Reservoir</th><th>Set</th><th>MBE reduces to</th></tr></thead>
+    <tbody style="font-size:.9rem">
+      <tr><td>Solution gas drive, below p<sub>b</sub></td><td>m = 0, W<sub>e</sub> = W<sub>p</sub> = 0</td><td style="font-family:var(--font-mono)">N(B<sub>t</sub>−B<sub>ti</sub>) = N<sub>p</sub>[B<sub>t</sub>+(R<sub>p</sub>−R<sub>si</sub>)B<sub>g</sub>]</td></tr>
+      <tr><td>Gas cap, no water</td><td>W<sub>e</sub> = W<sub>p</sub> = 0</td><td style="font-family:var(--font-mono)">N[(B<sub>t</sub>−B<sub>ti</sub>) + mB<sub>ti</sub>(B<sub>g</sub>/B<sub>gi</sub>−1)] = N<sub>p</sub>[…]</td></tr>
+      <tr><td>Undersaturated, above p<sub>b</sub></td><td>m = 0, R<sub>p</sub> = R<sub>s</sub> = R<sub>si</sub></td><td style="font-family:var(--font-mono)">N(B<sub>o</sub>−B<sub>oi</sub>) + W<sub>e</sub> − W<sub>p</sub>B<sub>w</sub> = N<sub>p</sub>B<sub>o</sub></td></tr>
+      <tr><td>Gas reservoir (Ch. 3)</td><td>N = 0</td><td style="font-family:var(--font-mono)">G(B<sub>g</sub>−B<sub>gi</sub>) + W<sub>e</sub> − W<sub>p</sub>B<sub>w</sub> = G<sub>p</sub>B<sub>g</sub></td></tr>
+    </tbody>
+  </table></div>
+  <div class="trap"><strong>Exam traps</strong>
+  <ul style="margin:4px 0 0">
+    <li><b>Units of B<sub>g</sub></b>: everything must be in rb. If B<sub>g</sub> is in ft³/scf, divide by 5.615.</li>
+    <li><b>R<sub>p</sub> is cumulative</b> (G<sub>p</sub>/N<sub>p</sub>), not the current producing GOR.</li>
+    <li><b>m</b> is a ratio of <b>reservoir</b> volumes, not scf/stb.</li>
+    <li>MBE needs <b>average</b> reservoir pressure and the PVT at that pressure.</li>
+  </ul></div>
+  <div class="key"><strong>Reading the pressure history (your slide-9 note)</strong>
+  If pressure drops and then <b>levels off</b>, the reservoir has <b>aquifer support</b> (water influx balancing withdrawal). If it keeps <b>declining</b>, it behaves like solution-gas (depletion) drive, and W<sub>e</sub> is small.</div>
+  <div class="fill"><strong>Slides 7–8 and 10 are equation or figure slides</strong>The forms above are the standard textbook statements. Check that the symbols match your slides (some versions write B<sub>oi</sub> instead of B<sub>ti</sub>; for a saturated oil they are equal).</div>
+</section>
+
+<!-- ================= DRIVE INDICES ================= -->
+<section class="block" id="indices">
+  <div class="sec-head"><h2>Drive indices</h2><span class="slides">Slides 11–13</span></div>
+  <p>Divide the MBE (compressibility ignored) by the voidage term A = N<sub>p</sub>[B<sub>t</sub> + (R<sub>p</sub> − R<sub>si</sub>)B<sub>g</sub>]. Each term becomes the <b>fraction of production supplied by one mechanism</b>:</p>
+  <div class="eq">
+  DDI (depletion) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= N(B<sub>t</sub> − B<sub>ti</sub>) / A<br>
+  SDI (segregation, gas cap) = N·m·B<sub>ti</sub>(B<sub>g</sub> − B<sub>gi</sub>)/B<sub>gi</sub> / A<br>
+  WDI (water drive) &nbsp;&nbsp;&nbsp;= (W<sub>e</sub> − W<sub>p</sub>B<sub>w</sub>) / A<br>
+  <b>DDI + SDI + WDI = 1</b></div>
+  <div class="two">
+    <div class="card"><b>How to use them</b>
+      <ul style="margin-bottom:0"><li>Identify the dominant drive at each stage of life.</li><li>Choose strategy: if WDI is large, manage water (rates, coning); if SDI is large, conserve gas-cap gas.</li><li>Track how they shift over time (e.g. WDI usually grows as the aquifer responds).</li></ul></div>
+    <div class="card"><b>Check on your data</b><br>If the computed indices do not add to ≈ 1, something is inconsistent: N, m, W<sub>e</sub>, PVT, or average pressure.</div>
+  </div>
+  <div class="key"><strong>Your slide-13 notes: limitations</strong>
+  <ul style="margin:4px 0 0">
+    <li>Input data may change with time and the parameters are not fully independent (correlated), so results carry uncertainty.</li>
+    <li>MBE is used generally, but <b>early in field life</b> results are unreliable: the pressure drop is small and average pressure is not yet representative across the whole reservoir. Your note suggests a minimum amount of depletion (about 4–5%) before the MBE gives meaningful answers.</li>
+  </ul></div>
+  <p class="note">Slide 11 also notes the water term is (W<sub>e</sub> − W<sub>p</sub>B<sub>w</sub>), i.e. net influx.</p>
+</section>
+
+<!-- ================= EXAMPLE ================= -->
+<section class="block" id="example">
+  <div class="sec-head"><h2>Worked example: N and drive indices</h2><span class="slides">Slide 12</span></div>
+  <div class="fill"><strong>Illustrative numbers, not from the slides</strong>Slide 12 holds the textbook example as a figure. The data below are invented but self-consistent (generated with N = 100 MMstb), so you can check the method end to end. The same field is used in the interactive plot below.</div>
+  <div class="card">
+    <p style="margin-top:0"><b>Given</b>: p<sub>i</sub> = p<sub>b</sub> = 2,500 psia, B<sub>ti</sub> = B<sub>oi</sub> = 1.400 rb/stb, R<sub>si</sub> = 1,000 scf/stb, B<sub>gi</sub> = 0.001181 rb/scf, m = 0.30, B<sub>w</sub> = 1.0.<br>
+    At p = 1,900 psia: B<sub>o</sub> = 1.328, R<sub>s</sub> = 850, B<sub>g</sub> = 0.001568 rb/scf, N<sub>p</sub> = 22.12 MMstb, R<sub>p</sub> = 1,620 scf/stb, W<sub>p</sub> = 1.0 MMstb, W<sub>e</sub> = 27.0 MMrb.</p>
+    <div class="tbl"><table><tbody>
+      <tr><td>B<sub>t</sub> = 1.328 + 0.001568(1,000 − 850)</td><td class="num">1.5632 rb/stb</td></tr>
+      <tr><td>B<sub>t</sub> − B<sub>ti</sub></td><td class="num">0.1632</td></tr>
+      <tr><td>m·B<sub>ti</sub>(B<sub>g</sub>/B<sub>gi</sub> − 1) = 0.30 × 1.4 × (1.3277 − 1)</td><td class="num">0.1376</td></tr>
+      <tr><td>B<sub>t</sub> + (R<sub>p</sub> − R<sub>si</sub>)B<sub>g</sub> = 1.5632 + 620 × 0.001568</td><td class="num">2.5354 rb/stb</td></tr>
+      <tr><td>A = N<sub>p</sub> × 2.5354</td><td class="num">56.08 MMrb</td></tr>
+      <tr><td>Net influx W<sub>e</sub> − W<sub>p</sub>B<sub>w</sub></td><td class="num">26.0 MMrb</td></tr>
+      <tr><td><b>N = (56.08 − 26.0)/(0.1632 + 0.1376)</b></td><td class="num"><b>≈ 100.0 MMstb</b></td></tr>
+      <tr><td>Gas-cap gas G = m·N·B<sub>oi</sub>/B<sub>gi</sub></td><td class="num">≈ 35.6 Bscf</td></tr>
+    </tbody></table></div>
+    <div class="bars">
+      <div class="bar-row"><span>1,900 psia</span><div class="bar"><span style="width:29.1%;background:var(--oil)"></span><span style="width:24.5%;background:var(--gas)"></span><span style="width:46.4%;background:var(--water)"></span></div></div>
+    </div>
+    <p class="note" style="margin:0"><span class="oil">DDI 0.291</span> · <span class="gas">SDI 0.245</span> · <span class="water">WDI 0.464</span> · sum = 1.000. Water drive is the largest contributor at this stage.</p>
+  </div>
+</section>
+
+<!-- ================= HAVLENA-ODEH ================= -->
+<section class="block" id="ho">
+  <div class="sec-head"><h2>Material balance as a straight line: Havlena–Odeh</h2><span class="slides">Slides 14–16</span></div>
+  <p>Solving the MBE for N at every pressure gives scattered, hard-to-judge numbers. Havlena and Odeh rearranged it so that the data should fall on a <b>straight line</b> if the model (m, aquifer) is correct. The line's slope and intercept give the unknowns, and curvature tells you the model is wrong.</p>
+  <h3>Grouped terms (neglecting E<sub>f,w</sub>)</h3>
+  <div class="eq">
+  F &nbsp;= N<sub>p</sub>[B<sub>t</sub> + (R<sub>p</sub> − R<sub>si</sub>)B<sub>g</sub>] + W<sub>p</sub>B<sub>w</sub> &nbsp;&nbsp;<span class="note">total underground withdrawal</span><br>
+  E<sub>o</sub> = B<sub>t</sub> − B<sub>ti</sub> &nbsp;&nbsp;<span class="note">oil + solution gas expansion per stb</span><br>
+  E<sub>g</sub> = B<sub>ti</sub>(B<sub>g</sub>/B<sub>gi</sub> − 1) &nbsp;&nbsp;<span class="note">gas-cap expansion per stb of oil</span><br>
+  E<sub>f,w</sub> = (1 + m)B<sub>ti</sub>(c<sub>w</sub>S<sub>wi</sub> + c<sub>f</sub>)Δp/(1 − S<sub>wi</sub>) &nbsp;&nbsp;<span class="note">neglected here</span></div>
+  <div class="eq"><span class="lbl">general</span>F = N(E<sub>o</sub> + m·E<sub>g</sub>) + W<sub>e</sub></div>
+  <h3>Slide 15 form (water production moved to the influx side)</h3>
+  <div class="eq">F′ = F − W<sub>p</sub>B<sub>w</sub> = N<sub>p</sub>[B<sub>t</sub> + (R<sub>p</sub> − R<sub>si</sub>)B<sub>g</sub>] &nbsp;&nbsp;&nbsp; W′<sub>e</sub> = W<sub>e</sub> − W<sub>p</sub>B<sub>w</sub></div>
+  <div class="eq"><span class="lbl">plot y vs x</span>F′/(E<sub>o</sub> + mE<sub>g</sub>) = N + W′<sub>e</sub>/(E<sub>o</sub> + mE<sub>g</sub>)</div>
+  <p>Plotting <b>y = F′/(E<sub>o</sub> + mE<sub>g</sub>)</b> against <b>x = W′<sub>e</sub>/(E<sub>o</sub> + mE<sub>g</sub>)</b> gives a straight line with <b>slope = 1</b> and <b>intercept = N</b>.</p>
+  <h3>The family of straight lines (Slide 16)</h3>
+  <div class="fill"><strong>Slide 16 is a figure</strong>These are the standard Havlena–Odeh cases. Pick the one that matches what you know.</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Case</th><th>Plot</th><th>Line</th></tr></thead>
+    <tbody style="font-size:.9rem">
+      <tr><td>No gas cap, no water (solution gas)</td><td style="font-family:var(--font-mono)">F vs E<sub>o</sub></td><td>Through origin, slope N</td></tr>
+      <tr><td>Gas cap with known m, no water</td><td style="font-family:var(--font-mono)">F vs (E<sub>o</sub> + mE<sub>g</sub>)</td><td>Through origin, slope N</td></tr>
+      <tr><td>Gas cap, m unknown, no water</td><td style="font-family:var(--font-mono)">F/E<sub>o</sub> vs E<sub>g</sub>/E<sub>o</sub></td><td>Intercept N, slope N·m</td></tr>
+      <tr><td>Water drive (m known)</td><td style="font-family:var(--font-mono)">F/(E<sub>o</sub>+mE<sub>g</sub>) vs W<sub>e</sub>/(E<sub>o</sub>+mE<sub>g</sub>)</td><td>Intercept N, slope 1</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <div class="fig">
+    <svg viewBox="0 0 620 270" role="img" aria-label="Havlena-Odeh water drive plot showing correct aquifer straight line, too small upward curve, too large downward curve">
+      <line x1="60" y1="230" x2="600" y2="230" stroke="var(--muted)"/>
+      <line x1="60" y1="230" x2="60" y2="20" stroke="var(--muted)"/>
+      <text x="320" y="262" text-anchor="middle" class="mut" font-size="12">x = W′<tspan baseline-shift="sub" font-size="8">e</tspan> / (E<tspan baseline-shift="sub" font-size="8">o</tspan> + mE<tspan baseline-shift="sub" font-size="8">g</tspan>)</text>
+      <text x="22" y="125" text-anchor="middle" class="mut" font-size="12" transform="rotate(-90 22 125)">y = F′ / (E<tspan baseline-shift="sub" font-size="8">o</tspan> + mE<tspan baseline-shift="sub" font-size="8">g</tspan>)</text>
+      <line x1="60" y1="170" x2="460" y2="70" stroke="var(--ink)" stroke-width="2.5"/>
+      <path d="M90,162 C220,140 340,80 450,30" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="6 4"/>
+      <path d="M90,162 C190,120 300,95 450,95" fill="none" stroke="var(--water)" stroke-width="2" stroke-dasharray="6 4"/>
+      <circle cx="60" cy="170" r="5" fill="var(--oil)"/>
+      <text x="68" y="190" font-size="12" fill="var(--oil)" font-weight="600">intercept = N</text>
+      <text x="468" y="34" font-size="12" fill="var(--warn)">W<tspan baseline-shift="sub" font-size="8">e</tspan> too small: bends up</text>
+      <text x="468" y="74" font-size="12" font-weight="600">correct: slope 1</text>
+      <text x="468" y="100" font-size="12" fill="var(--water)">W<tspan baseline-shift="sub" font-size="8">e</tspan> too large: bends down</text>
+    </svg>
+    </div>
+    <figcaption>Diagnosing the aquifer model. If the assumed influx is too small, points bend <b>upward</b>; too large, they bend <b>downward</b>. A wrong aquifer geometry gives an S-shape. Adjust the aquifer model until the points are straight with slope 1.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= TOOL ================= -->
+<section class="block" id="hotool">
+  <div class="sec-head"><h2>Interactive Havlena–Odeh plot</h2><span class="slides">Slides 15–17</span></div>
+  <p class="note">Same illustrative field as the worked example. Water influx is modeled with a simple steady-state (Schilthuis) aquifer, W<sub>e</sub> = k′·Σ(p<sub>i</sub> − p̄)Δt, with yearly pressure steps. Change your guess of the aquifer constant k′ and the gas-cap ratio m and watch the points.</p>
+  <div class="card">
+    <div class="tbl"><table id="fieldTbl"><thead><tr><th class="num">Year</th><th class="num">p, psia</th><th class="num">B<sub>o</sub></th><th class="num">R<sub>s</sub></th><th class="num">B<sub>g</sub>, rb/scf</th><th class="num">N<sub>p</sub>, MMstb</th><th class="num">R<sub>p</sub></th><th class="num">W<sub>p</sub>, MMstb</th></tr></thead><tbody></tbody></table></div>
+    <div class="ctrls">
+      <label for="kg">Aquifer constant k′, rb/(psi·yr): <b id="kgv"></b><input id="kg" type="range" min="0" max="30000" step="500" value="6000"></label>
+      <label for="mg">Gas-cap ratio m: <b id="mgv"></b><input id="mg" type="range" min="0" max="0.6" step="0.02" value="0.30"></label>
+    </div>
+    <div class="chip-row" role="group" aria-label="Plot type">
+      <button type="button" class="chip" data-plot="ho" aria-pressed="true">F′/(E<sub>o</sub>+mE<sub>g</sub>) vs W′<sub>e</sub>/(E<sub>o</sub>+mE<sub>g</sub>)</button>
+      <button type="button" class="chip" data-plot="diag" aria-pressed="false">Diagnostic: F′/(E<sub>o</sub>+mE<sub>g</sub>) vs N<sub>p</sub></button>
+    </div>
+    <div class="stat-row" id="hoStats"></div>
+    <div class="fig" id="hoChart"></div>
+    <p class="note" id="hoNote"></p>
+    <h3 style="margin-top:12px">Drive indices with your k′ and m</h3>
+    <div class="bars" id="diBars"></div>
+    <p class="note" style="margin:0"><span class="oil">■ DDI</span> &nbsp; <span class="gas">■ SDI</span> &nbsp; <span class="water">■ WDI</span> &nbsp; using N from the fitted intercept. The bar length is the sum; it equals 1 only when the model is consistent.</p>
+  </div>
+</section>
+
+<!-- ================= SLOPE 1 ================= -->
+<section class="block" id="slope1">
+  <div class="sec-head"><h2>Reading the straight-line plot</h2><span class="slides">Slide 17</span></div>
+  <ul>
+    <li><b>Why slope = 1</b> (your note): the material balance itself forces it. Every reservoir barrel of net water influx replaces exactly one reservoir barrel of withdrawal, so the coefficient of x is 1. A fitted slope far from 1 means the water-influx model or m is wrong, not that the reservoir is unusual.</li>
+    <li><b>How to fit</b> (your note): you can <b>match a point</b> or, better, draw the <b>best-fit line</b> through all points while honoring slope 1.</li>
+    <li><b>Early data</b> (your note): points from early in life scatter badly. Pressure drops are small and average pressure does not yet represent the whole reservoir volume, so give them little weight.</li>
+  </ul>
+  <div class="key"><strong>Workflow</strong>
+  <ol style="margin:4px 0 0">
+    <li>Compute F′, E<sub>o</sub>, E<sub>g</sub> for each survey pressure.</li>
+    <li>Diagnostic: plot F′/(E<sub>o</sub>+mE<sub>g</sub>) vs N<sub>p</sub> or time. Flat at N → no water influx. Rising → water drive.</li>
+    <li>If water drive, choose an aquifer model, compute W<sub>e</sub>, and make the Havlena–Odeh plot.</li>
+    <li>Adjust the aquifer constant (and model) until the points are straight with slope 1. Read N from the intercept.</li>
+  </ol></div>
+</section>
+
+<!-- ================= CHEAT ================= -->
+<section class="block" id="cheat">
+  <div class="sec-head"><h2>Formula sheet</h2><span class="slides">Slides 3–17</span></div>
+  <div class="tbl"><table><tbody style="font-size:.9rem">
+    <tr><td><b>Gas-cap ratio</b></td><td style="font-family:var(--font-mono)">m = G·B<sub>gi</sub>/(N·B<sub>oi</sub>)</td></tr>
+    <tr><td><b>Two-phase FVF</b></td><td style="font-family:var(--font-mono)">B<sub>t</sub> = B<sub>o</sub> + B<sub>g</sub>(R<sub>si</sub> − R<sub>s</sub>)</td></tr>
+    <tr><td><b>General MBE</b></td><td style="font-family:var(--font-mono)">N(B<sub>t</sub>−B<sub>ti</sub>) + mNB<sub>ti</sub>(B<sub>g</sub>−B<sub>gi</sub>)/B<sub>gi</sub> + W<sub>e</sub> − W<sub>p</sub>B<sub>w</sub> = N<sub>p</sub>[B<sub>t</sub> + (R<sub>p</sub>−R<sub>si</sub>)B<sub>g</sub>]</td></tr>
+    <tr><td><b>Drive indices</b></td><td style="font-family:var(--font-mono)">DDI = N E<sub>o</sub>/A · SDI = N m E<sub>g</sub>/A · WDI = (W<sub>e</sub>−W<sub>p</sub>B<sub>w</sub>)/A · sum = 1</td></tr>
+    <tr><td><b>H–O terms</b></td><td style="font-family:var(--font-mono)">E<sub>o</sub> = B<sub>t</sub>−B<sub>ti</sub>; E<sub>g</sub> = B<sub>ti</sub>(B<sub>g</sub>/B<sub>gi</sub>−1); F = N<sub>p</sub>[B<sub>t</sub>+(R<sub>p</sub>−R<sub>si</sub>)B<sub>g</sub>] + W<sub>p</sub>B<sub>w</sub></td></tr>
+    <tr><td><b>H–O line</b></td><td style="font-family:var(--font-mono)">F′/(E<sub>o</sub>+mE<sub>g</sub>) = N + W′<sub>e</sub>/(E<sub>o</sub>+mE<sub>g</sub>)</td></tr>
+    <tr><td><b>m unknown</b></td><td style="font-family:var(--font-mono)">F/E<sub>o</sub> = N + N·m·(E<sub>g</sub>/E<sub>o</sub>)</td></tr>
+  </tbody></table></div>
+  <div class="tbl"><table><thead><tr><th>Concept</th><th>Remember</th></tr></thead><tbody>
+    <tr><td>Saturated oil</td><td>p<sub>i</sub> = p<sub>b</sub>; liquid expansion negligible; B<sub>ti</sub> = B<sub>oi</sub></td></tr>
+    <tr><td>Gas-cap RF factors</td><td>large cap, uniform formation, good segregation (steep structure, low μ<sub>o</sub>, high k, low velocity)</td></tr>
+    <tr><td>Gas-cap RF</td><td>up to 70–80% of STOIIP</td></tr>
+    <tr><td>Gas-cap GOR behavior</td><td>GOR rises in successively lower wells</td></tr>
+    <tr><td>Water drive</td><td>edge or bottom; pressure high; too-high rate → coning → lower RF</td></tr>
+    <tr><td>H–O diagnosis</td><td>slope must be 1; upward curve = W<sub>e</sub> too small; downward = too large</td></tr>
+  </tbody></table></div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section class="block" id="quiz">
+  <div class="sec-head"><h2>Self-check quiz</h2><span class="score" id="score"></span></div>
+  <div id="quizBox"></div>
+  <button class="btn ghost" type="button" onclick="buildQuiz()">Reset quiz</button>
+</section>
+
+</main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(x,d)=>isFinite(x)?x.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
+
+/* ---------- illustrative field data ---------- */
+const PI=2500,BOI=1.4,RSI=1000,BW=1.0;
+const FIELD=[ // year, p, Bo, Rs, Bg (rb/scf), Np (MMstb), Rp, Wp (MMstb)
+ [0,2500,1.400,1000,0.001181,0,1000,0],
+ [1,2400,1.388,975,0.001232,3.062,1020,0],
+ [2,2300,1.376,950,0.001287,6.954,1080,0.05],
+ [3,2200,1.364,925,0.001347,11.126,1180,0.15],
+ [4,2100,1.352,900,0.001414,15.250,1300,0.35],
+ [5,2000,1.340,875,0.001487,18.953,1450,0.6],
+ [6,1900,1.328,850,0.001568,22.120,1620,1.0]];
+const BGI=FIELD[0][4];
+$('fieldTbl').querySelector('tbody').innerHTML=FIELD.map(r=>`<tr><td class="num">${r[0]}</td><td class="num">${fmt(r[1],0)}</td><td class="num">${r[2].toFixed(3)}</td><td class="num">${r[3]}</td><td class="num">${r[4].toFixed(6)}</td><td class="num">${r[5].toFixed(3)}</td><td class="num">${fmt(r[6],0)}</td><td class="num">${r[7].toFixed(2)}</td></tr>`).join('');
+
+let plotType='ho';
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{plotType=c.dataset.plot;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c?'true':'false'));drawHO()}));
+
+function compute(k,m){
+  let We=0,prev=PI;const pts=[];
+  FIELD.forEach((r,i)=>{const [yr,p,Bo,Rs,Bg,Np,Rp,Wp]=r;
+    if(i>0)We+=k*((PI-prev)+(PI-p))/2;prev=p;if(i===0)return;
+    const Bt=Bo+Bg*(RSI-Rs),Eo=Bt-BOI,Eg=BOI*(Bg/BGI-1),E=Eo+m*Eg;
+    const Fp=Np*1e6*(Bt+(Rp-RSI)*Bg),Wep=We-Wp*1e6*BW;
+    pts.push({yr,p,Np,x:Wep/E/1e6,y:Fp/E/1e6,Fp,Wep,Eo,Eg});});
+  return pts;
+}
+function fit(pts){const n=pts.length;let sx=0,sy=0,sxx=0,sxy=0;pts.forEach(q=>{sx+=q.x;sy+=q.y;sxx+=q.x*q.x;sxy+=q.x*q.y});
+  const s=(n*sxy-sx*sy)/(n*sxx-sx*sx);return{s,b:(sy-s*sx)/n};}
+function drawHO(){
+  const k=+$('kg').value,m=+$('mg').value;$('kgv').textContent=fmt(k,0);$('mgv').textContent=m.toFixed(2);
+  const pts=compute(k,m);
+  const W=620,H=300,L=70,R=20,T=18,B=44;
+  let xs,ys,xl,yl,line='',stats='',note='';
+  if(plotType==='ho'){
+    const f=fit(pts);xs=pts.map(q=>q.x);ys=pts.map(q=>q.y);
+    xl='x = W′e / (Eo + mEg), MMstb';yl='y = F′ / (Eo + mEg), MMstb';
+    const N1=pts.length?pts.reduce((a,q)=>a+(q.y-q.x),0)/pts.length:0;
+    let ss=0;pts.forEach(q=>{const r=q.y-q.x-N1;ss+=r*r});const curv=Math.sqrt(ss/pts.length);
+    const good=Math.abs(f.s-1)<0.03;
+    stats=`<div class="stat"><b>${fmt(f.s,3)}</b><span>fitted slope</span></div><div class="stat"><b>${fmt(f.b,1)}</b><span>fitted intercept, MMstb</span></div><div class="stat"><b>${fmt(N1,1)}</b><span>N with slope forced to 1</span></div><div class="stat"><b>${good?'<span class="pill ok">straight, slope ≈ 1</span>':f.s>1?'<span class="pill bad">bends up: W<sub>e</sub> too small</span>':'<span class="pill bad">bends down: W<sub>e</sub> too large</span>'}</b><span>verdict</span></div>`;
+    note=good?'The aquifer model fits: points lie on a slope-1 line and the intercept is N.':(f.s>1?'Slope above 1: the assumed influx is too small for the later points. Increase k′.':'Slope below 1: the assumed influx is too large. Decrease k′.');
+    if(k===0)note='With k′ = 0 every x is ≤ 0 (only water production), so this plot cannot show a trend. Switch to the diagnostic plot to see the water-drive signature.';
+    drawChart(xs,ys,xl,yl,pts,{slope:1,int:N1,fit:f});
+  }else{
+    xs=pts.map(q=>q.Np);
+    ys=pts.map(q=>q.Fp/(q.Eo+m*q.Eg)/1e6); // ignores influx: flat only if there is none
+    xl='Np, MMstb';yl='F′ / (Eo + mEg), MMstb';
+    const rising=ys[ys.length-1]-ys[0]>2;
+    stats=`<div class="stat"><b>${fmt(ys[0],1)} → ${fmt(ys[ys.length-1],1)}</b><span>apparent N over time</span></div><div class="stat"><b>${rising?'<span class="pill bad">rising</span>':'<span class="pill ok">flat</span>'}</b><span>${rising?'water influx present':'no water influx'}</span></div>`;
+    note='If there were no water influx, F′/(Eo+mEg) would equal N at every point (flat line). It rises here because water is entering, so the apparent N keeps growing. This diagnostic does not depend on k′.';
+    drawChart(xs,ys,xl,yl,pts,null);
+  }
+  $('hoStats').innerHTML=stats;$('hoNote').textContent=note+(plotType==='ho'?' Dashed line: slope-1 line through the data. Point labels are years.':' Point labels are years.');
+  // drive indices using N from slope-1 intercept
+  const N=pts.reduce((a,q)=>a+(q.y-q.x),0)/pts.length*1e6;
+  $('diBars').innerHTML=pts.map(q=>{const A=q.Fp,d=N*q.Eo/A,s=N*m*q.Eg/A,w=q.Wep/A,t=d+s+w;
+    const sc=v=>Math.max(0,v)/Math.max(t,1)*100;
+    return `<div class="bar-row"><span>${fmt(q.p,0)} psia</span><div class="bar" title="DDI ${d.toFixed(3)}, SDI ${s.toFixed(3)}, WDI ${w.toFixed(3)}, sum ${t.toFixed(3)}" style="width:${Math.min(100,t*100)}%"><span style="width:${sc(d)}%;background:var(--oil)"></span><span style="width:${sc(s)}%;background:var(--gas)"></span><span style="width:${sc(w)}%;background:var(--water)"></span></div></div>`}).join('')
+   +`<div class="bar-row"><span></span><span class="note">Last point: DDI ${(N*pts[pts.length-1].Eo/pts[pts.length-1].Fp).toFixed(3)} · SDI ${(N*m*pts[pts.length-1].Eg/pts[pts.length-1].Fp).toFixed(3)} · WDI ${(pts[pts.length-1].Wep/pts[pts.length-1].Fp).toFixed(3)}</span></div>`;
+}
+function niceTicks(lo,hi,n){const span=hi-lo||1,step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0))),f=step0/mag,step=(f<1.5?1:f<3?2:f<7?5:10)*mag;const t=[];for(let v=Math.ceil(lo/step)*step;v<=hi+1e-9;v+=step)t.push(+v.toFixed(10));return t}
+function drawChart(xs,ys,xl,yl,pts,ln){
+  const W=620,H=300,L=70,R=20,T=18,B=44;
+  let x0=Math.min(0,...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  if(ln){y0=Math.min(y0,ln.int);}
+  const px=(x1-x0)*0.08||1,py=(y1-y0)*0.12||5;x1+=px;y0-=py;y1+=py;if(x0<0)x0-=px;
+  const X=v=>L+(W-L-R)*(v-x0)/(x1-x0),Y=v=>T+(H-T-B)*(1-(v-y0)/(y1-y0));
+  let g='';niceTicks(y0,y1,5).forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" class="mut">${fmt(v,0)}</text>`});
+  niceTicks(x0,x1,6).forEach(v=>{g+=`<text x="${X(v)}" y="${H-B+16}" text-anchor="middle" font-size="11" class="mut">${fmt(v,0)}</text>`});
+  let lines='';
+  if(ln){lines+=`<line x1="${X(x0)}" y1="${Y(ln.int+x0)}" x2="${X(x1)}" y2="${Y(ln.int+x1)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+    if(x0<=0)lines+=`<circle cx="${X(0)}" cy="${Y(ln.int)}" r="4" fill="var(--oil)"/>`;}
+  const dots=xs.map((x,i)=>`<circle cx="${X(x)}" cy="${Y(ys[i])}" r="5.5" fill="var(--water)" stroke="var(--surface)" stroke-width="1.5"><title>Year ${pts[i].yr}: x ${fmt(x,2)}, y ${fmt(ys[i],2)}</title></circle><text x="${X(x)+8}" y="${Y(ys[i])-7}" font-size="10" class="mut">${pts[i].yr}</text>`).join('');
+  $('hoChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Havlena-Odeh plot">${g}
+   <line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="var(--muted)"/><line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="var(--muted)"/>
+   ${x0<0?`<line x1="${X(0)}" y1="${T}" x2="${X(0)}" y2="${H-B}" stroke="var(--muted)" stroke-dasharray="2 3"/>`:''}
+   ${lines}${dots}
+   <text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle" font-size="12" class="mut">${xl}</text>
+   <text x="16" y="${(T+H-B)/2}" text-anchor="middle" font-size="12" class="mut" transform="rotate(-90 16 ${(T+H-B)/2})">${yl}</text>
+     </svg>`;
+}
+['kg','mg'].forEach(id=>$(id).addEventListener('input',drawHO));
+drawHO();
+
+/* ---------- quiz ---------- */
+const Q=[
+ {s:"Why is liquid-expansion energy negligible in a saturated oil reservoir?",o:["The oil has no dissolved gas","The oil is at its bubble point, and oil compressibility is tiny compared with gas","Water influx dominates","Pressure never declines"],a:1,e:"dV = −cV dp with small c_o gives little energy; the gas cap and solution gas supply it instead."},
+ {s:"In a gas-cap drive, the GOR increases first in…",o:["The lowest wells","Wells high on structure, then successively lower wells","All wells at once","Wells near the aquifer"],a:1,e:"The gas cap expands downward, reaching upper wells first."},
+ {s:"Which does NOT favor high recovery from a gas-cap drive?",o:["Large gas cap","Low oil viscosity","High oil velocity (high rates)","Pronounced structure"],a:2,e:"Low velocities allow gravitational segregation; high rates promote channeling and bypassing."},
+ {s:"The gas-cap ratio m is defined as…",o:["G/N in scf/stb","Initial gas-cap reservoir volume / initial oil-zone reservoir volume","B_g/B_gi","Gas-cap thickness / oil thickness"],a:1,e:"m = G·B_gi/(N·B_oi), a ratio of reservoir volumes."},
+ {s:"In the MBE, the term m·N·B_ti(B_g/B_gi − 1) represents…",o:["Solution gas expansion","Gas-cap expansion","Water influx","Rock compressibility"],a:1,e:"It is the extra volume the gas cap occupies after expanding from B_gi to B_g."},
+ {s:"DDI + SDI + WDI should equal…",o:["0","1","N","Depends on m"],a:1,e:"Dividing the MBE by the withdrawal term makes each index a fraction of the total."},
+ {s:"On the plot F′/(E_o + mE_g) vs W′e/(E_o + mE_g), the slope should be…",o:["N","m","1","Bw"],a:2,e:"The MBE forces a unit slope; the intercept is N."},
+ {s:"Points on the Havlena–Odeh water-drive plot curve upward. This means…",o:["Assumed W_e is too large","Assumed W_e is too small","There is no gas cap","N is negative"],a:1,e:"Too little influx at later times leaves y growing faster than x."},
+ {s:"With a gas cap of unknown size and no water drive, which plot gives N and m?",o:["F vs E_o","F/E_o vs E_g/E_o","F vs N_p","p/z vs G_p"],a:1,e:"F/E_o = N + N·m·(E_g/E_o): intercept N, slope N·m."},
+ {s:"The diagnostic F′/(E_o + mE_g) vs N_p rises with time. What does it suggest?",o:["Solution gas drive only","Water influx is present","Gas cap is too large","Data error only"],a:1,e:"Without influx the ratio would be flat at N."},
+ {s:"Why are early-life data points given less weight in material balance?",o:["PVT data are not available early","Pressure drop is small and average pressure is not yet representative of the whole reservoir","Np is zero","The gas cap has not formed"],a:1,e:"Small Δp magnifies errors; your notes flag the early points as unrepresentative."},
+ {s:"High production rates in a water-drive reservoir tend to…",o:["Increase recovery","Cause water coning and lower recovery","Raise reservoir pressure","Have no effect"],a:1,e:"Large drawdown pulls water into the wells early."}
+];
+let answered=0,correct=0;
+function updScore(){$('score').textContent=`Score: ${correct} / ${answered} (of ${Q.length})`}
+function buildQuiz(){answered=0;correct=0;updScore();const box=$('quizBox');box.innerHTML='';
+  Q.forEach((q,i)=>{const d=document.createElement('div');d.className='q';
+    d.innerHTML=`<p class="stem">${i+1}. ${q.s}</p><div class="opts"></div><div class="fb" aria-live="polite"></div>`;
+    const opts=d.querySelector('.opts');
+    q.o.forEach((t,j)=>{const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=t;
+      b.onclick=()=>{opts.querySelectorAll('button').forEach((x,k)=>{x.disabled=true;if(k===q.a)x.classList.add('right')});
+        if(j!==q.a)b.classList.add('wrong');else correct++;answered++;updScore();
+        d.querySelector('.fb').innerHTML=(j===q.a?'<b style="color:var(--ok)">Correct.</b> ':'<b style="color:var(--warn)">Not quite.</b> ')+q.e;};
+      opts.appendChild(b)});box.appendChild(d)})}
+buildQuiz();
+</script>
+</body>
+</html>
