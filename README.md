@@ -9,8 +9,8 @@ The guide follows the lecture order. It's meant for review before quizzes, the m
 
 ## Course Roadmap
 
-| # | Chapter | link |
-|---|---------|--------------|
+| # | link |
+|---|--------------|
 | 1 |  |
 | 1b |  |
 | 2 |  |
